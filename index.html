@@ -22,6 +22,45 @@
   <link rel="stylesheet" href="styles.css?v=20260715.14" />
 </head>
 <body>
+  <svg class="brand-symbols" aria-hidden="true">
+    <symbol id="brand-ltm" viewBox="0 0 110 30">
+      <path fill="#ff5e4f" d="M95.2507.740829 87.8453 19.5397 80.4399.740829C80.2642.295746 79.8309 0 79.3507 0H65.884v29.2818h7.3204V8.51514c0-1.29426 1.7862-1.631 2.2606-.43044l8.0583 20.4533c.1757.448  .6091.7408 1.0893.7408h6.4654c.4802 0 .9136-.2957 1.0893-.7408l8.0587-20.4533c.474-1.20348 2.26-.86362 2.26.43044v20.76666h7.321V0H96.34c-.4803 0-.9136.295746-1.0893.740829Z" />
+      <path fill="#ff5e4f" d="M7.32045 20.7901V0H0v21.9613c0 4.0438 3.27663 7.3205 7.32045 7.3205H29.2818v-7.3205H8.49172c-.64713 0-1.17127-.5241-1.17127-1.1712Z" />
+      <path fill="#ff5e4f" d="M60.0277 0H23.4254v7.32044h12.884c.9692 0 1.7569.78768 1.7569 1.75691v20.20445h7.3205V9.07735c0-.96923.7876-1.75691 1.7569-1.75691h12.884V0Z" />
+    </symbol>
+    <symbol id="brand-microsoft" viewBox="0 0 21 21">
+      <path fill="#f35325" d="M0 0h10v10H0z" />
+      <path fill="#81bc06" d="M11 0h10v10H11z" />
+      <path fill="#05a6f0" d="M0 11h10v10H0z" />
+      <path fill="#ffba08" d="M11 11h10v10H11z" />
+    </symbol>
+    <symbol id="brand-mcp" viewBox="0 0 180 180">
+      <g fill="none" stroke="#000" stroke-linecap="round" stroke-width="12">
+        <path d="m18 84.8528 67.8822-67.8822c9.3726-9.3726 24.5688-9.3726 33.9408 0 9.373 9.3725 9.373 24.5685 0 33.9411L68.5581 102.177" />
+        <path d="m69.2652 101.47 50.5578-50.5583c9.373-9.3726 24.569-9.3726 33.942 0l.353.3535c9.373 9.3726 9.373 24.5686 0 33.9411L92.7248 146.6c-3.1242 3.124-3.1242 8.189 0 11.313l12.6062 12.607" />
+        <path d="m102.853 33.9411-50.2048 50.2046c-9.3726 9.3726-9.3726 24.5683 0 33.9413 9.3726 9.372 24.5685 9.372 33.9411 0l50.2047-50.2048" />
+      </g>
+    </symbol>
+    <symbol id="brand-google" viewBox="0 0 24 24">
+      <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z" />
+      <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z" />
+      <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62Z" />
+      <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z" />
+    </symbol>
+    <symbol id="brand-anthropic" viewBox="0 0 1024.2 115">
+      <g fill="#1f1f1e">
+        <path d="M250.649 23.3494h37.328v89.7446h23.825V23.3494h37.328V1.9061h-98.481Z" />
+        <path d="M208.557 79.7376 158.522 1.9061h-27.003v111.1879h23.032V35.2624l50.035 77.8316h27.002V1.9061h-23.031Z" />
+        <path d="M444.434 46.2224h-52.417V1.9061h-23.826v111.1879h23.826V67.6657h52.417v45.4283h23.826V1.9061h-23.826Z" />
+        <path d="M44.3163 1.9061 0 113.094h24.779l9.0634-23.3495h46.3637L89.268 113.094h24.779L69.7307 1.9061ZM41.8575 69.0953 57.0235 30.0207 72.19 69.0953Z" />
+        <path d="M665.698 0c-32.086 0-54.8 23.826-54.8 57.6588 0 33.5152 22.714 57.3412 54.8 57.3412 31.926 0 54.482-23.826 54.482-57.3412C720.18 23.826 697.624 0 665.698 0Zm0 92.7624c-18.744 0-30.18-13.3425-30.18-35.1036 0-22.0787 11.436-35.4212 30.18-35.4212 18.584 0 29.861 13.3425 29.861 35.4212 0 21.7611-11.277 35.1036-29.861 35.1036Z" />
+        <path d="M998.785 75.7666c-4.13 10.8011-12.39 16.9958-23.668 16.9958-18.743 0-30.179-13.3425-30.179-35.1036 0-22.0787 11.436-35.4212 30.179-35.4212 11.278 0 19.538 6.1947 23.668 16.9958h25.255C1017.85 15.4075 999.261 0 975.117 0c-32.085 0-54.799 23.826-54.799 57.6588C920.318 91.174 943.032 115 975.117 115c24.303 0 42.883-15.5663 49.083-39.2334Z" />
+        <path d="m846.934 1.9061 44.316 111.1879h24.302L871.236 1.9061Z" />
+        <path d="M796.74 1.9061h-54.323v111.1879h23.826v-40.3454h30.497c25.256 0 40.663-13.3425 40.663-35.4213S821.996 1.9061 796.74 1.9061Zm-1.112 49.3991h-29.385V23.3494h29.385c11.755 0 17.949 4.7652 17.949 13.9779s-6.194 13.9779-17.949 13.9779Z" />
+        <path d="M592.631 35.7389c0-20.9668-15.407-33.8328-40.663-33.8328h-54.323v111.1879h23.826V69.5718h26.525l23.827 43.5222h26.368L571.807 66.2568c13.243-5.0908 20.824-15.8118 20.824-30.5179Zm-71.16-12.39h29.385c11.754 0 17.949 4.2887 17.949 12.39s-6.195 12.39-17.949 12.39h-29.385Z" />
+      </g>
+    </symbol>
+  </svg>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
@@ -39,7 +78,9 @@
     </nav>
 
     <div class="header-actions">
-      <button class="theme-button" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">&#9680;</button>
+      <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch color theme">
+        <span class="theme-button__icon" aria-hidden="true">&#9680;</span>
+      </button>
       <a class="header-contact" href="#contact">Let's talk <span aria-hidden="true">&#8594;</span></a>
       <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileNav">Menu</button>
     </div>
@@ -55,8 +96,22 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="heroTitle">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hero-signal" aria-hidden="true">
+        <svg class="hero-signal__map" viewBox="0 0 900 560" preserveAspectRatio="none">
+          <path class="signal-route signal-route--base"
+                pathLength="1"
+                d="M 70 410 C 190 360, 230 250, 345 250 S 540 390, 650 270 S 790 105, 850 110" />
+          <path class="signal-route signal-route--draw"
+                pathLength="1"
+                d="M 70 410 C 190 360, 230 250, 345 250 S 540 390, 650 270 S 790 105, 850 110" />
+          <path class="signal-route signal-route--packet"
+                pathLength="1"
+                d="M 70 410 C 190 360, 230 250, 345 250 S 540 390, 650 270 S 790 105, 850 110" />
+        </svg>
+        <span class="signal-node signal-node--evidence"><i></i> Evidence</span>
+        <span class="signal-node signal-node--tools"><i></i> Governed tools</span>
+        <span class="signal-node signal-node--decision"><i></i> Human decision</span>
+      </div>
       <div class="hero-content reveal">
         <p class="eyebrow"><i aria-hidden="true"></i> Microsoft client &middot; Security Response Engineering</p>
         <h1 id="heroTitle"><span>Akella S<span class="ai-mark">a</span>tya</span> <span>V<span class="ai-mark">i</span>jay.</span></h1>
@@ -86,6 +141,7 @@
           <div class="hero-cred-group">
             <span class="hero-cred-label">Certified</span>
             <a class="cred-chip" href="https://www.credly.com/badges/159292df-4ca3-442c-a2c0-f4f94a6d36b9/linked_in_profile" target="_blank" rel="noopener noreferrer">Google &middot; Professional ML Engineer</a>
+            <a class="cred-chip" href="https://www.credly.com/badges/51577151-42fa-4258-9f5f-bf35a643c8b8/linked_in_profile" target="_blank" rel="noopener noreferrer">Anthropic &middot; Claude Certified Architect - Professional</a>
             <a class="cred-chip" href="https://www.credly.com/badges/8f5d9271-60bc-4dff-bf17-e67039792086" target="_blank" rel="noopener noreferrer">Anthropic &middot; Claude Certified Architect</a>
             <a class="cred-chip" href="https://www.credly.com/badges/ba83b8bb-3f5a-49e4-af16-69ab5cee05e1" target="_blank" rel="noopener noreferrer">Google &middot; Generative AI Leader</a>
           </div>
@@ -123,25 +179,83 @@
     </section>
 
     <section class="trust-strip" aria-label="Current affiliations and focus areas">
+      <button class="trust-pause" id="trustPause" type="button" aria-label="Pause affiliation strip" aria-pressed="false">
+        <span aria-hidden="true">Ⅱ</span>
+        <span class="trust-pause__label">Pause</span>
+      </button>
       <div class="trust-track">
-        <span>LTM AI 1000</span>
-        <span>Microsoft security engagement</span>
-        <span>Agentic AI &amp; MCP</span>
-        <span>RAG &amp; retrieval systems</span>
-        <span>Schema-grounded KQL</span>
-        <span>LLM evaluation &amp; governance</span>
-        <span>Google Professional ML Engineer</span>
-        <span>Anthropic Claude Architect</span>
-        <span>BITS Pilani M.Sc. AI</span>
-        <span aria-hidden="true">LTM AI 1000</span>
-        <span aria-hidden="true">Microsoft security engagement</span>
-        <span aria-hidden="true">Agentic AI &amp; MCP</span>
-        <span aria-hidden="true">RAG &amp; retrieval systems</span>
-        <span aria-hidden="true">Schema-grounded KQL</span>
-        <span aria-hidden="true">LLM evaluation &amp; governance</span>
-        <span aria-hidden="true">Google Professional ML Engineer</span>
-        <span aria-hidden="true">Anthropic Claude Architect</span>
-        <span aria-hidden="true">BITS Pilani M.Sc. AI</span>
+        <span class="trust-tile trust-tile--ltm">
+          <span class="trust-mark trust-mark--ltm" aria-hidden="true"><svg class="trust-logo trust-logo--ltm"><use href="#brand-ltm"></use></svg></span>
+          <span>LTM AI 1000</span>
+        </span>
+        <span class="trust-tile trust-tile--microsoft">
+          <span class="trust-mark trust-mark--microsoft" aria-hidden="true"><svg class="trust-logo trust-logo--microsoft"><use href="#brand-microsoft"></use></svg></span>
+          <span>Microsoft security engagement</span>
+        </span>
+        <span class="trust-tile trust-tile--mcp">
+          <span class="trust-mark trust-mark--mcp" aria-hidden="true"><svg class="trust-logo trust-logo--mcp"><use href="#brand-mcp"></use></svg></span>
+          <span>Agentic AI &amp; MCP</span>
+        </span>
+        <span class="trust-tile trust-tile--rag">
+          <span class="trust-mark trust-mark--rag" aria-hidden="true"><i></i><b></b></span>
+          <span>RAG &amp; retrieval systems</span>
+        </span>
+        <span class="trust-tile trust-tile--kql">
+          <span class="trust-mark trust-mark--kql" aria-hidden="true"><i></i><b>&gt;_</b></span>
+          <span>Schema-grounded KQL</span>
+        </span>
+        <span class="trust-tile trust-tile--governance">
+          <span class="trust-mark trust-mark--governance" aria-hidden="true"><i></i><b>&#10003;</b></span>
+          <span>LLM evaluation &amp; governance</span>
+        </span>
+        <span class="trust-tile trust-tile--google">
+          <span class="trust-mark trust-mark--google" aria-hidden="true"><svg class="trust-logo trust-logo--google"><use href="#brand-google"></use></svg></span>
+          <span>Google Professional ML Engineer</span>
+        </span>
+        <span class="trust-tile trust-tile--anthropic">
+          <span class="trust-mark trust-mark--anthropic" aria-hidden="true"><svg class="trust-logo trust-logo--anthropic"><use href="#brand-anthropic"></use></svg></span>
+          <span>Anthropic Claude Architect</span>
+        </span>
+        <span class="trust-tile trust-tile--bits">
+          <span class="trust-mark trust-mark--bits" aria-hidden="true"><img class="trust-logo trust-logo--bits" src="assets/brand/bits-pilani.webp" alt="" /></span>
+          <span>BITS Pilani M.Sc. AI</span>
+        </span>
+        <span class="trust-tile trust-tile--ltm" aria-hidden="true">
+          <span class="trust-mark trust-mark--ltm"><svg class="trust-logo trust-logo--ltm"><use href="#brand-ltm"></use></svg></span>
+          <span>LTM AI 1000</span>
+        </span>
+        <span class="trust-tile trust-tile--microsoft" aria-hidden="true">
+          <span class="trust-mark trust-mark--microsoft"><svg class="trust-logo trust-logo--microsoft"><use href="#brand-microsoft"></use></svg></span>
+          <span>Microsoft security engagement</span>
+        </span>
+        <span class="trust-tile trust-tile--mcp" aria-hidden="true">
+          <span class="trust-mark trust-mark--mcp"><svg class="trust-logo trust-logo--mcp"><use href="#brand-mcp"></use></svg></span>
+          <span>Agentic AI &amp; MCP</span>
+        </span>
+        <span class="trust-tile trust-tile--rag" aria-hidden="true">
+          <span class="trust-mark trust-mark--rag"><i></i><b></b></span>
+          <span>RAG &amp; retrieval systems</span>
+        </span>
+        <span class="trust-tile trust-tile--kql" aria-hidden="true">
+          <span class="trust-mark trust-mark--kql"><i></i><b>&gt;_</b></span>
+          <span>Schema-grounded KQL</span>
+        </span>
+        <span class="trust-tile trust-tile--governance" aria-hidden="true">
+          <span class="trust-mark trust-mark--governance"><i></i><b>&#10003;</b></span>
+          <span>LLM evaluation &amp; governance</span>
+        </span>
+        <span class="trust-tile trust-tile--google" aria-hidden="true">
+          <span class="trust-mark trust-mark--google"><svg class="trust-logo trust-logo--google"><use href="#brand-google"></use></svg></span>
+          <span>Google Professional ML Engineer</span>
+        </span>
+        <span class="trust-tile trust-tile--anthropic" aria-hidden="true">
+          <span class="trust-mark trust-mark--anthropic"><svg class="trust-logo trust-logo--anthropic"><use href="#brand-anthropic"></use></svg></span>
+          <span>Anthropic Claude Architect</span>
+        </span>
+        <span class="trust-tile trust-tile--bits" aria-hidden="true">
+          <span class="trust-mark trust-mark--bits"><img class="trust-logo trust-logo--bits" src="assets/brand/bits-pilani.webp" alt="" /></span>
+          <span>BITS Pilani M.Sc. AI</span>
+        </span>
       </div>
     </section>
 
@@ -169,7 +283,7 @@
           </p>
         </div>
       </div>
-      <div class="approach-grid reveal">
+      <div class="approach-grid">
         <div><span>01</span><strong>Start with the workflow</strong><p>Understand the decision, evidence, friction, and risk before selecting a model.</p></div>
         <div><span>02</span><strong>Ground every answer</strong><p>Use schema, retrieval, curated knowledge, and tool evidence to constrain generation.</p></div>
         <div><span>03</span><strong>Design for trust</strong><p>Scoped identity, read-only defaults, approval gates, evaluation, and full traceability.</p></div>
@@ -181,7 +295,21 @@
         <span class="section-label">SELECTED IMPACT</span>
         <h2 id="impactTitle">Less time gathering evidence.<br />More time making decisions.</h2>
       </div>
-      <div class="impact-comparison reveal">
+      <div class="impact-rail" aria-hidden="true">
+        <div class="impact-rail__track">
+          <span class="impact-rail__progress"></span>
+        </div>
+        <div class="impact-rail__node impact-rail__node--signals">
+          <i>01</i><span>Evidence collected</span>
+        </div>
+        <div class="impact-rail__node impact-rail__node--grounded">
+          <i>02</i><span>Agent grounded</span>
+        </div>
+        <div class="impact-rail__node impact-rail__node--decision">
+          <i>03</i><span>Decision ready</span>
+        </div>
+      </div>
+      <div class="impact-comparison">
         <div class="impact-before"><span>Before</span><strong>~45 min</strong><p>Manual context gathering, query writing, evidence correlation, and response preparation.</p></div>
         <div class="impact-arrow" aria-hidden="true">&#8594;</div>
         <div class="impact-after"><span>After</span><strong>~5 min</strong><p>Agent-assisted investigation with evidence, mitigation context, and a review-ready draft.</p></div>
@@ -195,7 +323,7 @@
         <p>Scan the project list in seconds. Open any system when you want the architecture and engineering decisions.</p>
       </div>
 
-      <div class="project-list reveal" id="projectList">
+      <div class="project-list" id="projectList">
         <article class="project-item">
           <button class="project-trigger" type="button" aria-expanded="false">
             <span class="project-number">01</span>
@@ -331,7 +459,7 @@
         <span class="section-label">03 / EXPERIENCE</span>
         <h2 id="experienceTitle">Growing scope, from models to complete AI systems.</h2>
       </div>
-      <div class="timeline reveal">
+      <div class="timeline">
         <article>
           <div class="timeline-date">Dec 2025 - Present</div>
           <div class="timeline-role"><span>LTM / AI 1000</span><h3>Forward Deployed AI Engineer</h3></div>
@@ -360,7 +488,7 @@
         <span class="section-label">04 / EXPERTISE</span>
         <h2 id="expertiseTitle">Enough breadth to ship. Enough depth to make it reliable.</h2>
       </div>
-      <div class="expertise-grid reveal">
+      <div class="expertise-grid">
         <div><span>AI systems</span><h3>Agentic AI &amp; orchestration</h3><p>Multi-agent design, AutoGen, LangChain, MCP, tool calling, routing, memory, and human approval.</p></div>
         <div><span>LLM intelligence</span><h3>RAG, fine-tuning &amp; evaluation</h3><p>Context engineering, vector retrieval, SFT, DPO, prompt contracts, grounding, and evaluation harnesses.</p></div>
         <div><span>Data &amp; ML</span><h3>Python, PyTorch &amp; telemetry</h3><p>Hugging Face, NLP, classification, KQL/ADX, FAISS, Qdrant, Chroma, and semantic search.</p></div>
@@ -374,8 +502,8 @@
         <h2 id="credentialsTitle">Continuous learning, applied at production scale.</h2>
         <p>M.Sc. in Data Science and Artificial Intelligence at BITS Pilani, pursued alongside full-time forward deployed engineering.</p>
         <div class="credential-summary">
-          <strong>8</strong><span>public verifications below</span>
-          <strong>24</strong><span>credentials listed on LinkedIn</span>
+          <strong>9</strong><span>public verifications below</span>
+          <strong>25</strong><span>credentials listed on LinkedIn</span>
         </div>
       </div>
       <div class="credentials-list reveal">
@@ -384,6 +512,9 @@
         </a>
         <a class="credential-row" href="https://www.credly.com/badges/8f5d9271-60bc-4dff-bf17-e67039792086" target="_blank" rel="noopener noreferrer" aria-label="Verify Claude Certified Architect - Foundations certification">
           <span>Anthropic</span><strong>Claude Certified Architect - Foundations</strong><small>Verify &#8599;</small>
+        </a>
+        <a class="credential-row" href="https://www.credly.com/badges/51577151-42fa-4258-9f5f-bf35a643c8b8/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verify Claude Certified Architect - Professional certification">
+          <span>Anthropic</span><strong>Claude Certified Architect - Professional</strong><small>Verify &#8599;</small>
         </a>
         <a class="credential-row" href="https://www.credly.com/badges/ba83b8bb-3f5a-49e4-af16-69ab5cee05e1" target="_blank" rel="noopener noreferrer" aria-label="Verify Generative AI Leader certification">
           <span>Google Cloud</span><strong>Generative AI Leader</strong><small>Verify &#8599;</small>
@@ -404,7 +535,7 @@
           <span>Google Cloud</span><strong>Explore Generative AI with Vertex AI Gemini API</strong><small>Verify &#8599;</small>
         </a>
         <div class="credential-wallets">
-          <button class="credentials-toggle" id="credentialsToggle" type="button" aria-expanded="false">Show all 8 credentials <span aria-hidden="true">+</span></button>
+          <button class="credentials-toggle" id="credentialsToggle" type="button" aria-expanded="false">Show all 9 credentials <span aria-hidden="true">+</span></button>
           <a href="https://www.credly.com/users/satya-vijay-akella" target="_blank" rel="noopener noreferrer">View complete Credly wallet <span aria-hidden="true">&#8599;</span></a>
           <a href="https://www.linkedin.com/in/satyavijay/details/certifications/" target="_blank" rel="noopener noreferrer">View all credentials on LinkedIn <span aria-hidden="true">&#8599;</span></a>
         </div>

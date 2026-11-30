@@ -5,6 +5,10 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
+  let activeProjectTransition = null;
+  let activeThemeTransition = null;
+  let requestedProject = null;
+  let requestedTheme = root.dataset.theme === "dark" ? "dark" : "light";
   window.__SATYA_PORTFOLIO_BUILD__ = "20260715.14";
   document.body.classList.add("ready");
 
@@ -29,15 +33,83 @@
   updateScroll();
 
   const themeToggle = $("#themeToggle");
+  let themeIconTimeout = 0;
+
+  function setTheme(nextTheme) {
+    requestedTheme = nextTheme;
+    root.dataset.theme = nextTheme;
+    try { localStorage.setItem("theme", nextTheme); } catch (e) {}
+
+    if (themeToggle) {
+      const opposite = nextTheme === "dark" ? "light" : "dark";
+      themeToggle.setAttribute("aria-label", `Switch to ${opposite} theme`);
+      if (!reduceMotion) {
+        window.clearTimeout(themeIconTimeout);
+        themeToggle.classList.add("is-calibrating");
+        themeIconTimeout = window.setTimeout(() => {
+          themeToggle.classList.remove("is-calibrating");
+        }, 240);
+      }
+    }
+  }
+
   if (themeToggle) {
+    const currentTheme = root.dataset.theme === "dark" ? "dark" : "light";
+    themeToggle.setAttribute(
+      "aria-label",
+      `Switch to ${currentTheme === "dark" ? "light" : "dark"} theme`
+    );
+
     themeToggle.addEventListener("click", () => {
-      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      const nextTheme = requestedTheme === "dark" ? "light" : "dark";
+      requestedTheme = nextTheme;
+      const bounds = themeToggle.getBoundingClientRect();
+
+      root.style.setProperty("--theme-x", `${bounds.left + bounds.width / 2}px`);
+      root.style.setProperty("--theme-y", `${bounds.top + bounds.height / 2}px`);
+
+      if (reduceMotion || !document.startViewTransition) {
+        setTheme(requestedTheme);
+        return;
+      }
+
+      activeProjectTransition?.skipTransition();
+      clearProjectSnapshotNames();
+      root.classList.remove(
+        "project-view-transition",
+        "project-view-transition--closing"
+      );
+
+      activeThemeTransition?.skipTransition();
+      root.classList.add("theme-view-transition");
+      const transition = document.startViewTransition(() => setTheme(requestedTheme));
+      activeThemeTransition = transition;
+      transition.finished
+        .catch(() => {})
+        .finally(() => {
+          if (activeThemeTransition === transition) {
+            activeThemeTransition = null;
+            root.classList.remove("theme-view-transition");
+          }
+        });
     });
   }
 
   const menuButton = $("#menuButton");
   const mobileNav = $("#mobileNav");
+  const trustStrip = $(".trust-strip");
+  const trustPause = $("#trustPause");
+
+  trustPause?.addEventListener("click", () => {
+    const paused = trustPause.getAttribute("aria-pressed") !== "true";
+    trustPause.setAttribute("aria-pressed", String(paused));
+    trustPause.setAttribute("aria-label", `${paused ? "Resume" : "Pause"} affiliation strip`);
+    const label = $(".trust-pause__label", trustPause);
+    const icon = $(":scope > span:first-child", trustPause);
+    if (label) label.textContent = paused ? "Resume" : "Pause";
+    if (icon) icon.textContent = paused ? "▶" : "Ⅱ";
+    trustStrip?.classList.toggle("is-user-paused", paused);
+  });
 
   function closeMenu() {
     if (!menuButton || !mobileNav) return;
@@ -111,83 +183,199 @@
   counters.forEach(counter => counterObserver.observe(counter));
 
   const hero = $("#top");
+  const heroSignal = $(".hero-signal");
+  let heroFrame = 0;
+  let heroPointer = { x: 0, y: 0 };
+
   if (hero && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
     hero.addEventListener("pointermove", event => {
-      const bounds = hero.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      hero.style.setProperty("--hero-x", `${x * 44}px`);
-      hero.style.setProperty("--hero-y", `${y * 32}px`);
-      hero.style.setProperty("--portrait-x", `${x * -20}px`);
-      hero.style.setProperty("--portrait-y", `${y * -15}px`);
-    });
+      heroPointer = { x: event.clientX, y: event.clientY };
+      if (heroFrame) return;
+      heroFrame = requestAnimationFrame(() => {
+        heroFrame = 0;
+        const bounds = hero.getBoundingClientRect();
+        const x = (heroPointer.x - bounds.left) / bounds.width - 0.5;
+        const y = (heroPointer.y - bounds.top) / bounds.height - 0.5;
+        hero.style.setProperty("--signal-x", `${x * 18}px`);
+        hero.style.setProperty("--signal-y", `${y * 12}px`);
+      });
+    }, { passive: true });
+
     hero.addEventListener("pointerleave", () => {
-      hero.style.setProperty("--hero-x", "0px");
-      hero.style.setProperty("--hero-y", "0px");
-      hero.style.setProperty("--portrait-x", "0px");
-      hero.style.setProperty("--portrait-y", "0px");
+      if (heroFrame) cancelAnimationFrame(heroFrame);
+      heroFrame = 0;
+      hero.style.setProperty("--signal-x", "0px");
+      hero.style.setProperty("--signal-y", "0px");
     });
+  }
+
+  if (heroSignal && !reduceMotion) {
+    const heroSignalObserver = new IntersectionObserver(([entry]) => {
+      heroSignal.classList.toggle("is-paused", !entry.isIntersecting);
+      hero?.classList.toggle("is-motion-paused", !entry.isIntersecting);
+    }, { rootMargin: "120px 0px" });
+    heroSignalObserver.observe(heroSignal);
+  }
+
+  if (!reduceMotion) {
+    const ambientRegions = [$(".trust-strip"), $(".contact-section")].filter(Boolean);
+    const ambientObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle("is-motion-paused", !entry.isIntersecting);
+      });
+    }, { rootMargin: "100px 0px" });
+    ambientRegions.forEach(region => ambientObserver.observe(region));
   }
 
   const projects = $$(".project-item");
+  requestedProject = projects.find(project => project.classList.contains("open")) || null;
 
-  function closeProject(project) {
-    const trigger = $(".project-trigger", project);
-    const detail = $(".project-detail", project);
-    const toggle = $(".project-toggle", project);
-    if (!trigger || !detail || !toggle || detail.hidden) return;
-    project.classList.remove("open");
-    trigger.setAttribute("aria-expanded", "false");
-    toggle.textContent = "+";
-    if (reduceMotion) {
-      detail.hidden = true;
-      return;
-    }
-    const animation = detail.animate([
-      { height: `${detail.scrollHeight}px`, opacity: 1 },
-      { height: "0px", opacity: 0 }
-    ], { duration: 260, easing: "cubic-bezier(0.4, 0, 1, 1)" });
-    animation.onfinish = () => {
-      detail.hidden = true;
-      detail.style.height = "";
-      detail.style.opacity = "";
-    };
+  function nameProjectSnapshots() {
+    projects.forEach((project, index) => {
+      project.style.viewTransitionName = `project-${index + 1}`;
+    });
   }
 
-  function openProject(project) {
+  function clearProjectSnapshotNames() {
+    projects.forEach(project => {
+      project.style.viewTransitionName = "";
+    });
+  }
+
+  function setProjectState(project, open) {
     const trigger = $(".project-trigger", project);
     const detail = $(".project-detail", project);
     const toggle = $(".project-toggle", project);
     if (!trigger || !detail || !toggle) return;
-    detail.hidden = false;
-    project.classList.add("open");
-    trigger.setAttribute("aria-expanded", "true");
-    toggle.textContent = "−";
-    if (reduceMotion) return;
-    const animation = detail.animate([
-      { height: "0px", opacity: 0, transform: "translateY(-10px)" },
-      { height: `${detail.scrollHeight}px`, opacity: 1, transform: "translateY(0)" }
-    ], { duration: 420, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
-    animation.onfinish = () => {
-      detail.style.height = "";
-      detail.style.opacity = "";
-      detail.style.transform = "";
-    };
+
+    project.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+    project.classList.toggle("open", open);
+    project.classList.toggle("is-entering", open);
+    trigger.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "−" : "+";
+    detail.hidden = !open;
+  }
+
+  function revealProjectDetail(project) {
+    const detail = $(".project-detail", project);
+    if (!detail) return;
+
+    const detailParts = $$(".project-story > div", detail);
+    const architecture = $(".architecture-mini", detail);
+    const architectureParts = architecture
+      ? $$(":scope > span, :scope > strong, :scope > i", architecture)
+      : [];
+    const stack = $(".project-stack", detail);
+    const targets = [
+      ...detailParts,
+      stack
+    ].filter(Boolean);
+
+    targets.forEach((target, index) => {
+      target.animate([
+        { opacity: 0, transform: "translateY(14px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ], {
+        duration: 300,
+        delay: 100 + index * 55,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        fill: "both"
+      });
+    });
+
+    architectureParts.forEach((part, index) => {
+      const isConnector = part.tagName === "I";
+      part.animate([
+        isConnector
+          ? { opacity: 0.2, transform: "scaleX(0)" }
+          : { opacity: 0, transform: "translateY(8px) scale(0.97)" },
+        isConnector
+          ? { opacity: 1, transform: "scaleX(1)" }
+          : { opacity: 1, transform: "translateY(0) scale(1)" }
+      ], {
+        duration: isConnector ? 220 : 300,
+        delay: 160 + index * 45,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        fill: "both"
+      });
+    });
+  }
+
+  function applyRequestedProjectState() {
+    projects.forEach(project => {
+      setProjectState(project, project === requestedProject);
+    });
+  }
+
+  function transitionProject(project, shouldOpen) {
+    activeThemeTransition?.skipTransition();
+    root.classList.remove("theme-view-transition");
+    activeProjectTransition?.skipTransition();
+
+    const update = () => applyRequestedProjectState();
+
+    if (reduceMotion) {
+      update();
+      project.classList.remove("is-entering");
+      return;
+    }
+
+    if (!document.startViewTransition) {
+      update();
+      if (shouldOpen && requestedProject === project) revealProjectDetail(project);
+      project.classList.remove("is-entering");
+      return;
+    }
+
+    nameProjectSnapshots();
+    root.classList.add("project-view-transition");
+    root.classList.toggle("project-view-transition--closing", !shouldOpen);
+    const transition = document.startViewTransition(update);
+    activeProjectTransition = transition;
+
+    if (shouldOpen) {
+      transition.ready
+        .then(() => {
+          if (requestedProject === project) revealProjectDetail(project);
+        })
+        .catch(() => {});
+    }
+
+    transition.finished
+      .catch(() => {})
+      .finally(() => {
+        if (activeProjectTransition !== transition) return;
+        activeProjectTransition = null;
+        project.classList.remove("is-entering");
+        root.classList.remove(
+          "project-view-transition",
+          "project-view-transition--closing"
+        );
+        clearProjectSnapshotNames();
+      });
   }
 
   projects.forEach(project => {
     const trigger = $(".project-trigger", project);
-    const detail = $(".project-detail", project);
-    const toggle = $(".project-toggle", project);
-    if (!trigger || !detail || !toggle) return;
-
+    if (!trigger) return;
     trigger.addEventListener("click", () => {
-      const isOpen = project.classList.contains("open");
-      projects.filter(other => other !== project).forEach(closeProject);
-      if (isOpen) closeProject(project);
-      else openProject(project);
+      const shouldOpen = requestedProject !== project;
+      requestedProject = shouldOpen ? project : null;
+      transitionProject(project, shouldOpen);
     });
   });
+
+  const impact = $(".impact-section");
+  const supportsScrollTimeline = CSS.supports("animation-timeline", "view()");
+
+  if (impact && !reduceMotion && !supportsScrollTimeline) {
+    const impactObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      impact.classList.add("is-visible");
+      observer.unobserve(impact);
+    }, { threshold: 0.28 });
+    impactObserver.observe(impact);
+  }
 
   if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
     $$(".button, .header-contact").forEach(button => {
@@ -214,7 +402,7 @@
     secondaryCredentials.forEach(credential => { credential.hidden = !willOpen; });
     credentialsToggle.innerHTML = willOpen
       ? 'Show selected credentials <span aria-hidden="true">&minus;</span>'
-      : 'Show all 8 credentials <span aria-hidden="true">+</span>';
+      : 'Show all 9 credentials <span aria-hidden="true">+</span>';
   });
 
   const navLinks = $$(".desktop-nav a");
