@@ -315,3 +315,59 @@ footer.wrap {padding-right:max(0px,calc(100px - (100vw - 100%)/2))}
   .skill-art>*{stroke-dashoffset:0}
   .trace path+path {display:none}
 }
+
+/* Keep the rotating copy in a reserved space so the page never jumps. */
+#vijay-facts {
+  width:min(100%,432px);display:flex;align-items:center;gap:12px;margin-top:20px;
+  padding:9px 12px;height:70px;border:1px solid #8fbaff40;border-radius:15px;
+  background:color-mix(in srgb,var(--panel) 84%,transparent);backdrop-filter:blur(10px);
+  color:var(--fg);text-align:left;font:500 14px/1.39 Space,Arial,sans-serif;
+}
+#vijay-facts span{flex:1;text-wrap:pretty}
+#vijay-facts .fact-star{color:#82d6ff;width:22px;height:22px}
+[data-theme=light] #vijay-facts .fact-star{color:#304ebb}
+#vijay-facts svg:last-child{color:var(--muted);transition:transform .35s}
+#vijay-facts:hover{border-color:#7baaffaa}
+#vijay-facts:hover svg:last-child{color:var(--lime);transform:rotate(-15deg)}
+@media(max-width:1060px){
+  #vijay-facts{height:82px;font-size:13px}
+}
+@media(max-width:540px){
+  #vijay-facts{height:80px;gap:9px;margin-top:16px;padding:8px 10px}
+}
+@media(max-width:354px){#vijay-facts{height:94px}}
+
+/* Both GitHub links stay inside clear lanes between the architecture labels. */
+.git-star {
+  --aura:#7aceff;--size:clamp(18px,4vw,54px);
+  display:grid;place-items:center;position:absolute;left:calc(31% - 23px);top:calc(38% - 23px);
+  width:46px;height:46px;z-index:2;border-radius:50%;color:white;
+  animation:git-drift var(--period,17s) var(--phase,0s) ease-in-out infinite;
+}
+.repo-star{--aura:#b0ff86;left:calc(70% - 23px);top:calc(59% - 23px);animation-direction:reverse}
+.git-star svg{
+  width:35px;height:35px;padding:6px;border-radius:50%;background:#0a1730;
+  box-shadow:0 0 0 1px var(--aura),0 0 16px color-mix(in srgb,var(--aura) 50%,transparent);
+  transition:transform .22s var(--ease);
+}
+.git-star::before{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;background:var(--aura);
+  clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+.git-star::after {
+  content:attr(data-label);position:absolute;bottom:105%;white-space:nowrap;padding:6px 10px;
+  font:600 12px Space,Arial,sans-serif;color:white;background:#101934;border-radius:8px;
+  pointer-events:none;opacity:0;transition:opacity .2s;
+}
+.git-star:is(:hover,:focus-visible),.hero:not(.in-view) .git-star{animation-play-state:paused}
+.git-star:is(:hover,:focus-visible){color:var(--aura)}
+.git-star:is(:hover,:focus-visible) svg{transform:scale(1.17)}
+.git-star:is(:hover,:focus-visible)::after{opacity:1}
+@keyframes git-drift{
+  0%,100%{translate:0 0}
+  24%{translate:calc(var(--size)*-.72) calc(var(--size)*.87)}
+  46%{translate:calc(var(--size)*.48) var(--size)}
+  72%{translate:var(--size) calc(var(--size)*-.3)}
+  85%{translate:calc(var(--size)*.5) calc(var(--size)*-.7)}
+}
+@media(max-width:680px){.git-star svg{width:29px;height:29px;padding:5px}}
+.star-trace{position:fixed;inset:0 auto auto 0;z-index:6;pointer-events:none}
+.star-trace i{position:absolute;border-radius:50%;box-shadow:0 0 8px currentColor;background:currentColor}
