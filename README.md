@@ -1,21 +1,18 @@
 # Akella Satya Vijay | Portfolio
 
-[GitHub Pages](https://satya7745.github.io/Portfolio/) · [Deploy with Gemini on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FSatya7745%2FPortfolio&env=GEMINI_API_KEY&envDescription=Server-only%20Gemini%20API%20key&envLink=https%3A%2F%2Faistudio.google.com%2Fapikey)
+[Live portfolio](https://satya7745.github.io/Portfolio/)
 
-The animated sphere links to four of seven project case studies. The site uses vanilla JS, Canvas, CSS and a local copy of Space Grotesk under the SIL Open Font License. The animation pauses offscreen and follows the visitor's reduced-motion preference.
+GitHub Pages serves the static frontend. A hosted Worker handles Gemini chat at https://satya7745-portfolio-ai.dazzlingdrake5.chatgpt.site/api/chat. It uses the Gemini Interactions API with gemini-3.5-flash-lite, a 350-token response cap, and up to two recent exchanges. Chat history is held in browser memory and the model request sets store to false. There is no keyword fallback.
 
-## Edit the agent
+The hosted server reads GEMINI_API_KEY from a secret. Never put credentials in frontend files or Git. D1 enforces a shared limit of 10 requests per UTC minute and 100 per UTC day. The usage table stores aggregate counters only. Limits count requests before calling Google, including unsuccessful attempts.
 
-Edit [context.txt](context.txt) in plain text. Use short paragraphs separated by blank lines. This is **public** portfolio material, so exclude keys, internal data and private details. The chat uses the same file for local keyword matches and for Gemini grounding.
+## Update the public context
 
-## Enable live Gemini answers
+Edit [context.txt](context.txt) in plain text. The Worker checks the published file at most once every five minutes per running instance. Keep it under 6,000 characters. It uses a bundled snapshot when the file is unavailable on cold start. Do not include sensitive information.
 
-1. [Import this repository into Vercel](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2FSatya7745%2FPortfolio) with the Other preset and root directory unchanged. Importing keeps deployments connected to this repo. The clone link above makes a separate copy.
-2. Set **GEMINI_API_KEY** as a sensitive server environment variable for production. Get a fresh, restricted key in [AI Studio](https://aistudio.google.com/apikey). Keep it out of JS, HTML, public environment variables, committed files and build output.
-3. Deploy. Open the Vercel site, ask a question, and check for the Gemini label. Check provider quotas and configure a host-wide rate limit on POST /api/chat before sharing the endpoint broadly. The included in-memory throttle is per running instance only.
-4. GitHub Pages hosts static files and cannot read runtime secrets. To also enable Gemini on Pages, set the public **remote** constant in script.js to the deployed HTTPS URL ending in /api/chat. Leave it empty to use local search on Pages. The API permits requests from the original Pages origin and the deployment's own origin.
+## Optional Python deployment
 
-The Python function calls gemini-3.5-flash-lite through Google GenAI Interactions with storage disabled. It accepts up to 500 characters per question, two previous exchanges and 350 output tokens. Chat history stays in page memory until cleared or reloaded. Requests to Gemini include recent exchanges and the public context. The local fallback is labeled separately. No client-side keys or external agents are required.
+The included Python endpoint is for same-origin hosting outside GitHub Pages. Set GEMINI_API_KEY in the host's secret settings. The Python throttle is per warm instance. The shared production limits above apply to the hosted Worker.
 
 ## Development
 
@@ -27,4 +24,4 @@ python -m unittest discover -s tests
 vercel dev
 ```
 
-For static preview, run `python -m http.server 5500` and open http://localhost:5500. Without a backend, chat falls back to local search. The tests intercept the SDK's HTTP transport and require no key.
+For static preview, run `python -m http.server 5500` and open http://localhost:5500. Chat requires a running backend. The tests intercept the SDK's HTTP transport and require no key.

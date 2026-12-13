@@ -70,13 +70,13 @@ addEventListener('hashchange', navigate);
 all('.node').forEach(link => link.onclick = () => expand($(link.hash), true));
 if (location.hash) navigate();
 
-// Leave empty for same-origin deployments. Pages can use a trusted HTTPS API.
-const remote = '';
-const localOnly = !remote && (location.hostname.endsWith('.github.io') || location.protocol === 'file:');
+// Only a public endpoint belongs here. Gemini credentials stay on the server.
+const endpoint = location.origin === 'https://satya7745.github.io'
+  ? 'https://satya7745-portfolio-ai.dazzlingdrake5.chatgpt.site/api/chat'
+  : '/api/chat';
 const dialog = $('dialog'), log = $('#log'), form = $('form'), input = $('input');
 const starters = $('#starters');
-let historyTurns = [], pending, paragraphs;
-if (localOnly) $('#privacy').textContent = 'Local portfolio search · Questions stay in this browser.';
+let historyTurns = [], pending;
 
 function message(content, label = '', question = false) {
   const p = document.createElement('p');
@@ -119,33 +119,12 @@ all('#starters button').forEach(button => button.onclick = () => {
   form.requestSubmit();
 });
 
-function words(text) {
-  const skip = /^(what|where|which|about|that|with|have|does|from|satya|vijay|akella|his|how|are|the|and|for|did|can|you|tell|work|built|build|who|this|your|has|was)$/;
-  return new Set((text.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => w.length>2 && !skip.test(w)));
-}
-async function search(question, signal) {
-  if (!paragraphs) {
-    const res = await fetch('context.txt',{signal});
-    if (!res.ok) throw Error();
-    paragraphs = (await res.text()).trim().split(/\r?\n\s*\n/);
-  }
-  const q = words(question);
-  if (q.has("projects")) return "Satya’s seven projects include two investigation agents, Agent Studio, two MCP integrations, DLP validation and insider risk analysis. Explore Selected work for architecture details.";
-  const ranked = paragraphs.map(text => {
-    const terms = words(text);
-    let score = 0;
-    for (const word of q) if (terms.has(word)) score += word.length;
-    return {score, text};
-  }).sort((a,b) => b.score-a.score);
-  if (ranked[0]?.score || !q.size) return ranked[0].text;
-  return 'I couldn’t find a match. Try “MCP tools”, “KQL”, “certifications” or “contact”.';
-}
 async function gemini(question, signal) {
-  const response = await fetch(remote || '/api/chat', {
+  const response = await fetch(endpoint, {
     method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({question,history:historyTurns.slice(-2)}), signal
   });
-  if (!response.ok) throw Error();
+  if (!response.ok) throw Error(String(response.status));
   const data = await response.json();
   if (!data.answer || typeof data.answer !== 'string') throw Error();
   return data.answer;
@@ -160,24 +139,22 @@ form.onsubmit = async e => {
   form.querySelector('button').disabled = true;
   input.value = '';
   message(question, '', true);
-  const busy = message('Searching Satya’s portfolio…');
+  const busy = message('Gemini is thinking…');
+  const timer = setTimeout(() => pending?.abort('timeout'), 25000);
   try {
-    let answer, source = 'Gemini';
-    if (!localOnly) {
-      try {
-        answer = await gemini(question, AbortSignal.any([signal, AbortSignal.timeout(18000)]));
-      } catch { if (signal.aborted) return; }
-    }
-    if (!answer) {
-      source = localOnly ? 'Portfolio search' : 'Gemini unavailable · Portfolio search';
-      answer = await search(question, signal);
-    }
+    const answer = await gemini(question, signal);
     if (signal.aborted) return;
-    historyTurns = [...historyTurns.slice(-1), {question,answer:answer.slice(0,800)}];
-    message(answer, source);
-  } catch {
-    if (!signal.aborted) message('Search is unavailable. Please try again or browse the projects below.');
+    historyTurns = [...historyTurns.slice(-1), {question, answer:answer.slice(0,800)}];
+    message(answer, 'Gemini 3.5 Flash-Lite');
+  } catch (error) {
+    if (!signal.aborted || signal.reason === 'timeout') {
+      message(error.message === '429'
+        ? 'The chat has reached its usage limit. Please try again later.'
+        : 'Gemini couldn’t respond. Please try again in a moment.');
+      if (!input.value) input.value = question;
+    }
   } finally {
+    clearTimeout(timer);
     busy.remove();
     pending = null;
     form.querySelector('button').disabled = false;
