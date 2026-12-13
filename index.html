@@ -12,7 +12,7 @@
 
   <link rel="preload" href="assets/space.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=25">
   <script>
     try {
       const theme = new URLSearchParams(location.search).get('scoutTheme') || localStorage.theme;
@@ -20,10 +20,10 @@
     } catch {}
     try { if (localStorage.motion === "off") document.documentElement.dataset.motion = "off"; } catch {}
   </script>
-  <link rel="stylesheet" href="motion.css?v=24">
-  <script defer src="script.js?v=23"></script>
+  <link rel="stylesheet" href="motion.css?v=25">
+  <script defer src="script.js?v=25"></script>
   <script defer src="motion.js?v=22"></script>
-  <script defer src="orbit.js?v=24"></script>
+  <script defer src="orbit.js?v=25"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -74,6 +74,7 @@
     <symbol id="github-mark" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></symbol>
   </defs></svg>
   <a class="skip" href="#main">Skip to content</a>
+  <canvas id="horizon" aria-hidden="true"></canvas>
   <header>
     <div class="wrap bar">
       <a class="brand" href="#top"><img width="44" height="32" alt="" src="assets/mark.svg">Satya Vijay</a>
@@ -90,7 +91,6 @@
   </header>
   <main id="main" class="wrap">
     <section class="hero" aria-label="Introduction">
-      <canvas id="horizon" aria-hidden="true"></canvas>
       <div class="intro">
         <div class="status"><i></i> Open to opportunities</div>
         <h1>Akella Satya<br>Vijay<span>.</span></h1>
@@ -443,6 +443,15 @@
     </section>
   </main>
   <footer class="wrap"><span>© 2026 Akella Satya Vijay</span><a href="#top">Back to top ↑</a></footer>
+  <div id="sky-tools" role="group" aria-label="Interactive background" hidden>
+    <button id="more-facts" aria-expanded="false" aria-controls="sky-fact" title="Shuffle facts about Vijay">
+      <svg aria-hidden="true"><use href="#spark"/></svg> Vijay facts
+    </button>
+    <div id="sky-fact" hidden>
+      <span aria-live="polite"></span>
+      <button aria-label="Dismiss fact"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+  </div>
   <button type="button" id="chat-launcher" data-ask aria-label="Ask Satya’s AI" aria-haspopup="dialog" aria-controls="assistant">
     <span class="bot-label" aria-hidden="true">Ask Satya’s AI</span>
     <svg aria-hidden="true"><use href="#guide"/></svg>

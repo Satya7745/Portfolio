@@ -117,8 +117,25 @@ dialog[open]::backdrop {animation:fade .28s ease-out}
 
 #log p {animation:bubble .28s var(--ease);transform-origin:bottom left}
 #log p.question {transform-origin:bottom right}
-#log .thinking {color:#535f8c;width:fit-content}
-#log .thinking::before {content:"";display:inline-block;width:6px;height:6px;background:var(--blue);border-radius:50%;margin:0 12px 2px 0;animation:pulse .88s ease-in-out infinite alternate}
+#log .thinking{
+  width:min(88%,286px);margin-bottom:16px;padding:13px 15px 10px;
+  background:linear-gradient(130deg,#152068,#303797 70%,#273996);
+  border-radius:5px 18px 18px;color:white;box-shadow:0 6px 18px #18248120;
+  animation:bubble .2s var(--ease)
+}
+.thinking svg{width:100%;height:auto;display:block;stroke:#97c8ff4d;stroke-width:1}
+.thinking span{display:block;text-align:center;color:#edfaff;font-size:13px;font-weight:500;margin-top:4px}
+.thinking .flow-pulse{stroke:#70f7ff;stroke-width:1.5;stroke-dasharray:11 130;opacity:0;animation:pass-signal 1.9s linear infinite}
+.thinking circle{fill:#94a8ff;stroke:#cedfff;stroke-width:1;animation:light-node 1.9s linear infinite}
+@keyframes pass-signal{
+  0%{opacity:0;stroke-dashoffset:11}
+  3%,14%{opacity:.9}
+  21%,100%{opacity:0;stroke-dashoffset:-77}
+}
+@keyframes light-node{
+  0%,22%,100%{fill:#94a8ff;stroke:#cedfff;stroke-width:1}
+  5%,11%{fill:#fff;stroke:#68fffc;stroke-width:3}
+}
 dialog form button:disabled {opacity:.6;cursor:wait}
 
 @keyframes row-in {from{opacity:0;translate:-14px 0}}
@@ -371,3 +388,51 @@ footer.wrap {padding-right:max(0px,calc(100px - (100vw - 100%)/2))}
 @media(max-width:680px){.git-star svg{width:29px;height:29px;padding:5px}}
 .star-trace{position:fixed;inset:0 auto auto 0;z-index:6;pointer-events:none}
 .star-trace i{position:absolute;border-radius:50%;box-shadow:0 0 8px currentColor;background:currentColor}
+
+/* The links leave the globe when it scrolls away. Large screens have room
+   for floating orbits in the margins. Narrow screens keep a single row. */
+#sky-tools{
+  position:fixed;z-index:4;left:max(16px,env(safe-area-inset-left));
+  bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;
+  border-radius:28px;padding:3px 6px;gap:2px;box-shadow:0 4px 24px #01062433;
+  background:color-mix(in srgb,var(--panel) 93%,transparent);
+  border:1px solid color-mix(in srgb,var(--fg) 21%,transparent)
+}
+#sky-tools #motion{position:static;width:40px;height:40px;border:none}
+#more-facts{display:flex;height:40px;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:0 8px}
+#more-facts svg{color:var(--green)}
+#sky-fact{
+  position:absolute;bottom:calc(100% + 10px);left:0;display:flex;align-items:center;
+  width:min(350px,calc(100vw - 34px));border:1px solid var(--line);border-radius:17px;
+  font:500 15px/1.45 Space,Arial,sans-serif;padding:13px 4px 13px 16px;background:var(--panel);
+  box-shadow:0 10px 40px #0003;animation:bubble .24s var(--ease)
+}
+#sky-fact button{flex:0 0 40px;height:40px}
+#sky-tools .git-star{position:fixed;--size:min(1vw,16px);top:38%;left:calc(3.5vw - 23px)}
+#sky-tools .repo-star{left:auto;right:calc(3.5vw - 23px);top:62%}
+#sky-tools .git-star::after{left:0}
+#sky-tools .repo-star::after{left:auto;right:0}
+body:has(dialog[open]) #sky-tools{visibility:hidden}
+footer.wrap{margin-bottom:calc(94px + env(safe-area-inset-bottom))}
+:root{scroll-padding-bottom:90px}
+.project-detail,.credential-row{background:color-mix(in srgb,var(--panel) 69%,transparent)}
+#main :is(.project-name small,.timeline-copy p,.bio p,.expertise p,.project-story p,.credential-row .issuer,.credential-row .award){
+  color:color-mix(in srgb,var(--muted) 68%,var(--fg))
+}
+@media(max-width:1050px){
+  #sky-tools{bottom:calc(15px + env(safe-area-inset-bottom));left:10px;padding:2px 4px;gap:0}
+  #sky-tools .git-star{position:relative;inset:auto;width:40px;height:42px;--size:3px}
+  #sky-tools .git-star svg{width:26px;height:26px;padding:4px}
+  #sky-tools .git-star::after{left:auto;right:auto}
+}
+@media(max-width:360px){#more-facts{font-size:12px;gap:4px;padding:0 4px}}
+
+/* Preserve clear type where the moving paths cross a line of copy. */
+#main :is(h1,h2,h3,p,.caption,.project-name,.project-meta,.timeline-date,.timeline-role,.inline,.links,.metrics strong){
+  text-shadow:0 1px 3px var(--bg),0 0 9px var(--bg)
+}
+@media(max-width:680px){
+  .project-trigger,.timeline article,.expertise>div{
+    background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 35%,transparent),transparent)
+  }
+}

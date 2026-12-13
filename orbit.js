@@ -6,6 +6,7 @@
   if (!ctx) return;
   const scene = canvas.parentElement;
   const nodes = [...scene.querySelectorAll('.node')];
+  const chat = document.querySelector('#assistant');
   const tau = 2 * Math.PI;
   const {sin, cos} = Math;
   let paused = document.documentElement.hasAttribute('data-motion'), visible = true, frame, prev = 0, t = 0;
@@ -111,7 +112,7 @@
     light=document.documentElement.dataset.theme==='light';
     paused=document.documentElement.hasAttribute('data-motion');
     draw(performance.now());
-    if (!paused && visible && !document.hidden) frame=requestAnimationFrame(loop);
+    if (!paused && visible && !document.hidden && !chat.open) frame=requestAnimationFrame(loop);
   }
   function resize() {
     width=scene.clientWidth;
@@ -133,14 +134,14 @@
     n.onpointerleave=n.onblur=()=>{active=-1;};
   });
   resize();
+  new MutationObserver(sync).observe(chat,{attributes:true,attributeFilter:['open']});
   new ResizeObserver(resize).observe(scene);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(scene);
   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-motion']});
   document.addEventListener('visibilitychange',sync);
 })();
 
-// A star-lit horizon beneath the agent map. Draw the dust once, then animate
-// a much smaller population of foreground lights over that cached canvas.
+// A single network fills the viewport. Cache the dense horizon once per resize.
 (() => {
   const sky = document.querySelector('#horizon');
   const ctx = sky.getContext('2d');
@@ -150,22 +151,26 @@
   const pen = dust.getContext('2d');
   const stars = [];
   const cursor = {x:0,y:0,active:false,power:0};
-  const hero = sky.parentElement;
+  const dialog = document.querySelector('#assistant');
+  let touchTimeout;
   function follow(event) {
-    const rect = sky.getBoundingClientRect();
-    cursor.x = event.clientX-rect.left;
-    cursor.y = event.clientY-rect.top;
-    cursor.active = cursor.y>=0 && cursor.y<=rect.height;
+    cursor.x = event.clientX;
+    cursor.y = event.clientY;
+    cursor.active = true;
   }
   document.addEventListener('pointermove',follow,{passive:true});
-  hero.addEventListener('pointerdown',follow,{passive:true});
+  document.addEventListener('pointerdown',e=>{
+    clearTimeout(touchTimeout);
+    follow(e);
+  },{passive:true});
   const release = () => {cursor.active=false;};
   document.addEventListener('pointerleave',release);
   document.addEventListener('pointercancel',release);
-  document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')release();});
-  window.addEventListener('scroll',release,{passive:true});
+  document.addEventListener('pointerup',e=>{
+    if(e.pointerType!=='mouse') touchTimeout=setTimeout(release,1500);
+  });
   window.addEventListener('blur',release);
-  document.querySelector('dialog').addEventListener('close',release);
+  dialog.addEventListener('close',release);
   let width, height, apex, center, day, scale, frame, visible = true, last = 0, time = 0;
   const arc = x => apex + Math.min(height*.79,width*.71) * ((x-center)/width)**2;
   const spread = x => Math.exp(-12*((x-center)/width)**2);
@@ -183,6 +188,133 @@
     context.fillRect(-1,-1,2,2);
     context.restore();
   }
+  // A jittered grid bounds both the link length and the cost of drawing it.
+  const nodes = [], edges = [], agents = [];
+  let spacing, tint;
+  function connect(random) {
+    nodes.length = edges.length = agents.length = 0;
+    spacing = Math.max(86, Math.min(170,width/9),Math.sqrt(width*height/150));
+    const cols = Math.ceil(width/spacing)+2, rows = Math.ceil(height/spacing)+2;
+    tint = day ? ['#1562ac','#087b67','#6051c4'] : ['#69caff','#91fcca','#b599ff'];
+    function wire(a,b) {
+      a.links.push(b);
+      b.links.push(a);
+      edges.push({a,b,seed:random(),speed:.13+random()*.19});
+    }
+    for(let row=0;row<rows;row++) {
+      for(let col=0;col<cols;col++) {
+        const node = {u:(col-.5+(random()-.5)*.72)*spacing,
+          v:(row-.5+(random()-.5)*.72)*spacing,phase:random()*6.28,
+          color:tint[Math.floor(random()*3)],links:[],size:1+random()*1.6};
+        const i=nodes.length;
+        if (col) wire(node,nodes[i-1]);
+        if (row) wire(node,nodes[i-cols]);
+        if (col && row && random()<.68) wire(node,nodes[i-cols-1]);
+        nodes.push(node);
+      }
+    }
+    const interior = nodes.filter(n=>n.u>0 && n.v>80 && n.u<width && n.v<height);
+    if (!interior.length) return;
+    const count = width<670 ? 3 : 5;
+    for (let i=0;i<count;i++) {
+      const start=interior[Math.floor((i+.5)*interior.length/count)];
+      agents.push({from:start,to:start.links[0],progress:random(),color:tint[i%3],
+        speed:.15+random()*.11,phase:i*2.4,x:start.u,y:start.v});
+    }
+  }
+  function dot(x,y,r,color,alpha) {
+    ctx.globalAlpha=alpha;
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fill();
+  }
+  function signal(a,b,alpha,color) {
+    ctx.globalAlpha=alpha;
+    ctx.strokeStyle=color;
+    ctx.beginPath();
+    ctx.moveTo(a.x,a.y);
+    ctx.lineTo(b.x,b.y);
+    ctx.stroke();
+  }
+  function network(power,depth,dt) {
+    const radius=Math.min(width*.42,230);
+    const density=(.67+.33*depth)*(width<680 ? .76 : .94);
+    const scroll = root.hasAttribute('data-motion') ? 0 : scrollY*.0016;
+    ctx.lineWidth=1;
+    for(const n of nodes) {
+      n.x=n.u+spacing*.18*Math.sin(n.phase+time*.31+scroll);
+      n.y=n.v+spacing*.22*Math.cos(n.phase+time*.24+scroll);
+      const dx=cursor.x-n.x,dy=cursor.y-n.y;
+      n.pull=power*Math.max(0,1-Math.hypot(dx,dy)/radius);
+      n.x+=(dx*.4-dy*.32)*n.pull;
+      n.y+=(dy*.4+dx*.32)*n.pull;
+    }
+    for(const e of edges) {
+      const {a,b,seed,speed}=e;
+      const near=Math.max(a.pull,b.pull);
+      signal(a,b,(.105+seed*.1)*density+near*.23,a.color);
+      if (seed>.28 && near<.07) continue;
+      const t=(time*speed+seed*9)%1;
+      const x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;
+      const fade=Math.sin(t*Math.PI);
+      dot(x,y,1.8,a.color,fade*(.6+.36*near));
+      signal({x,y},{x:x-(b.x-a.x)*.085,y:y-(b.y-a.y)*.085},fade*.48,a.color);
+    }
+    for(const n of nodes) {
+      const strength=(.45+.16*Math.sin(time*1.4+n.phase))*density+n.pull*.28;
+      if(n.size>2 || n.pull>.12) glow(ctx,n.x,n.y,13,13,n.color,strength*.5);
+      dot(n.x,n.y,n.size+n.pull*2,n.color,strength);
+      if(n.pull>.2) signal(n,cursor,n.pull*.48,n.color);
+    }
+    // Agents follow actual links and converge on the pointer in a small orbit.
+    for (let i=0;i<agents.length;i++) {
+      const bot=agents[i];
+      bot.progress+=dt*bot.speed;
+      if(bot.progress>=1) {
+        const choices=bot.to.links.filter(n=>n!==bot.from && n.u>0 && n.v>64 && n.u<width && n.v<height);
+        const next=choices.length ? choices[Math.floor(Math.random()*choices.length)] : bot.from;
+        bot.from=bot.to;
+        bot.to=next;
+        bot.progress-=1;
+      }
+      const t=bot.progress, angle=bot.phase+time*.72;
+      let x=bot.from.x+(bot.to.x-bot.from.x)*t;
+      let y=bot.from.y+(bot.to.y-bot.from.y)*t;
+      const seek=power*(i<2 ? 1 : .15);
+      x+=(cursor.x+Math.cos(angle)*62-x)*seek;
+      y+=(cursor.y+Math.sin(angle)*50-y)*seek;
+      const ease=dt ? 1-Math.exp(-dt*6) : 1;
+      bot.x+=(x-bot.x)*ease;
+      bot.y+=(y-bot.y)*ease;
+      const bright=seek>.3;
+      const alpha=bright ? .9 : .48+depth*.23;
+      ctx.save();
+      ctx.translate(bot.x,bot.y+Math.sin(angle*3)*3);
+      ctx.rotate(Math.sin(angle*2)*.14);
+      const size=(width<600 ? .8 : 1)*(bright ? 1.17 : 1);
+      ctx.scale(size,size);
+      glow(ctx,0,0,29,29,bot.color,alpha*.32);
+      ctx.lineWidth=1.4;
+      signal({x:0,y:-8},{x:0,y:-12},alpha,bot.color);
+      dot(0,-13,2,bot.color,alpha);
+      ctx.beginPath();
+      ctx.roundRect(-11,-8,22,16,7);
+      ctx.fillStyle=day?'#f7faff':'#061225';
+      ctx.fill();
+      ctx.strokeStyle=bot.color;
+      ctx.stroke();
+      const blink=Math.sin(time*1.4+bot.phase)>.985;
+      for(const side of [-1,1]) {
+        ctx.beginPath();
+        ctx.roundRect(side*4-1.5,blink?-1:-3,3,blink?2:6,1);
+        ctx.fillStyle=bot.color;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.globalAlpha=1;
+  }
   function build() {
     width = sky.clientWidth;
     height = sky.clientHeight;
@@ -190,7 +322,7 @@
     scale = Math.min(devicePixelRatio,1.5,Math.sqrt(3200000/(width*height)));
     day = root.dataset.theme === 'light';
     const compact = width <= 850;
-    apex = height*(compact ? .895 : .815);
+    apex = height*(compact ? .88 : .755);
     center = width*(compact ? .5 : .54);
     sky.width = dust.width = Math.round(width*scale);
     sky.height = dust.height = Math.round(height*scale);
@@ -230,34 +362,38 @@
     }
     glow(pen,center,apex,width*.18,height*.11,'#559cff',.45);
     glow(pen,center,apex,width*.11,height*.05,'#e1f6ff',.75);
+    connect(random);
     sync();
   }
-  function draw() {
+  function draw(dt=0) {
+    const depth = Math.min(1,Math.max(0,scrollY/Math.max(1,height*.62)));
+    const skyLight = 1-depth*.85;
     ctx.clearRect(0,0,width,height);
+    ctx.globalAlpha = skyLight;
     ctx.drawImage(dust,0,0,width,height);
     ctx.globalCompositeOperation = day ? 'source-over' : 'lighter';
-    const active = cursor.active && !document.querySelector('dialog[open]');
+    const active = cursor.active && !dialog.open;
     cursor.power = root.hasAttribute('data-motion') ? 0 : cursor.power + ((active ? 1 : 0)-cursor.power)*.24;
     const power = cursor.power;
     const reach = Math.min(175,width*.29);
     const skyColor = day ? '#4074de' : '#38adff';
-    if (power>.01) glow(ctx,cursor.x,cursor.y,reach,reach,skyColor,power*.24);
+    if (power>.01) glow(ctx,cursor.x,cursor.y,reach,reach,skyColor,power*.2);
     let lines = 0;
     for (const star of stars) {
       const angle = time*star.speed + star.phase;
       let x = star.x+Math.sin(angle*.55)*12;
       let y = star.y+Math.cos(angle*.65)*5;
-      let strength = star.opacity*(.63+.37*Math.sin(angle*1.8));
+      let strength = star.opacity*skyLight*(.63+.37*Math.sin(angle*1.8));
       const dx = cursor.x-x, dy = cursor.y-y;
       const distance = Math.sqrt(dx*dx+dy*dy);
       const pull = power*Math.max(0,1-distance/reach);
       if (pull>.01) {
         x += (dx*.8-dy*.45)*pull;
         y += (dy*.8+dx*.45)*pull;
-        strength = Math.min(1,strength+pull*.94);
+        strength = Math.min(1,strength+pull*.64);
         if (pull>.24 && lines<10) {
           ctx.strokeStyle = day ? '#274cc5' : '#82dbff';
-          ctx.globalAlpha = pull*.48;
+          ctx.globalAlpha = pull*.38;
           ctx.lineWidth = .8;
           ctx.beginPath();
           ctx.moveTo(cursor.x,cursor.y);
@@ -275,29 +411,32 @@
     }
     const x = center + Math.sin(time*.31)*width*.09*(1-power) + (cursor.x-center)*power*.45;
     const y = arc(x);
-    const intensity = .8+.19*Math.cos(time*1.7);
+    const intensity = (.8+.19*Math.cos(time*1.7))*skyLight;
     glow(ctx,x,y,92,16,'#8bceff',intensity);
     glow(ctx,x,y,38,2,'#ffffff',intensity);
     glow(ctx,x,y,2,23,'#ffffff',intensity);
     glow(ctx,x,y,11,11,'#ffffff',intensity);
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
+    network(power,depth,dt);
   }
   function loop(now) {
     if (now-last >= (cursor.active ? 25 : 40)) {
-      time += Math.min(80,now-last)/1000;
+      const dt = Math.min(80,now-last)/1000;
+      time += dt;
       last = now;
-      draw();
+      draw(dt);
     }
     frame=requestAnimationFrame(loop);
   }
   function sync() {
     cancelAnimationFrame(frame);
-    if (!visible || document.hidden || !width) return;
+    if (!visible || document.hidden || !width || dialog.open) return;
     draw();
     last=performance.now();
     if (!root.hasAttribute('data-motion')) frame=requestAnimationFrame(loop);
   }
+  new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
   new ResizeObserver(build).observe(sky);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(sky);
   new MutationObserver(()=>day !== (root.dataset.theme === 'light') ? build() : sync())
@@ -361,6 +500,36 @@
   ];
   const button = document.querySelector('#vijay-facts');
   const label = button.querySelector('span');
+  const tools = document.querySelector('#sky-tools');
+  const more = document.querySelector('#more-facts');
+  const info = document.querySelector('#sky-fact');
+  const visual = document.querySelector('.visual');
+  const controls = [...visual.querySelectorAll('.git-star,#motion')];
+  function closeFact() {
+    info.hidden=true;
+    more.setAttribute('aria-expanded','false');
+  }
+  more.onclick = () => {
+    info.hidden=false;
+    more.setAttribute('aria-expanded','true');
+    next();
+    schedule();
+  };
+  info.querySelector('button').onclick = () => { closeFact(); more.focus(); };
+  document.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && !info.hidden) { closeFact(); more.focus(); }
+  });
+  document.addEventListener('pointerdown',e=>{
+    if(!tools.contains(e.target)) closeFact();
+  });
+  // Move the real controls, preserving their behavior and single tab stops.
+  new IntersectionObserver(([entry])=>{
+    const docked = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 76);
+    if (docked === !tools.hidden) return;
+    closeFact();
+    tools.hidden=!docked;
+    (docked ? tools : visual).append(...controls);
+  },{rootMargin:'-76px 0px 0px 0px'}).observe(visual);
   const root = document.documentElement;
   let deck = [], timer;
   function next() {
@@ -373,6 +542,7 @@
       if (deck.at(-1)===label.textContent) deck.reverse();
     }
     label.textContent = deck.pop();
+    info.querySelector('span').textContent=label.textContent;
     if (!root.hasAttribute('data-motion')) {
       label.animate?.([{opacity:.2,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:330});
     }
@@ -381,7 +551,7 @@
     clearTimeout(timer);
     if (document.hidden || root.hasAttribute('data-motion')) return;
     timer = setTimeout(() => {
-      if (button.closest('.in-view') && !button.matches(':hover,:focus-visible') && !document.querySelector('dialog[open]')) next();
+      if ((button.closest('.in-view') || !info.hidden) && !button.matches(':hover,:focus-visible') && !tools.matches(':hover') && !document.querySelector('dialog[open]')) next();
       schedule();
     },9200);
   }
@@ -429,8 +599,8 @@
       spark(x,y,(i+Math.random())*Math.PI*2/n,range*(.32+.68*Math.random()),2+Math.random()*5,420+Math.random()*300);
     }
   }
-  document.querySelector('.hero').addEventListener('click', e=>{
-    if (!enabled() || e.target.closest('a,button')) return;
+  document.addEventListener('click', e=>{
+    if (!enabled() || e.target.closest('a,button,header,dialog,input') || !e.detail) return;
     burst(e.clientX,e.clientY,19,78);
   });
   for (const link of document.querySelectorAll('.git-star')) {

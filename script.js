@@ -100,6 +100,43 @@ function message(content, question = false) {
   log.scrollTop = log.scrollHeight;
   return p;
 }
+// A local activity indicator. It makes no requests and exposes no model internals.
+function thinkingIndicator() {
+  const row = document.createElement('div');
+  row.className = 'thinking';
+  const label = document.createElement('span');
+  label.textContent = 'Thinking…';
+  const ns = 'http://www.w3.org/2000/svg';
+  const graph = document.createElementNS(ns,'svg');
+  graph.setAttribute('viewBox','0 0 252 80');
+  graph.setAttribute('aria-hidden','true');
+  const layers = [1,3,5,4,3,1].map((count,i)=>Array.from({length:count},(_,j)=>({
+    x:11+i*46, y:40+(j-(count-1)/2)*16
+  })));
+  // One path per layer keeps the pulses in sync as the network branches.
+  layers.slice(1).forEach((layer,i)=>{
+    const d = layers[i].flatMap(a=>layer.map(b=>
+      'M'+a.x+' '+a.y+' L'+b.x+' '+b.y)).join(' ');
+    const lines = document.createElementNS(ns,'path');
+    lines.setAttribute('d',d);
+    const pulse = lines.cloneNode();
+    pulse.classList.add('flow-pulse');
+    pulse.style.animationDelay = i*.26+'s';
+    graph.append(lines,pulse);
+  });
+  layers.forEach((layer,i)=>layer.forEach(({x,y})=>{
+    const dot = document.createElementNS(ns,'circle');
+    dot.setAttribute('cx',x);
+    dot.setAttribute('cy',y);
+    dot.setAttribute('r',i===0 || i===layers.length-1 ? 5 : 3.3);
+    dot.style.animationDelay = i*.26+'s';
+    graph.append(dot);
+  }));
+  row.append(graph,label);
+  log.append(row);
+  log.scrollTop=log.scrollHeight;
+  return row;
+}
 function showWelcome(visible) {
   welcome.hidden = !visible;
   log.hidden = clearChat.hidden = visible;
@@ -159,8 +196,7 @@ form.onsubmit = async e => {
   form.querySelector('button').disabled = true;
   input.value = '';
   const questionRow = message(question, true);
-  const busy = message('Thinking…');
-  busy.classList.add('thinking');
+  const busy = thinkingIndicator();
   const timer = setTimeout(() => pending?.abort('timeout'), 30000);
   try {
     const answer = await askAssistant(question, signal);

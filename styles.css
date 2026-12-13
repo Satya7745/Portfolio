@@ -248,12 +248,13 @@ body:has(dialog[open]){overflow:hidden}
   .brand{font-size:15px}
 }
 
-/* Stretch the sky to the viewport without widening the content grid. */
+/* A single viewport-sized canvas stays behind the whole document. */
+body{isolation:isolate}
 .hero{isolation:isolate}
 #horizon{
-  width:100vw;left:50%;transform:translateX(-50%);z-index:-1;
+  position:fixed;inset:0;width:100%;height:100%;z-index:-1;
   background:radial-gradient(ellipse at 57% 87%,#0f3863 0%,#061a30 40%,transparent 79%);
-  mask-image:linear-gradient(transparent,#000 14%,#000 91%,transparent)
+  mask-image:linear-gradient(transparent,#000 12%,#000 94%,#000a)
 }
 [data-theme=light] #horizon{background:radial-gradient(ellipse at 57% 87%,#c0dcff,#e4efff 50%,transparent 79%)}
 .hero .intro p{color:color-mix(in srgb,var(--fg) 78%,var(--bg))}
