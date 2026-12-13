@@ -75,17 +75,19 @@
     }
   }
   for (const path of select('.skill-art path,.skill-art circle')) path.setAttribute('pathLength', '1');
-  for (const group of select('.metrics,.expertise,.timeline-copy>div,.project-stack,.project-story,.visual,details,.links,#starters')) {
+  for (const group of select('.metrics,.expertise,.timeline-copy>div,.project-stack,.project-story,.visual,.credential-grid,.project-list,.links,#starters')) {
     [...group.children].forEach((item,i) => item.style.setProperty('--index',i));
   }
-  for (const button of select('.replay')) {
-    const flow = button.previousElementSibling;
-    button.addEventListener('click', () => {
-      flow.classList.remove('run');
-      void flow.offsetWidth;
-      flow.classList.add('run');
-    });
-  }
+  // Keep the medal glint near the pointer. It never changes the hit area.
+  const grid = document.querySelector('.credential-grid');
+  grid.addEventListener('pointermove', event => {
+    if (page.dataset.motion || event.pointerType !== 'mouse') return;
+    const card = event.target.closest('.credential-row');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--x', (event.clientX - rect.left)+'px');
+    card.style.setProperty('--y', (event.clientY - rect.top)+'px');
+  });
   if (!('IntersectionObserver' in window)) return;
   const reveal = new IntersectionObserver(entries => {
     for (const {target,isIntersecting} of entries) {
@@ -94,14 +96,13 @@
       reveal.unobserve(target);
     }
   }, {rootMargin:'0px 0px -2% 0px'});
-  select('.caption, section:not(.hero) h2, .metrics, .project-trigger, .timeline article, .bio, .expertise>div, #credentials, #contact, footer')
+  select('.caption, section:not(.hero) h2, .metrics, .project-trigger, .timeline article, .bio, .expertise>div, .credential-row, #contact, footer')
     .forEach(el => reveal.observe(el));
 
-  const flows = new IntersectionObserver(entries => {
-    for (const {target,isIntersecting} of entries) {
-      if (isIntersecting) target.classList.add('run');
-      else if (target.closest('[hidden]')) target.classList.remove('run');
-    }
-  }, {threshold: .45});
-  select('.architecture-mini').forEach(el => flows.observe(el));
+  // Only run the continuous loops while their sections are in view.
+  const loops = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) target.classList.toggle('in-view',isIntersecting);
+  });
+  select('.hero, .metrics, .project-item, .architecture-mini, .timeline, .bio, .expertise, .credential-grid, #contact, footer')
+    .forEach(el => loops.observe(el));
 })();

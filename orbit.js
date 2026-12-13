@@ -73,6 +73,19 @@
       for (let j=0;j<3;j++){
         const u = t*(.24+i*.042)+i*1.8+j*2.094;
         const px=a*cos(u), py=b*sin(u);
+        // A tapered arc makes each satellite's direction easy to follow.
+        if (!j) {
+          for (let tail=0;tail<10;tail++) {
+            const end=u-tail*.044;
+            ctx.beginPath();
+            ctx.ellipse(0,0,a,b,0,end-.05,end);
+            ctx.globalAlpha=(10-tail)*.085;
+            ctx.lineWidth=(10-tail)*.26;
+            ctx.stroke();
+          }
+          ctx.globalAlpha=1;
+          ctx.lineWidth=1;
+        }
         ctx.beginPath();
         ctx.fillStyle=color;
         ctx.shadowColor=color;

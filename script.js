@@ -78,7 +78,6 @@ projects.forEach(item => {
 function navigate() {
   const target = document.getElementById(location.hash.slice(1));
   if (projects.includes(target)) expand(target, true);
-  if (target?.tagName === 'DETAILS') target.open = true;
   target?.scrollIntoView();
 }
 addEventListener('hashchange', navigate);
@@ -136,7 +135,7 @@ async function askAssistant(question, signal) {
   });
   if (!response.ok) throw Error(String(response.status));
   const data = await response.json();
-  if (!data.answer || typeof data.answer !== 'string') throw Error();
+  if (typeof data.answer !== 'string' || !data.answer.trim() || data.answer.length > 800) throw Error();
   return data.answer;
 }
 form.onsubmit = async e => {
@@ -155,7 +154,7 @@ form.onsubmit = async e => {
   try {
     const answer = await askAssistant(question, signal);
     if (signal.aborted) return;
-    historyTurns = [...historyTurns.slice(-3), {question, answer:answer.slice(0,800)}];
+    historyTurns = [...historyTurns.slice(-3), {question, answer}];
     message(answer);
   } catch (error) {
     if (!signal.aborted || signal.reason === 'timeout') {

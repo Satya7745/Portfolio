@@ -2,9 +2,9 @@
 
 [Live portfolio](https://satya7745.github.io/Portfolio/)
 
-GitHub Pages serves the static frontend. A hosted Worker handles Gemini chat at https://satya7745-portfolio-ai.dazzlingdrake5.chatgpt.site/api/chat. It uses the Gemini Interactions API with gemini-3.5-flash-lite, a 512-token response cap, and up to four recent exchanges as alternating user and assistant messages. Chat history is held in browser memory and the model request sets store to false. There is no keyword fallback.
+GitHub Pages serves the static frontend. A hosted Worker handles Gemini chat at https://satya7745-portfolio-ai.dazzlingdrake5.chatgpt.site/api/chat. It uses the Gemini Interactions API with gemini-3.5-flash-lite, a 1,024-token generation budget (2,048 for the backup) and a limit of 800 characters per reply, and up to four recent exchanges as alternating user and assistant messages. Chat history is held in browser memory and the model request sets store to false. There is no keyword fallback.
 
-The hosted server reads GEMINI_API_KEY from a secret. Never put credentials in frontend files or Git. D1 enforces a shared limit of 10 requests per UTC minute and 100 per UTC day. For a transient failure, the Worker can retry once on gemini-3.8-flash. Both attempts count toward the shared quota. Backup traffic is additionally capped at four per UTC minute and 18 per UTC day. The usage table stores aggregate counters only. Limits count requests before calling Google, including unsuccessful attempts.
+The hosted server reads GEMINI_API_KEY from a secret. Never put credentials in frontend files or Git. D1 enforces a shared limit of 10 requests per UTC minute and 100 per UTC day. For an incomplete reply or transient failure, the Worker can retry once on gemini-3.8-flash. Both attempts count toward the shared quota. Backup traffic is additionally capped at four per UTC minute and 18 per UTC day. The usage table stores aggregate counters only. Limits count requests before calling Google, including unsuccessful attempts.
 
 ## Update the public context
 

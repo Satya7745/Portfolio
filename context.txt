@@ -8,7 +8,7 @@ Incident Management MCP (37 tools). This is a separate project. Its tools connec
 
 Natural-Language-to-KQL Agent. The agent uses RAG over Kusto schema, field values and example queries. It validates and executes KQL, then gives the analyst the query, rows and a summary. It supports joins, nested filters, aggregations and time series.
 
-Security Response Agent Studio. Engineers compose agents with scoped tools, knowledge, model choices and handoffs in Azure AI Foundry and custom runtimes. Managed identity, traces and human approval govern consequential actions.
+Security Response Agent Studio is a low-code workspace for building specialized investigation agents. Security engineers define the role, knowledge sources, permitted tools and handoffs for each agent. For example, an agent can query Kusto and check incident records against engineering guidance. Azure AI Foundry or a custom runtime runs the workflow with managed identity, records an audit trace and requires human approval for consequential actions.
 
 DevOps Investigation Agent. This read-only agent correlates incidents with Azure DevOps wikis, Git commits, work items, builds, logs and deployment artifacts.
 

@@ -5,11 +5,9 @@
   animation:none!important;
   transition:none!important;
 }
-:root[data-motion] .replay { display:none }
 :root[data-motion] .rail::before { transform:scaleY(1) }
 @media (prefers-reduced-motion:reduce) {
   *::before {animation:none!important;transition:none!important}
-  .replay {display:none}
 }
 
 /* Navigation and hero */
@@ -19,7 +17,7 @@ nav.open {animation:unfold .3s var(--ease)}
 .visual canvas {animation:form-orbit 1.2s var(--ease)}
 .visual .node {animation:node-in .65s var(--ease) backwards;animation-delay:calc(.2s + var(--index) * .08s)}
 .status i {position:relative}
-.status i::after {content:"";position:absolute;inset:-2px;border:1px solid;border-radius:50%;animation:beacon 2s ease-out 2;opacity:0}
+.status i::after {content:"";position:absolute;inset:-2px;border:1px solid;border-radius:50%;animation:beacon 3s ease-out infinite;opacity:0}
 .btn svg,.inline svg,.links svg,footer a,.credential-row small {transition:transform .35s var(--ease)}
 :is(.inline,.links a,.actions .btn):hover svg {transform:translate(3px,-3px)}
 .ctas a:hover svg {transform:translateY(4px)}
@@ -39,7 +37,7 @@ nav.open {animation:unfold .3s var(--ease)}
 .caption {display:flex;align-items:center;gap:12px}
 .caption::before {content:"";width:30px;height:1px;background:var(--lime);transform-origin:left}
 .caption.entered::before {animation:underline .65s var(--ease)}
-section:not(.hero) h2.entered {animation:unfold .74s var(--ease)}
+section:not(.hero) h2.entered {animation:head-rise .7s var(--ease)}
 section:not(.hero) h2.entered span {display:inline-block;animation:dot-in .6s .18s var(--ease) backwards}
 .project-trigger {position:relative}
 .project-trigger.entered {animation:row-in .55s var(--ease)}
@@ -52,18 +50,11 @@ section:not(.hero) h2.entered span {display:inline-block;animation:dot-in .6s .1
 .project-toggle::after {transform:rotate(90deg)}
 [aria-expanded=true] .project-toggle {transform:rotate(135deg);background:var(--button);color:#101509}
 .project-story>div,.project-stack span {animation:rise .46s var(--ease) backwards;animation-delay:calc(.07s + var(--index)*.065s)}
-.architecture-mini {margin-bottom:12px;gap:0}
+.architecture-mini {margin:32px 0;gap:0}
 .architecture-mini :is(span,strong) {padding:11px 15px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-size:.94rem;max-width:29%;text-align:center}
 .architecture-mini strong {color:var(--lime);border-color:color-mix(in srgb,var(--lime) 32%,var(--line))}
 .architecture-mini i {background:color-mix(in srgb,var(--lime) 38%,var(--line))}
 .architecture-mini i::after {content:"";position:absolute;width:7px;height:7px;top:50%;left:0;transform:translate(-50%,-50%);border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);opacity:0}
-.run :is(span,strong) {animation:step-lit .85s ease-out}
-.run i::after {animation:packet .7s .28s ease-in-out}
-.run strong {animation-delay:.91s}
-.run i:last-of-type::after {animation-delay:1.12s}
-.run span:last-child {animation-delay:1.75s}
-.replay {display:flex;align-items:center;gap:7px;font:13px var(--mono);color:var(--muted);padding:9px 0 16px;margin:0 auto 9px}
-.replay:hover svg {animation:turn .6s var(--ease)}
 
 /* Draw the career path as its milestones pass the reading line. */
 .timeline {position:relative;padding-left:38px}
@@ -82,8 +73,7 @@ section:not(.hero) h2.entered span {display:inline-block;animation:dot-in .6s .1
 .portrait {position:relative;overflow:hidden;border-radius:18px;isolation:isolate}
 .portrait img {display:block;transition:transform .7s var(--ease)}
 .portrait:hover img {transform:scale(1.045)}
-.bio.entered .portrait {animation:unfold .85s var(--ease)}
-.bio.entered .portrait::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#aaff552d 49%,#aaff55aa 50%,transparent 51%);animation:scan 1.45s var(--ease) both}
+.bio.entered .portrait {animation:head-rise .85s var(--ease)}
 .bio.entered :is(h3,p,.inline) {animation:rise .62s var(--ease) backwards}
 .bio.entered p {animation-delay:.12s}
 .bio.entered p+p,.bio.entered .inline {animation-delay:.22s}
@@ -94,20 +84,12 @@ section:not(.hero) h2.entered span {display:inline-block;animation:dot-in .6s .1
 .entered .skill-art>* {stroke-dasharray:1;animation:sketch 1.3s .18s var(--ease) backwards}
 .entered .skill-art>*:nth-child(even) {animation-delay:.4s}
 .expertise>div:hover .skill-art {transform:translateY(-5px)}
-.expertise>div:hover .skill-art>* {animation-name:redraw}
-#credentials.entered {animation:rise .55s var(--ease)}
-#credentials summary {list-style:none}
-#credentials summary::-webkit-details-marker {display:none}
-#credentials summary::after {content:"+";float:right;color:var(--green);transition:transform .4s var(--ease)}
-#credentials[open] summary::after {transform:rotate(135deg)}
-#credentials[open] .credential-row {animation:row-in .45s var(--ease) backwards;animation-delay:calc(var(--index)*45ms)}
 .credential-row:hover small {transform:translate(-5px,-2px)}
 @media(max-width:850px){
   .portrait {width:145px;margin-bottom:25px}
   .portrait img {margin:0}
   .architecture-mini :is(span,strong) {max-width:100%}
   .architecture-mini i::after {left:50%;top:0}
-  .run i::after {animation-name:packet-down}
   .timeline {padding-left:29px}
   .timeline article::before {left:-29px}
 }
@@ -117,9 +99,9 @@ section:not(.hero) h2.entered span {display:inline-block;animation:dot-in .6s .1
 .flight {position:absolute;width:52%;height:auto;right:0;top:50%;transform:translateY(-50%);color:var(--lime);z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 25%)}
 .plane {transform-origin:520px 160px}
 .streak {stroke-width:3;stroke-dasharray:9 100;opacity:0}
-#contact.entered .plane {animation:take-off 1.35s var(--ease) backwards,drift 5s 1.35s ease-in-out infinite}
+#contact.in-view .plane {animation:take-off 1.35s var(--ease) backwards,drift 5s 1.35s ease-in-out infinite}
 #contact.entered .trails {animation:unfold 1.45s var(--ease) backwards}
-#contact.entered .streak {animation:transmit 3s .2s ease-in-out infinite}
+#contact.in-view .streak {animation:transmit 3s .2s ease-in-out infinite}
 #contact.entered:has(a:hover) .streak {animation-duration:1.1s}
 #contact.entered :is(.links a,.inline),footer.entered {animation:rise .52s var(--ease) backwards;animation-delay:calc(.13s + var(--index,0)*.08s)}
 footer a:hover {transform:translateY(-3px)}
@@ -151,13 +133,7 @@ dialog form button:disabled {opacity:.6;cursor:wait}
 @keyframes dot-in {from{translate:0 -30px;opacity:0}60%{translate:0 2px}80%{translate:0 -3px}}
 @keyframes roll {from{visibility:visible;translate:0 0;color:var(--fg)}to{visibility:visible;translate:0 -300%;color:var(--fg)}}
 @keyframes mask-figure {from,to{color:transparent}}
-@keyframes step-lit {0%,100%{box-shadow:none}30%{box-shadow:0 0 0 1px var(--lime),0 0 18px #99fa4524;translate:0 -3px}}
-@keyframes packet {0%{opacity:0;left:0}15%,85%{opacity:1}100%{opacity:0;left:100%}}
-@keyframes packet-down {0%{opacity:0;top:0}15%,85%{opacity:1}100%{opacity:0;top:100%}}
-@keyframes turn {from{rotate:-360deg}}
-@keyframes scan {from{translate:0 -70%}to{translate:0 70%}}
 @keyframes sketch {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes redraw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes take-off {from{opacity:0;transform:translate(-260px,90px) rotate(14deg) scale(.65)}}
 @keyframes drift {50%{transform:translate(8px,-9px) rotate(-2deg)}}
 @keyframes transmit {0%{stroke-dashoffset:10;opacity:0}15%,55%{opacity:1}75%,100%{stroke-dashoffset:-100;opacity:0}}
@@ -214,3 +190,130 @@ footer.wrap {padding-right:max(0px,calc(100px - (100vw - 100%)/2))}
   footer a {white-space:nowrap}
 }
 @keyframes blink {0%,69%,73%,100%{transform:scaleY(1)}71%{transform:scaleY(.1)}}
+
+/* Follow the same signal through the hero, project list and open workflows. */
+@keyframes head-rise {from{opacity:.15;translate:0 20px;clip-path:inset(0 0 80%)}to{clip-path:inset(-10%)}}
+.hero.in-view .node svg {animation:signal 6s calc(var(--index) * 1.5s) infinite}
+@keyframes signal {0%,26%,100%{filter:none}12%{filter:drop-shadow(0 0 6px currentColor);scale:1.18}}
+.hero.in-view .ctas button svg {animation:spark-turn 5s infinite}
+@keyframes spark-turn {0%,65%{rotate:0deg}85%,100%{rotate:90deg}}
+.hero.in-view .status i::after {animation-duration:3.5s}
+.metrics.in-view .hand {transform-origin:center;animation:revolve 7s linear infinite}
+.metrics.in-view .meter-bars path:not(:first-child) {transform-origin:center 16px;animation:bar-lift 3s infinite ease-in-out}
+.metrics.in-view .meter-bars path:nth-child(3) {animation-delay:-2s}
+.metrics.in-view .meter-bars path:nth-child(4) {animation-delay:-1s}
+.metrics.in-view .meter-brain rect,.expertise.in-view .skill-art circle {animation:receive 4s infinite}
+.metrics.in-view .meter-brain rect:nth-child(3),.skill-art circle:nth-child(3) {animation-delay:.65s}
+.metrics.in-view .meter-brain rect:nth-child(4),.skill-art circle:nth-child(4) {animation-delay:1.3s}
+.skill-art circle:nth-child(5) {animation-delay:1.95s}
+@keyframes receive {0%,40%,100%{fill:transparent}16%{fill:var(--green)}}
+@keyframes bar-lift {0%,100%{scale:1 1}50%{scale:1 .35}}
+@keyframes revolve {to{rotate:1turn}}
+.project-trigger {grid-template-columns:4% minmax(0,1fr) 12% 20% 38px}
+.trace {width:min(100%,106px);height:auto;color:var(--lime);justify-self:center;stroke-width:1.4}
+.trace path:first-child {opacity:.28}
+.trace path+path {stroke-width:2.5;stroke-dasharray:10 90;stroke-linecap:round}
+.trace circle {fill:var(--bg)}
+.in-view .trace path+path {animation:stream 4.4s linear infinite;animation-delay:calc(var(--index)*-.87s)}
+.project-trigger:is(:hover,[aria-expanded=true]) .trace path+path {animation-duration:2.2s;filter:drop-shadow(0 0 3px var(--lime))}
+.project-trigger:is(:hover,[aria-expanded=true]) .trace circle {fill:var(--green)}
+@keyframes stream {to{stroke-dashoffset:-100}}
+.architecture-mini {--cycle:4.4s}
+.architecture-mini i::before {content:"";position:absolute;inset:-1px 0;background:linear-gradient(90deg,transparent,var(--green),transparent) no-repeat;background-size:45% 100%;opacity:0}
+.architecture-mini.in-view :is(span,strong) {animation:focus-node var(--cycle) ease-in-out infinite}
+.architecture-mini.in-view i::before {animation:wave-track var(--cycle) .35s ease-in-out infinite}
+.architecture-mini.in-view i::after {animation:move-dot var(--cycle) .35s ease-in-out infinite}
+.architecture-mini.in-view strong {animation-delay:1.35s}
+.architecture-mini.in-view i:last-of-type::before,.architecture-mini.in-view i:last-of-type::after {animation-delay:1.7s}
+.architecture-mini.in-view span:last-child {animation-delay:2.7s}
+@keyframes focus-node {
+  0%,28%,100%{box-shadow:0 0 0 transparent}
+  9%{border-color:var(--green);box-shadow:0 0 15px #96ff4229;background:color-mix(in srgb,var(--bg),var(--lime) 10%)}
+}
+@keyframes move-dot {0%{opacity:0;left:0}3%,21%{opacity:1}24%,100%{opacity:0;left:100%}}
+@keyframes wave-track {0%{opacity:0;background-position:-70% 0}4%,20%{opacity:.8}24%,100%{opacity:0;background-position:160% 0}}
+@keyframes move-down {0%{opacity:0;top:0}3%,21%{opacity:1}24%,100%{opacity:0;top:100%}}
+@keyframes wave-down {0%{opacity:0;background-position:0 -70%}4%,20%{opacity:.8}24%,100%{opacity:0;background-position:0 160%}}
+@media(max-width:1050px){
+  .project-trigger {grid-template-columns:5% minmax(0,1fr) 12% 38px}
+  nav {gap:18px}
+}
+@media(max-width:850px){
+  .architecture-mini.in-view i::after {animation-name:move-down}
+  .architecture-mini.in-view i::before {inset:0 -1px;animation-name:wave-down;background-image:linear-gradient(transparent,var(--green),transparent);background-size:100% 45%}
+  .architecture-mini i {min-height:42px}
+}
+@media(max-width:620px){
+  .project-trigger {grid-template-columns:minmax(0,1fr) 62px 30px;gap:8px 14px;padding-block:20px}
+  .project-toggle {grid-column:3;grid-row:1}
+  .project-name {grid-column:1/-1;grid-row:2}
+  .trace {width:62px}
+  .project-meta {display:block;grid-column:1;grid-row:1;padding-left:30px;font-size:11px}
+  .project-number {grid-column:1;grid-row:1;align-self:center;font-size:12px}
+  .project-trigger:hover .project-name {transform:none}
+  .metrics svg {display:block;margin:auto auto 10px;font-size:17px}
+  .metrics>div {display:block}
+}
+
+/* A moving highlight follows the visible part of the career rail. */
+.rail i {position:absolute;inset:0;overflow:hidden;transform-origin:top;clip-path:inset(0 0 calc((1 - var(--fill,0))*100%))}
+.rail i::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 0%,#fff 12%,transparent 14%);translate:0 -20%}
+.timeline.in-view .rail i::after {animation:rail-travel 4s infinite linear}
+@keyframes rail-travel {to{translate:0 100%}}
+.timeline.in-view .reached::after {content:"";position:absolute;left:-38px;top:38px;width:14px;height:14px;border-radius:50%;border:1px solid var(--lime);opacity:0;animation:beacon 4s ease-out infinite}
+.timeline.in-view .reached:nth-child(3)::after {animation-delay:.95s}
+.timeline.in-view .reached:nth-child(4)::after {animation-delay:1.9s}
+.timeline.in-view .reached:nth-child(5)::after {animation-delay:2.85s}
+@media(max-width:850px){.timeline.in-view .reached::after{left:-29px}}
+.portrait {padding:3px;background:var(--line)}
+.portrait img {margin:0;border-radius:16px}
+.portrait::before {position:absolute;content:"";inset:-28%;z-index:-1;background:conic-gradient(transparent 17%,var(--lime),transparent 36%,transparent 67%,#5dd7bb,transparent 86%)}
+.bio.in-view .portrait::before {animation:revolve 9s infinite linear}
+.expertise.in-view>div:nth-child(2) .skill-art :is(circle,path:last-child) {animation:seek 5s ease-in-out infinite}
+.expertise.in-view>div:nth-child(3) .skill-art path:first-child {stroke-dasharray:1;animation:heartbeat 4s infinite}
+.expertise.in-view>div:nth-child(4) .skill-art path:last-child {animation:assess 5s infinite}
+@keyframes seek {0%,100%{translate:0 0}40%{translate:-15px -5px}70%{translate:-5px -8px}}
+@keyframes heartbeat {0%{stroke-dashoffset:1;opacity:.25}50%,90%{stroke-dashoffset:0;opacity:1}100%{opacity:.25}}
+@keyframes assess {0%,100%{stroke-dashoffset:0}45%{stroke-dashoffset:0;fill:transparent}68%{fill:#9dff5729;stroke-dashoffset:.22}}
+@media(max-width:850px){.portrait img{width:100%}}
+@media(min-width:851px) and (max-width:1000px){.bar{gap:8px}.actions{gap:10px}.brand{font-size:18px}nav{font-size:14px;gap:14px}}
+
+/* The credential collection is always open. */
+#credentials h2 {margin-bottom:18px}
+.credential-count {margin-bottom:34px}
+.credential-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.credential-row {
+  --x:50%;--y:50%;position:relative;isolation:isolate;
+  display:flex;flex-direction:column;align-items:stretch;gap:19px;
+  background:var(--panel);padding:22px 24px;border-radius:18px;
+  border:1px solid var(--line);overflow:hidden;transition:transform .4s var(--ease),border-color .4s;
+}
+.credential-row.entered {animation:card-in .55s var(--ease) backwards}
+.credential-row:nth-child(3n+2) {animation-delay:.065s}
+.credential-row:nth-child(3n) {animation-delay:.13s}
+.credential-row::before {content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(180px circle at var(--x) var(--y),color-mix(in srgb,var(--lime) 11%,transparent),transparent)}
+.credential-row:is(:hover,:focus-visible) {transform:translateY(-4px);border-color:color-mix(in srgb,var(--lime) 60%,var(--line));color:var(--fg)}
+.credential-row:is(:hover,:focus-visible)::before {opacity:1}
+.credential-row .issuer,.credential-row .award {display:flex;gap:9px;align-items:center;color:var(--muted);font-size:14px}
+.issuer svg {width:22px;height:22px;stroke:none;color:var(--fg)}
+.issuer svg:has([href="#academy"]){color:#ff7d74}
+.credential-row strong {font-size:clamp(19px,1.55vw,23px);font-weight:550;line-height:1.2;letter-spacing:-.035em;flex:1}
+.credential-row .award {font-size:13px;border-top:1px solid var(--line);padding-top:15px;gap:7px}
+.award svg {color:var(--lime);width:19px;height:19px}
+.award small {font-size:14px;margin-left:auto;font-weight:500}
+.credential-row::after {position:absolute;content:"";height:1px;width:42%;top:0;left:0;background:linear-gradient(90deg,transparent,var(--lime),transparent);opacity:0}
+.credential-grid.in-view .credential-row::after {animation:seal 7s calc(var(--index)*.62s) infinite}
+.credential-grid.in-view .award svg {animation:signal 7s calc(var(--index)*.62s) infinite}
+@keyframes seal {0%{translate:-100%;opacity:0}6%,15%{opacity:1}22%,100%{translate:250%;opacity:0}}
+@keyframes card-in {from{opacity:0;translate:0 21px;scale:.98}}
+@media(max-width:980px){.credential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+  .credential-grid{grid-template-columns:1fr;gap:12px}
+  .credential-row{padding:17px;gap:15px}
+  .credential-row .award{padding-top:11px}
+  .credential-count{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .skill-art>*{stroke-dashoffset:0}
+  .trace path+path {display:none}
+}

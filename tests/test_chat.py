@@ -39,12 +39,12 @@ class AgentTest(unittest.TestCase):
             self.assertEqual(payload["input"][-1]["content"][0]["text"], "Time?")
             return httpx2.Response(200, request=request, json={
                 "id": "sample", "status": "completed",
-                "steps": [{"type": "model_output", "content": [{"type": "text", "text": "5 minutes"}]}]
+                "steps": [{"type": "model_output", "content": [{"type": "text", "text": "5 minutes."}]}]
             })
         with patch.object(httpx2.Client, "send", send):
             code, body = self.post({"question": "Time?", "history": [{"question": "triage", "answer": "KQL"}]})
         self.assertEqual(code, 200)
-        self.assertEqual(json.loads(body), {"answer": "5 minutes"})
+        self.assertEqual(json.loads(body), {"answer": "5 minutes."})
 
     def test_validation(self):
         for data in ({}, [], {"question": " "}, {"question": "x"*501},
