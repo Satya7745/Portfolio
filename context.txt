@@ -18,9 +18,9 @@ Insider Risk Intelligence. AI prioritizes Microsoft 365 activity using policy, e
 
 Experience and career. After four internships in 2021–2023, Satya worked as a Machine Learning Engineer at LTIMindtree from September 2023, as an AI/ML Engineer from February 2025 and as a Forward Deployed AI Engineer in LTM’s AI 1000 program from December 2025.
 
-Education. Satya is pursuing an M.Sc. in Data Science and Artificial Intelligence at BITS Pilani. He mentors engineers and writes about LLM alignment and reliability on Medium.
+Education (in progress). Satya is currently pursuing an M.Sc. in Data Science and Artificial Intelligence at BITS Pilani. The degree is ongoing. No graduation date or completed master’s degree is listed. He mentors engineers and writes about LLM alignment and reliability on Medium.
 
-Certifications and credentials include Google Cloud Professional Machine Learning Engineer, Generative AI Leader, and Anthropic Claude Certified Architect Foundations and Professional. See the portfolio for all nine verification links.
+Certifications and credentials. The portfolio lists 9 verified credentials overall, including 4 professional certifications, 1 course certificate and 4 skill badges. This is a count of the public portfolio entries, not a lifetime count. The 4 certifications are Google Cloud Professional Machine Learning Engineer, Google Cloud Generative AI Leader, Anthropic Claude Certified Architect – Foundations and Anthropic Claude Certified Architect – Professional. The course certificate is Advanced Learning Algorithms (Stanford / DeepLearning.AI). The 4 Google Cloud skill badges are Deploy Google Agentspace, Integrate Vertex AI Search & Conversation, Text Prompt Engineering Techniques and Generative AI on Vertex AI. Verification links appear under Certifications.
 
 Skills and technology stack. Satya works with Python, PyTorch, AutoGen, LangChain, MCP, RAG, FAISS, Qdrant, Chroma, KQL, Azure AI Foundry, Vertex AI, SFT, DPO, evaluation, Docker and Kubernetes.
 

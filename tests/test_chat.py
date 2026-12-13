@@ -34,7 +34,9 @@ class AgentTest(unittest.TestCase):
             self.assertEqual(payload["model"], "gemini-3.5-flash-lite")
             self.assertIn("KQL", payload["system_instruction"])
             self.assertFalse(payload["store"])
-            self.assertIn("triage", payload["input"])
+            self.assertEqual([s["type"] for s in payload["input"]], ["user_input", "model_output", "user_input"])
+            self.assertEqual(payload["input"][0]["content"][0]["text"], "triage")
+            self.assertEqual(payload["input"][-1]["content"][0]["text"], "Time?")
             return httpx2.Response(200, request=request, json={
                 "id": "sample", "status": "completed",
                 "steps": [{"type": "model_output", "content": [{"type": "text", "text": "5 minutes"}]}]
@@ -48,7 +50,7 @@ class AgentTest(unittest.TestCase):
         for data in ({}, [], {"question": " "}, {"question": "x"*501},
                      {"question": "ok", "history": [{}]}):
             self.assertEqual(self.post(data)[0], 400)
-        self.assertEqual(self.post({"question": "x"*17000})[0], 413)
+        self.assertEqual(self.post({"question": "x"*33000})[0], 413)
         self.assertEqual(self.post({"question": "ok"}, "https://other.invalid")[0], 403)
 
     def test_missing_secret(self):

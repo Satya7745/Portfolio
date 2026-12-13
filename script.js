@@ -132,7 +132,7 @@ all('#starters button').forEach(button => button.onclick = () => {
 async function askAssistant(question, signal) {
   const response = await fetch(endpoint, {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({question,history:historyTurns.slice(-2)}), signal
+    body:JSON.stringify({question,history:historyTurns.slice(-4)}), signal
   });
   if (!response.ok) throw Error(String(response.status));
   const data = await response.json();
@@ -151,18 +151,31 @@ form.onsubmit = async e => {
   message(question, true);
   const busy = message('Thinking…');
   busy.classList.add('thinking');
-  const timer = setTimeout(() => pending?.abort('timeout'), 25000);
+  const timer = setTimeout(() => pending?.abort('timeout'), 30000);
   try {
     const answer = await askAssistant(question, signal);
     if (signal.aborted) return;
-    historyTurns = [...historyTurns.slice(-1), {question, answer:answer.slice(0,800)}];
+    historyTurns = [...historyTurns.slice(-3), {question, answer:answer.slice(0,800)}];
     message(answer);
   } catch (error) {
     if (!signal.aborted || signal.reason === 'timeout') {
-      message(error.message === '429'
+      const errorRow = message(error.message === '429'
         ? 'The chat has reached its usage limit. Please try again later.'
         : 'I couldn’t respond. Please try again in a moment.');
-      if (!input.value) input.value = question;
+      if (error.message !== '429') {
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'inline';
+        retry.textContent = 'Try again';
+        retry.onclick = () => {
+          if (pending) return;
+          input.value = question;
+          errorRow.remove();
+          form.requestSubmit();
+        };
+        errorRow.append(retry);
+        log.scrollTop = log.scrollHeight;
+      }
     }
   } finally {
     clearTimeout(timer);

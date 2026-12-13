@@ -21,7 +21,7 @@
     try { if (localStorage.motion === "off") document.documentElement.dataset.motion = "off"; } catch {}
   </script>
   <link rel="stylesheet" href="motion.css?v=20">
-  <script defer src="script.js?v=20"></script>
+  <script defer src="script.js?v=21"></script>
   <script defer src="motion.js?v=20"></script>
   <script defer src="orbit.js?v=20"></script>
 </head>
@@ -385,7 +385,7 @@
       <input aria-label="Ask about Satya" placeholder="Ask about my work…" maxlength="500" required autofocus autocomplete="off">
       <button aria-label="Send question" class="solid"><svg aria-hidden="true"><use href="#send"/></svg></button>
     </form>
-    <small id="privacy">Your question and up to two recent exchanges go to an AI service. Please leave out sensitive details.</small>
+    <small id="privacy">Your question and up to four recent exchanges go to an AI service. Please leave out sensitive details.</small>
   </dialog>
 </body>
 </html>
