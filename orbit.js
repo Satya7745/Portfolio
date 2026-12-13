@@ -1,7 +1,7 @@
 // Latitude bands on a rippling sphere. Each point is projected onto the canvas
 // after rotation, with depth controlling brightness and particle size.
 (() => {
-  const canvas = document.querySelector('canvas');
+  const canvas = document.querySelector('.visual canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const scene = canvas.parentElement;
@@ -136,5 +136,124 @@
   new ResizeObserver(resize).observe(scene);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(scene);
   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-motion']});
+  document.addEventListener('visibilitychange',sync);
+})();
+
+// A star-lit horizon beneath the agent map. Draw the dust once, then animate
+// a much smaller population of foreground lights over that cached canvas.
+(() => {
+  const sky = document.querySelector('#horizon');
+  const ctx = sky.getContext('2d');
+  if (!ctx) return;
+  const root = document.documentElement;
+  const dust = document.createElement('canvas');
+  const pen = dust.getContext('2d');
+  const stars = [];
+  let width, height, apex, center, day, scale, frame, visible = true, last = 0, time = 0;
+  const arc = x => apex + Math.min(height*.79,width*.71) * ((x-center)/width)**2;
+  const spread = x => Math.exp(-12*((x-center)/width)**2);
+
+  function glow(context,x,y,rx,ry,color,opacity) {
+    context.save();
+    context.translate(x,y);
+    context.scale(rx,ry);
+    const gradient = context.createRadialGradient(0,0,0,0,0,1);
+    gradient.addColorStop(0,color);
+    gradient.addColorStop(.2,color+'96');
+    gradient.addColorStop(1,color+'00');
+    context.globalAlpha = opacity;
+    context.fillStyle = gradient;
+    context.fillRect(-1,-1,2,2);
+    context.restore();
+  }
+  function build() {
+    width = sky.clientWidth;
+    height = sky.clientHeight;
+    if (!width || !height) return;
+    scale = Math.min(devicePixelRatio,1.5,Math.sqrt(3200000/(width*height)));
+    day = root.dataset.theme === 'light';
+    const compact = width <= 850;
+    apex = height*(compact ? .895 : .815);
+    center = width*(compact ? .5 : .54);
+    sky.width = dust.width = Math.round(width*scale);
+    sky.height = dust.height = Math.round(height*scale);
+    for (const c of [pen,ctx]) c.setTransform(scale,0,0,scale,0,0);
+    let seed = 197;
+    const random = () => ((seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    const colors = day ? ['#384dc3','#4595ed','#ffffff'] : ['#3c9dff','#94eaff','#fff3df'];
+    stars.length = 0;
+    // Offset layers trace the same curved surface at different depths.
+    for (const [size,color,alpha] of [[.19,'#1680ff',.065],[.08,'#52bbff',.12],[.032,'#7fdfff',.17],[.009,'#ebfaff',.38]]) {
+      const g = pen.createLinearGradient(0,0,width,0);
+      for (let i=0;i<=20;i++) g.addColorStop(i/20,color+Math.round(255*spread(i*width/20)).toString(16).padStart(2,'0'));
+      pen.strokeStyle=g;
+      pen.lineWidth=size*height;
+      pen.globalAlpha=alpha;
+      pen.beginPath();
+      for(let i=0;i<=200;i++) pen.lineTo(i*width/200,arc(i*width/200)+size*height*.23);
+      pen.stroke();
+    }
+    const count = Math.min(32000,Math.round(width*22));
+    for (let i=0;i<count;i++) {
+      const distant = i%8 === 0;
+      const x = random()*width;
+      const depth = random()**2.4;
+      const y = distant ? random()*height : arc(x) + (random()-.5)*6 + (random()<.12 ? -.12 : .28)*height*depth;
+      const color = colors[Math.floor(random()*3)];
+      const radius = .5 + random()**5 * 1.6;
+      pen.fillStyle = color;
+      pen.globalAlpha = (.16+random()*.8)*(distant ? .37 : spread(x)*(.94-depth*.55));
+      pen.fillRect(x,y,radius,radius);
+      if(i%67===0) stars.push({x,y,color,phase:random()*6.28,speed:.4+random(),size:.55+random()**4*2,opacity:distant?.45:spread(x)});
+    }
+    glow(pen,center,apex,width*.18,height*.11,'#559cff',.45);
+    glow(pen,center,apex,width*.11,height*.05,'#e1f6ff',.75);
+    sync();
+  }
+  function draw() {
+    ctx.clearRect(0,0,width,height);
+    ctx.drawImage(dust,0,0,width,height);
+    ctx.globalCompositeOperation = day ? 'source-over' : 'lighter';
+    for (const star of stars) {
+      const angle = time*star.speed + star.phase;
+      const x = star.x+Math.sin(angle*.55)*12;
+      const y = star.y+Math.cos(angle*.65)*5;
+      const strength = star.opacity*(.63+.37*Math.sin(angle*1.8));
+      if (star.size>1) glow(ctx,x,y,star.size*6,star.size*6,star.color,strength*.7);
+      ctx.globalAlpha = strength;
+      ctx.fillStyle = day ? star.color : '#ffffff';
+      ctx.beginPath();
+      ctx.arc(x,y,star.size,0,Math.PI*2);
+      ctx.fill();
+    }
+    const x = center + Math.sin(time*.31)*width*.09;
+    const y = arc(x);
+    const intensity = .8+.19*Math.cos(time*1.7);
+    glow(ctx,x,y,92,16,'#8bceff',intensity);
+    glow(ctx,x,y,38,2,'#ffffff',intensity);
+    glow(ctx,x,y,2,23,'#ffffff',intensity);
+    glow(ctx,x,y,11,11,'#ffffff',intensity);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+  }
+  function loop(now) {
+    if (now-last >= 40) {
+      time += Math.min(80,now-last)/1000;
+      last = now;
+      draw();
+    }
+    frame=requestAnimationFrame(loop);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (!visible || document.hidden || !width) return;
+    draw();
+    last=performance.now();
+    if (!root.hasAttribute('data-motion')) frame=requestAnimationFrame(loop);
+  }
+  new ResizeObserver(build).observe(sky);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(sky);
+  new MutationObserver(()=>day !== (root.dataset.theme === 'light') ? build() : sync())
+    .observe(root,{attributes:true,attributeFilter:['data-theme','data-motion']});
   document.addEventListener('visibilitychange',sync);
 })();

@@ -114,13 +114,11 @@ footer a:hover {transform:translateY(-3px)}
 /* Chat */
 dialog[open]::backdrop {animation:fade .28s ease-out}
 #starters button {animation:row-in .4s var(--ease) backwards;animation-delay:calc(.06s + var(--index)*.06s)}
-#starters button:hover {transform:translateX(4px);border-color:var(--green)}
+
 #log p {animation:bubble .28s var(--ease);transform-origin:bottom left}
 #log p.question {transform-origin:bottom right}
-#log .thinking {color:var(--muted)}
-#log .thinking::before {content:"";display:inline-block;width:6px;height:6px;background:var(--lime);border-radius:50%;margin:0 12px 2px 0;animation:pulse .88s ease-in-out infinite alternate}
-dialog form:focus-within {border-color:color-mix(in srgb,var(--lime) 44%,var(--line))}
-dialog form input:focus-visible {outline:none}
+#log .thinking {color:#535f8c;width:fit-content}
+#log .thinking::before {content:"";display:inline-block;width:6px;height:6px;background:var(--blue);border-radius:50%;margin:0 12px 2px 0;animation:pulse .88s ease-in-out infinite alternate}
 dialog form button:disabled {opacity:.6;cursor:wait}
 
 @keyframes row-in {from{opacity:0;translate:-14px 0}}
@@ -153,14 +151,14 @@ dialog form button:disabled {opacity:.6;cursor:wait}
   width:var(--size);
   height:var(--size);
   border-radius:50%;
-  background:var(--button);
-  color:#101811;
-  border:1px solid #d3ffa1;
-  box-shadow:0 0 0 5px #aaff5814,0 8px 32px #02090040;
+  background:linear-gradient(145deg,#6075ff,#252698);
+  color:white;
+  border:1px solid #c3d8ff;
+  box-shadow:0 0 0 5px #6782fe2b,0 8px 32px #13185855;
   animation:node-in .52s .35s var(--ease) backwards;
 }
-#chat-launcher svg {width:65%;height:65%;transition:transform .32s var(--ease)}
-#chat-launcher .eyes {transform-origin:24px 25px;animation:blink 5s 1s infinite}
+#chat-launcher svg {width:77%;height:77%;transition:transform .32s var(--ease)}
+#guide .eyes {transform-origin:56px 57px;animation:blink 5s 1s infinite}
 #chat-launcher:active {transform:scale(.93)}
 #chat-launcher:focus-visible {outline-offset:6px}
 .bot-label {
@@ -172,7 +170,7 @@ dialog form button:disabled {opacity:.6;cursor:wait}
   pointer-events:none;
 }
 @media(hover:hover){
-  #chat-launcher:hover {transform:translateY(-4px);box-shadow:0 0 0 6px #aaff5821,0 6px 32px #8af24a26}
+  #chat-launcher:hover {transform:translateY(-4px);box-shadow:0 0 0 6px #9fafff44,0 6px 32px #5c78ff55}
   #chat-launcher:hover svg {transform:rotate(-9deg) scale(1.09)}
   #chat-launcher:is(:hover,:focus-visible) .bot-label {opacity:1;transform:none}
 }

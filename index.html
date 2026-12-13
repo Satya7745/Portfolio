@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <meta name="description" content="Akella Satya Vijay - Forward Deployed AI Engineer building production agentic AI, RAG, governed MCP tooling, and enterprise ML systems." />
   <meta name="author" content="Akella Satya Vijay" />
   <meta property="og:title" content="Akella Satya Vijay | Forward Deployed AI Engineer" />
@@ -12,7 +12,7 @@
 
   <link rel="preload" href="assets/space.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=23">
   <script>
     try {
       const theme = new URLSearchParams(location.search).get('scoutTheme') || localStorage.theme;
@@ -20,10 +20,10 @@
     } catch {}
     try { if (localStorage.motion === "off") document.documentElement.dataset.motion = "off"; } catch {}
   </script>
-  <link rel="stylesheet" href="motion.css?v=22">
-  <script defer src="script.js?v=22"></script>
+  <link rel="stylesheet" href="motion.css?v=23">
+  <script defer src="script.js?v=23"></script>
   <script defer src="motion.js?v=22"></script>
-  <script defer src="orbit.js?v=22"></script>
+  <script defer src="orbit.js?v=23"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -39,7 +39,6 @@
     <symbol id="bars" viewBox="0 0 24 24"><path d="M4 4v16h16M9 9v6m5-9v9m5-4v4"/></symbol>
     <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
-    <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4M5 11L12 4l7 7"/></symbol>
 
     <symbol id="brand-google" viewBox="0 0 24 24">
       <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z" />
@@ -50,6 +49,28 @@
     <symbol id="anthropic" viewBox="0 0 36 28"><path fill="currentColor" d="M0 27L10 1h6l10 26h-6l-2-5H8l-2 5zm10-10h6L13 8zM20 1h6l10 26h-6z" fill-rule="evenodd"/></symbol>
     <symbol id="academy" viewBox="0 0 32 32"><path fill="currentColor" d="M1 12L16 5L31 12L16 19ZM7 17L16 21L25 17V23Q16 30 7 23ZM28 15H30V25H28Z"/></symbol>
     <symbol id="verified" viewBox="0 0 24 24"><path d="M12 2l3 2 4 .4.7 4L22 12l-2.3 3.6-.7 4-4 .4-3 2-3-2-4-.4-.7-4L2 12l2.3-3.6.7-4L9 4Z"/><path d="M8 12l3 3 5-6"/></symbol>
+    <linearGradient id="shell" x2=".3" y2="1">
+      <stop stop-color="#fff"/><stop offset=".6" stop-color="#e7f2ff"/><stop offset="1" stop-color="#9bafff"/>
+    </linearGradient>
+    <linearGradient id="visor" x2=".4" y2="1">
+      <stop stop-color="#4c59bb"/><stop offset=".52" stop-color="#162265"/><stop offset="1" stop-color="#11104b"/>
+    </linearGradient>
+    <symbol id="guide" viewBox="0 0 112 104" stroke="none">
+      <path d="M56 27V12" stroke="#dceaff" stroke-width="4"/>
+      <circle cx="56" cy="10" r="6" fill="#76f9eb"/>
+      <rect x="2" y="46" width="108" height="28" rx="11" fill="url(#shell)"/>
+      <rect x="10" y="20" width="92" height="76" rx="33" fill="url(#shell)"/>
+      <rect x="18" y="34" width="76" height="53" rx="24" fill="url(#visor)" stroke="#b9c8ff" stroke-width="2"/>
+      <path d="M26 54Q30 40 48 41" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+      <g fill="#84fbff" class="eyes">
+        <rect x="36" y="50" width="8" height="15" rx="4"/>
+        <rect x="68" y="50" width="8" height="15" rx="4"/>
+      </g>
+      <path d="M49 69Q56 76 63 69" stroke="#a9fdff" stroke-width="3.5"/>
+    </symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="study" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></symbol>
   </defs></svg>
   <a class="skip" href="#main">Skip to content</a>
   <header>
@@ -68,6 +89,7 @@
   </header>
   <main id="main" class="wrap">
     <section class="hero" aria-label="Introduction">
+      <canvas id="horizon" aria-hidden="true"></canvas>
       <div class="intro">
         <div class="status"><i></i> Open to opportunities</div>
         <h1>Akella Satya<br>Vijay<span>.</span></h1>
@@ -414,31 +436,45 @@
   <footer class="wrap"><span>© 2026 Akella Satya Vijay</span><a href="#top">Back to top ↑</a></footer>
   <button type="button" id="chat-launcher" data-ask aria-label="Ask Satya’s AI" aria-haspopup="dialog" aria-controls="assistant">
     <span class="bot-label" aria-hidden="true">Ask Satya’s AI</span>
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <path d="M24 12V7" stroke-width="2.8"/>
-      <circle cx="24" cy="5" r="3" fill="currentColor" stroke="none"/>
-      <rect x="2" y="21" width="44" height="11" rx="4" fill="currentColor" stroke="none"/>
-      <rect x="6" y="12" width="36" height="29" rx="12" fill="currentColor" stroke="var(--button)" stroke-width="2"/>
-      <g class="eyes" fill="var(--button)" stroke="none">
-        <rect x="15" y="21" width="4.5" height="8" rx="2.25"/>
-        <rect x="28.5" y="21" width="4.5" height="8" rx="2.25"/>
-      </g>
-      <path d="M20 33Q24 36 28 33" stroke="var(--button)" stroke-width="2"/>
-    </svg>
+    <svg aria-hidden="true"><use href="#guide"/></svg>
   </button>
   <dialog id="assistant" aria-labelledby="chatTitle">
-    <div class="chat-head"><svg aria-hidden="true"><use href="#spark"/></svg> <h2 id="chatTitle">Ask Satya’s AI</h2><button id="clear">Clear</button><button id="close" aria-label="Close chat"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-    <div id="log" role="log" aria-live="polite"></div>
-    <div id="starters">
-      <button>How did triage drop to 5 minutes?</button>
-      <button>What MCP tools did Satya build?</button>
-      <button>Which certifications does he hold?</button>
+    <div class="chat-head">
+      <svg aria-hidden="true"><use href="#spark"/></svg>
+      <h2 id="chatTitle">Satya’s AI</h2>
+      <button id="clear" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>New chat</button>
+      <button id="close" autofocus aria-label="Close chat"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
     </div>
+    <div id="welcome">
+      <div class="chat-intro">
+        <h3>Hi there!</h3>
+        <p>What would you like to know about Satya?</p>
+        <svg class="guide-art" aria-hidden="true" viewBox="0 0 180 146">
+          <ellipse cx="93" cy="76" rx="85" ry="37" stroke="#cedfff" opacity=".5" stroke-dasharray="2 6" transform="rotate(-28 93 76)"/>
+          <circle cx="156" cy="33" r="4" fill="#95fff7" stroke="none"/>
+          <use href="#spark" x="20" y="14" width="21" height="21"/>
+          <use href="#spark" x="145" y="105" width="15" height="15"/>
+          <use class="guide-face" href="#guide" x="36" y="16" width="112" height="104"/>
+        </svg>
+      </div>
+      <div class="topic-panel">
+        <h3>Explore by topic</h3>
+        <div id="starters">
+          <button data-question="Which AI projects best show Satya’s work?"><svg aria-hidden="true"><use href="#brain"/></svg>Projects</button>
+          <button data-question="What roles has Satya held and what did he work on?"><svg aria-hidden="true"><use href="#case"/></svg>Experience</button>
+          <button data-question="Which tools and technologies does Satya use?"><svg aria-hidden="true"><use href="#tool"/></svg>Tech stack</button>
+          <button data-question="Which certifications and badges does Satya have?"><svg aria-hidden="true"><use href="#verified"/></svg>Credentials</button>
+          <button data-question="What is Satya’s educational background?"><svg aria-hidden="true"><use href="#study"/></svg>Education</button>
+          <button data-question="How can I contact Satya?"><svg aria-hidden="true"><use href="#mail"/></svg>Contact</button>
+          <button class="featured"><svg aria-hidden="true"><use href="#spark"/></svg>How did triage go from 45 to 5 minutes?<svg aria-hidden="true"><use href="#up"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="log" role="log" aria-label="Conversation" aria-live="polite" hidden></div>
     <form>
-      <input aria-label="Ask about Satya" placeholder="Ask about my work…" maxlength="500" required autofocus autocomplete="off">
-      <button aria-label="Send question" class="solid"><svg aria-hidden="true"><use href="#send"/></svg></button>
+      <input aria-label="Ask about Satya" placeholder="Ask me anything about Satya…" maxlength="500" required autocomplete="off">
+      <button aria-label="Send question"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l19 9-19 9 3-9zM6 12h15"/></svg></button>
     </form>
-    <small id="privacy">Your question and up to four recent exchanges go to an AI service. Please leave out sensitive details.</small>
   </dialog>
 </body>
 </html>

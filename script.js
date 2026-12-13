@@ -89,7 +89,7 @@ const endpoint = location.origin === 'https://satya7745.github.io'
   ? 'https://satya7745-portfolio-ai.dazzlingdrake5.chatgpt.site/api/chat'
   : '/api/chat';
 const dialog = $('dialog'), log = $('#log'), form = $('form'), input = $('input');
-const starters = $('#starters');
+const welcome = $('#welcome'), clearChat = $('#clear');
 let historyTurns = [], pending;
 
 function message(content, question = false) {
@@ -100,22 +100,33 @@ function message(content, question = false) {
   log.scrollTop = log.scrollHeight;
   return p;
 }
+function showWelcome(visible) {
+  welcome.hidden = !visible;
+  log.hidden = clearChat.hidden = visible;
+  if (visible) welcome.scrollTop = 0;
+}
 function reset() {
   pending?.abort();
   historyTurns = [];
   log.replaceChildren();
-  message('Ask me about Satya’s projects, engineering decisions or experience.');
-  starters.hidden = false;
+  showWelcome(true);
   input.value = '';
-  if (dialog.open) input.focus();
+  if (dialog.open) $('#starters button').focus({preventScroll:true});
 }
 reset();
-$('#clear').onclick = reset;
+clearChat.onclick = reset;
 $('#close').onclick = () => dialog.close();
-dialog.onclose = () => pending?.abort();
+dialog.onclose = () => pending?.abort('closed');
+dialog.onclick = event => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+};
 all('[data-ask]').forEach(button => {
   button.onclick = () => {
     dialog.showModal();
+    if (matchMedia('(pointer:fine)').matches) input.focus();
     const project = button.closest('article');
     if (project) {
       input.value = 'How does the ' + project.querySelector('strong').textContent + ' work?';
@@ -124,7 +135,7 @@ all('[data-ask]').forEach(button => {
   };
 });
 all('#starters button').forEach(button => button.onclick = () => {
-  input.value = button.textContent;
+  input.value = button.dataset.question || button.textContent;
   form.requestSubmit();
 });
 
@@ -144,10 +155,10 @@ form.onsubmit = async e => {
   if (pending || !question) return;
   pending = new AbortController();
   const signal = pending.signal;
-  starters.hidden = true;
+  showWelcome(false);
   form.querySelector('button').disabled = true;
   input.value = '';
-  message(question, true);
+  const questionRow = message(question, true);
   const busy = message('Thinking…');
   busy.classList.add('thinking');
   const timer = setTimeout(() => pending?.abort('timeout'), 30000);
@@ -157,7 +168,11 @@ form.onsubmit = async e => {
     historyTurns = [...historyTurns.slice(-3), {question, answer}];
     message(answer);
   } catch (error) {
-    if (!signal.aborted || signal.reason === 'timeout') {
+    if (signal.reason === 'closed') {
+      questionRow.remove();
+      if (!input.value) input.value = question;
+      if (!historyTurns.length) showWelcome(true);
+    } else if (!signal.aborted || signal.reason === 'timeout') {
       const errorRow = message(error.message === '429'
         ? 'The chat has reached its usage limit. Please try again later.'
         : 'I couldn’t respond. Please try again in a moment.');
@@ -181,7 +196,6 @@ form.onsubmit = async e => {
     busy.remove();
     pending = null;
     form.querySelector('button').disabled = false;
-    if (!historyTurns.length) starters.hidden = false;
-    if (dialog.open) input.focus();
+    if (dialog.open && !signal.aborted && matchMedia('(pointer:fine)').matches) input.focus();
   }
 };
