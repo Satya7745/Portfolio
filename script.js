@@ -13,7 +13,7 @@ $('#theme').onclick = () => {
 function showMenu(open) {
   nav.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', open);
-  menu.querySelector('use').setAttribute('href', open ? '#close' : '#menu');
+  menu.querySelector('use').setAttribute('href', open ? '#icon-close' : '#menu');
 }
 menu.onclick = () => showMenu(!nav.classList.contains('open'));
 document.addEventListener('click', e => {
