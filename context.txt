@@ -1,0 +1,25 @@
+Akella Satya Vijay is a Forward Deployed AI Engineer at LTM in Hyderabad, India. He builds AI agents for Microsoft security operations and is open to senior and lead AI roles.
+
+Impact and triage time. Agents gather evidence, generate KQL, correlate incidents and draft responses for analyst review. Investigation time fell from about 45 minutes to 5 minutes. Manual triage effort fell by 60%. Satya has integrated 90+ agent tools across systems.
+
+MCP tools. Satya built 28 Escalation Intelligence tools for workbench records, historical cases, tenant statistics, mitigation reuse and Kusto queries. His Incident Management MCP covers 37 tools including impact analysis, on-call discovery and incident updates with human confirmation.
+
+Natural-Language-to-KQL Agent. The agent uses RAG over Kusto schema, field values and example queries. It validates and executes KQL, then gives the analyst the query, rows and a summary. It supports joins, nested filters, aggregations and time series.
+
+Security Response Agent Studio. Engineers compose agents with scoped tools, knowledge, model choices and handoffs in Azure AI Foundry and custom runtimes. Managed identity, traces and human approval govern consequential actions.
+
+DevOps Investigation Agent. This read-only agent correlates incidents with Azure DevOps wikis, Git commits, work items, builds, logs and deployment artifacts.
+
+DLP AI-vs-Human Validation. Satya compares extracted sensitive information with human labels, checks presence, values and confidence, then reports false positives, missed values and annotation disagreements.
+
+Insider Risk Intelligence. AI prioritizes Microsoft 365 activity using policy, evidence and history. Human investigators decide the outcome.
+
+Experience and career. After four internships in 2021–2023, Satya worked as a Machine Learning Engineer at LTIMindtree from September 2023, as an AI/ML Engineer from February 2025 and as a Forward Deployed AI Engineer in LTM’s AI 1000 program from December 2025.
+
+Education. Satya is pursuing an M.Sc. in Data Science and Artificial Intelligence at BITS Pilani. He mentors engineers and writes about LLM alignment and reliability on Medium.
+
+Certifications and credentials include Google Cloud Professional Machine Learning Engineer, Generative AI Leader, and Anthropic Claude Certified Architect Foundations and Professional. See the portfolio for all nine verification links.
+
+Skills and technology stack. Satya works with Python, PyTorch, AutoGen, LangChain, MCP, RAG, FAISS, Qdrant, Chroma, KQL, Azure AI Foundry, Vertex AI, SFT, DPO, evaluation, Docker and Kubernetes.
+
+Contact Satya by email at akellasrisatyavijay2@gmail.com or on LinkedIn at linkedin.com/in/satyavijay. His GitHub is github.com/Satya7745.
