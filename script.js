@@ -40,25 +40,40 @@ function track() {
 addEventListener('scroll', track, {passive:true});
 addEventListener('resize', track);
 track();
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) {
-      entry.target.classList.add('arrived');
-      observer.unobserve(entry.target);
-    }
-  });
-  all('.project-trigger, .timeline article, .bio, .expertise, .metrics').forEach(el => observer.observe(el));
-}
 
 const projects = all('.project-item');
-function expand(item, open) {
+function expand(item, open, animate = false) {
   item.querySelector('button').setAttribute('aria-expanded', open);
-  item.querySelector('.project-toggle').textContent = open ? '−' : '+';
-  item.querySelector('.project-detail').hidden = !open;
+  const detail = item.querySelector('.project-detail');
+  if (animate && !root.hasAttribute('data-motion') && detail.animate) {
+    const height = detail.getBoundingClientRect().height;
+    item._slide?.cancel();
+    detail.hidden = false;
+    const end = open ? detail.offsetHeight : 0;
+    const pad = getComputedStyle(detail).paddingTop;
+    detail.style.overflow = 'clip';
+    const slide = detail.animate([
+      {height:height+'px',opacity:open?0:1,paddingBlock:height?pad:'0px',marginBottom:height?'26px':'0'},
+      {height:end+'px',opacity:open?1:0,paddingBlock:open?pad:'0px',marginBottom:open?'26px':'0'}
+    ], {duration:open?430:280,easing:'cubic-bezier(.22,.85,.3,1)'});
+    item._slide = slide;
+    slide.onfinish = () => {
+      if (item._slide !== slide) return;
+      detail.hidden = !open;
+      detail.style.overflow = '';
+      item._slide = null;
+    };
+  } else {
+    item._slide?.cancel();
+    item._slide = null;
+    detail.style.overflow = '';
+    detail.hidden = !open;
+  }
+  detail.inert = !open;
 }
 projects.forEach(item => {
   expand(item, false);
-  item.querySelector('button').onclick = () => expand(item, item.querySelector('.project-detail').hidden);
+  item.querySelector('button').onclick = () => expand(item, item.querySelector('button').getAttribute('aria-expanded') !== 'true', true);
 });
 function navigate() {
   const target = document.getElementById(location.hash.slice(1));
@@ -135,6 +150,7 @@ form.onsubmit = async e => {
   input.value = '';
   message(question, true);
   const busy = message('Thinking…');
+  busy.classList.add('thinking');
   const timer = setTimeout(() => pending?.abort('timeout'), 25000);
   try {
     const answer = await askAssistant(question, signal);

@@ -72,13 +72,11 @@ section:not(.hero) h2{font-size:clamp(44px,5vw,74px);letter-spacing:-.064em;marg
 .project-name small{display:block;font:15px/1.5 Arial,sans-serif;color:var(--muted);margin-top:6px}
 .project-toggle{border-radius:50%;border:1px solid var(--line);font:25px/36px Arial;text-align:center}
 .project-story,.expertise{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.project-detail{background:var(--panel);padding:32px;border-radius:18px;margin-bottom:26px;animation:rise .36s ease-out}
+.project-detail{background:var(--panel);padding:32px;border-radius:18px;margin-bottom:26px;box-sizing:border-box}
 .project-story p,.expertise p,.timeline-copy p{font-size:15px;margin-top:10px}
 .architecture-mini,.project-stack,.timeline-copy>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .architecture-mini{margin:32px 0}
 .architecture-mini i{flex:1;height:1px;background:var(--line);position:relative}
-.architecture-mini i:after{content:"";position:absolute;width:6px;height:6px;top:-3px;border-radius:100%;background:var(--green);animation:travel 2.1s infinite ease-in-out}
-.architecture-mini i:last-of-type:after{animation-delay:1s}
 .timeline-copy>div{margin-top:16px}
 .project-stack span,.timeline-copy span,#starters button{padding:7px 12px;border-radius:20px;border:1px solid var(--line);font-size:14px}
 .inline{margin-top:24px;width:fit-content}
@@ -115,14 +113,12 @@ form{display:flex;gap:8px;margin:16px 0 10px;padding:7px;background:var(--bg);bo
 input{flex:1;min-width:0;padding-left:10px;color:inherit}
 form button{width:42px;height:42px;border-radius:10px}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
-@keyframes travel{from{left:0}to{left:96%}}
 @media(prefers-reduced-motion:no-preference){
   .intro>*{animation:rise .6s both}
   .intro h1{animation-delay:.06s}
   .intro h2{animation-delay:.12s}
   .intro p{animation-delay:.18s}
   .ctas{animation-delay:.24s}
-  .arrived{animation:rise .5s both}
 }
 @media(max-width:1050px){
   .wrap{width:91%}
@@ -153,7 +149,6 @@ form button{width:42px;height:42px;border-radius:10px}
   section:not(.hero){padding:66px 0}
   .architecture-mini{flex-direction:column;text-align:center}
   .architecture-mini i{min-height:26px;width:1px}
-  .architecture-mini i:after{animation:none;top:10px;left:-2px}
   .bio{display:block}
   .bio img{width:145px;margin-bottom:25px}
 }

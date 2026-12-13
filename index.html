@@ -12,15 +12,18 @@
 
   <link rel="preload" href="assets/space.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
   <script>
     try {
       const theme = new URLSearchParams(location.search).get('scoutTheme') || localStorage.theme;
       if (theme === 'light') document.documentElement.dataset.theme = theme;
     } catch {}
+    try { if (localStorage.motion === "off") document.documentElement.dataset.motion = "off"; } catch {}
   </script>
-  <script defer src="script.js?v=19"></script>
-  <script defer src="orbit.js?v=16"></script>
+  <link rel="stylesheet" href="motion.css?v=20">
+  <script defer src="script.js?v=20"></script>
+  <script defer src="motion.js?v=20"></script>
+  <script defer src="orbit.js?v=20"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -72,7 +75,7 @@
         <a class="node" href="#kql"><svg aria-hidden="true"><use href="#data"/></svg> Retrieval</a>
         <a class="node" href="#escalation"><svg aria-hidden="true"><use href="#tool"/></svg> MCP Tools</a>
         <a class="node" href="#dlp"><svg aria-hidden="true"><use href="#check"/></svg> Evaluation</a>
-        <button id="motion" aria-label="Pause animation"><span></span></button>
+        <button id="motion" aria-label="Pause all animations" title="Pause all animations"><span></span></button>
       </div>
     </section>
     <div class="metrics" aria-label="Production impact">
@@ -89,7 +92,7 @@
             <span class="project-number">01</span>
             <span class="project-name"><strong>Escalation Intelligence MCP</strong><small>Turned a security analyst workbench into a governed agent tool surface.</small></span>
             <span class="project-meta">MCP / 28 tools</span>
-            <span class="project-toggle" aria-hidden="true">−</span>
+            <span class="project-toggle" aria-hidden="true"></span>
           </button>
           <div class="project-detail" id="escalation-details">
             <div class="project-story">
@@ -100,6 +103,7 @@
             <div class="architecture-mini" aria-label="Escalation Intelligence MCP architecture">
               <span>Analyst workbench</span><i></i><strong>MCP gateway</strong><i></i><span>Tenant + Kusto + history</span>
             </div>
+            <button class="replay" type="button" aria-label="Replay architecture flow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Replay flow</button>
             <div class="project-stack"><span>Python</span><span>MCP</span><span>KQL</span><span>Azure</span><span>Managed identity</span></div>
             <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
           </div>
@@ -110,7 +114,7 @@
             <span class="project-number">02</span>
             <span class="project-name"><strong>Natural-Language-to-KQL Agent</strong><small>Plain-English telemetry analysis grounded on the real Kusto schema.</small></span>
             <span class="project-meta">LLM / Kusto</span>
-            <span class="project-toggle" aria-hidden="true">−</span>
+            <span class="project-toggle" aria-hidden="true"></span>
           </button>
           <div class="project-detail" id="kql-details">
             <div class="project-story">
@@ -119,6 +123,7 @@
               <div><span>Coverage</span><p>Handles nested filters, joins, aggregations, top-N analysis, time windows, and time-series while retaining the generated KQL for analyst review.</p></div>
             </div>
             <div class="architecture-mini"><span>Plain English</span><i></i><strong>Schema-grounded planner</strong><i></i><span>Query + evidence</span></div>
+            <button class="replay" type="button" aria-label="Replay architecture flow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Replay flow</button>
             <div class="project-stack"><span>Azure OpenAI</span><span>Kusto</span><span>RAG</span><span>Python</span></div>
             <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
           </div>
@@ -129,7 +134,7 @@
             <span class="project-number">03</span>
             <span class="project-name"><strong>Security Response Agent Studio</strong><small>A governed low-code environment for specialized investigation agents.</small></span>
             <span class="project-meta">Platform / Governance</span>
-            <span class="project-toggle" aria-hidden="true">−</span>
+            <span class="project-toggle" aria-hidden="true"></span>
           </button>
           <div class="project-detail" id="studio-details">
             <div class="project-story">
@@ -138,6 +143,7 @@
               <div><span>Governance</span><p>Managed identity, no standing secrets, human approval for consequential actions, complete traces, scoped tools, and context compression.</p></div>
             </div>
             <div class="architecture-mini"><span>Role + knowledge</span><i></i><strong>Governed runtime</strong><i></i><span>Approved tools</span></div>
+            <button class="replay" type="button" aria-label="Replay architecture flow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Replay flow</button>
             <div class="project-stack"><span>Azure AI Foundry</span><span>Entra ID</span><span>Agentic AI</span><span>Governance</span></div>
             <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
           </div>
@@ -148,7 +154,7 @@
             <span class="project-number">04</span>
             <span class="project-name"><strong>Incident Management MCP</strong><small>Incident context, impact, on-call discovery, and gated lifecycle actions.</small></span>
             <span class="project-meta">MCP / 37 tools</span>
-            <span class="project-toggle" aria-hidden="true">−</span>
+            <span class="project-toggle" aria-hidden="true"></span>
           </button>
           <div class="project-detail" id="incident-details">
             <div class="project-story">
@@ -157,6 +163,7 @@
               <div><span>Controlled actions</span><p>Acknowledge, mitigate, resolve, transfer, change severity, reactivate, or request assistance only after explicit MCP elicitation confirmation.</p></div>
             </div>
             <div class="architecture-mini"><span>Incident APIs</span><i></i><strong>MCP + elicitation</strong><i></i><span>Agent with approval</span></div>
+            <button class="replay" type="button" aria-label="Replay architecture flow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Replay flow</button>
             <div class="project-stack"><span>MCP</span><span>REST APIs</span><span>Human in the loop</span><span>Managed identity</span></div>
             <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
           </div>
@@ -167,7 +174,7 @@
             <span class="project-number">05</span>
             <span class="project-name"><strong>DevOps Investigation Agent</strong><small>Read-only engineering evidence for faster incident correlation.</small></span>
             <span class="project-meta">Azure DevOps / Read only</span>
-            <span class="project-toggle" aria-hidden="true">−</span>
+            <span class="project-toggle" aria-hidden="true"></span>
           </button>
           <div class="project-detail" id="devops-details">
             <div class="project-story">
@@ -176,6 +183,7 @@
               <div><span>Safety boundary</span><p>Every work-item, wiki, pull-request, and repository mutation is disabled; access uses a least-privilege managed-identity federation chain.</p></div>
             </div>
             <div class="architecture-mini"><span>Wikis + repos + builds</span><i></i><strong>Read-only agent</strong><i></i><span>Incident evidence</span></div>
+            <button class="replay" type="button" aria-label="Replay architecture flow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Replay flow</button>
             <div class="project-stack"><span>Azure DevOps</span><span>Federated identity</span><span>Git</span><span>Least privilege</span></div>
             <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
           </div>
@@ -186,7 +194,7 @@
             <span class="project-number">06</span>
             <span class="project-name"><strong>DLP AI-vs-Human Validation</strong><small>Ground-truth benchmarking for sensitive-information detection.</small></span>
             <span class="project-meta">Evaluation / Governance</span>
-            <span class="project-toggle" aria-hidden="true">−</span>
+            <span class="project-toggle" aria-hidden="true"></span>
           </button>
           <div class="project-detail" id="dlp-details">
             <div class="project-story">
@@ -195,6 +203,7 @@
               <div><span>Quality output</span><p>Produces structured false-positive, false-negative, agreement, model-gap, and annotation-inconsistency reports for governance review.</p></div>
             </div>
             <div class="architecture-mini"><span>AI + human labels</span><i></i><strong>Evaluation engine</strong><i></i><span>Quality report</span></div>
+            <button class="replay" type="button" aria-label="Replay architecture flow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Replay flow</button>
             <div class="project-stack"><span>Python</span><span>Evaluation</span><span>DLP</span><span>Model governance</span></div>
             <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
           </div>
@@ -205,7 +214,7 @@
             <span class="project-number">07</span>
             <span class="project-name"><strong>Insider Risk Intelligence</strong><small>AI-assisted signal analysis with analyst-controlled decisions.</small></span>
             <span class="project-meta">Risk / Machine learning</span>
-            <span class="project-toggle" aria-hidden="true">−</span>
+            <span class="project-toggle" aria-hidden="true"></span>
           </button>
           <div class="project-detail" id="insider-details">
             <div class="project-story">
@@ -214,6 +223,7 @@
               <div><span>Analyst control</span><p>Human investigators retain review and disposition authority; AI is used for triage, context assembly, and explainable prioritization.</p></div>
             </div>
             <div class="architecture-mini"><span>Enterprise signals</span><i></i><strong>Risk intelligence</strong><i></i><span>Analyst review</span></div>
+            <button class="replay" type="button" aria-label="Replay architecture flow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Replay flow</button>
             <div class="project-stack"><span>Machine learning</span><span>Risk analytics</span><span>Azure</span><span>Human in the loop</span></div>
             <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
           </div>
@@ -226,6 +236,7 @@
       <div class="caption">02 / Career</div>
       <h2>Experience<span>.</span></h2>
       <div class="timeline">
+        <div class="rail" aria-hidden="true"></div>
         <article>
           <div class="timeline-date">Dec 2025 - Present</div>
           <div class="timeline-role"><span>LTM / AI 1000</span><h3>Forward Deployed AI Engineer</h3></div>
@@ -254,7 +265,7 @@
       <div class="caption">03 / Background</div>
       <h2>About me<span>.</span></h2>
       <div class="bio">
-        <img src="profile-color.jpg" width="400" height="400" alt="Akella Satya Vijay" loading="lazy">
+        <div class="portrait"><img src="profile-color.jpg" width="400" height="400" alt="Akella Satya Vijay" loading="lazy"></div>
         <div>
           <h3>AI engineering at LTM, based in Hyderabad.</h3>
           <p>On a Microsoft security engagement, I work alongside analysts to understand where investigations slow down. I build agents that gather evidence, generate Kusto queries and prepare a draft for human review.</p>
@@ -263,10 +274,10 @@
         </div>
       </div>
       <div id="expertise" class="expertise">
-        <div><span>AI systems</span><h3>Agentic AI &amp; orchestration</h3><p>Multi-agent design, AutoGen, LangChain, MCP, tool calling, routing, memory, and human approval.</p></div>
-        <div><span>LLM intelligence</span><h3>RAG, fine-tuning &amp; evaluation</h3><p>Context engineering, vector retrieval, SFT, DPO, prompt contracts, grounding, and evaluation harnesses.</p></div>
-        <div><span>Data &amp; ML</span><h3>Python, PyTorch &amp; telemetry</h3><p>Hugging Face, NLP, classification, KQL/ADX, FAISS, Qdrant, Chroma, and semantic search.</p></div>
-        <div><span>Production</span><h3>Cloud, MLOps &amp; governance</h3><p>Azure AI Foundry, Vertex AI, Docker, Kubernetes, CI/CD, managed identity, observability, and drift.</p></div>
+        <div><svg class="skill-art" viewBox="0 0 80 64" aria-hidden="true"><path d="M11 31H27Q34 31 34 24V14H66M34 31H66M34 31V48H66"/><circle cx="11" cy="31" r="5"/><circle cx="70" cy="14" r="4"/><circle cx="70" cy="31" r="4"/><circle cx="70" cy="48" r="4"/></svg><span>AI systems</span><h3>Agentic AI &amp; orchestration</h3><p>Multi-agent design, AutoGen, LangChain, MCP, tool calling, routing, memory, and human approval.</p></div>
+        <div><svg class="skill-art" viewBox="0 0 80 64" aria-hidden="true"><path d="M5 18L36 6L67 18L36 30ZM5 29L36 41L48 36M5 40L36 52L47 48"/><circle cx="58" cy="39" r="10"/><path d="M66 47L76 57"/></svg><span>LLM intelligence</span><h3>RAG, fine-tuning &amp; evaluation</h3><p>Context engineering, vector retrieval, SFT, DPO, prompt contracts, grounding, and evaluation harnesses.</p></div>
+        <div><svg class="skill-art" viewBox="0 0 80 64" aria-hidden="true"><path d="M4 32H12L18 18L25 47L34 7L44 55L53 21L59 40L65 32H77"/><path d="M7 54H14M7 10H14M65 54H72M65 10H72"/></svg><span>Data &amp; ML</span><h3>Python, PyTorch &amp; telemetry</h3><p>Hugging Face, NLP, classification, KQL/ADX, FAISS, Qdrant, Chroma, and semantic search.</p></div>
+        <div><svg class="skill-art" viewBox="0 0 80 64" aria-hidden="true"><path d="M22 45H17A13 13 0 0 1 15 19A19 19 0 0 1 51 16A15 15 0 0 1 70 39"/><path d="M46 23L63 29V39Q63 51 46 58Q29 51 29 39V29ZM39 39L45 45L54 34"/></svg><span>Production</span><h3>Cloud, MLOps &amp; governance</h3><p>Azure AI Foundry, Vertex AI, Docker, Kubernetes, CI/CD, managed identity, observability, and drift.</p></div>
 
       </div>
       <details id="credentials"><summary>Certifications <span>09</span></summary>
@@ -302,6 +313,41 @@
       </details>
     </section>
     <section id="contact">
+      <svg class="flight" viewBox="0 0 700 355" aria-hidden="true">
+        <defs>
+          <linearGradient id="air" x1="0" x2="1"><stop stop-color="var(--lime)" stop-opacity="0"/><stop offset=".48" stop-color="var(--lime)" stop-opacity=".42"/><stop offset="1" stop-color="var(--lime)"/></linearGradient>
+          <pattern id="sky" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".25"/></pattern>
+        </defs>
+        <rect width="700" height="355" fill="url(#sky)" stroke="none"/>
+        <g class="trails" stroke="url(#air)" stroke-width="1">
+          <path d="M0 150 C150 350 160 35 270 150 S390 270 484 158"/>
+          <path d="M0 155 C150 342 160 41 270 153 S390 263 484 158"/>
+          <path d="M0 160 C150 334 160 47 270 156 S390 256 484 158"/>
+          <path d="M0 165 C150 326 160 53 270 159 S390 249 484 158"/>
+          <path d="M0 170 C150 318 160 59 270 162 S390 242 484 158"/>
+          <path d="M0 175 C150 310 160 65 270 165 S390 235 484 158"/>
+          <path d="M0 180 C150 302 160 71 270 168 S390 228 484 158"/>
+          <path d="M0 185 C150 294 160 77 270 171 S390 221 484 158"/>
+          <path d="M0 190 C150 286 160 83 270 174 S390 214 484 158"/>
+          <path d="M0 195 C150 278 160 89 270 177 S390 207 484 158"/>
+          <path d="M0 200 C150 270 160 95 270 180 S390 200 484 158"/>
+          <path d="M0 205 C150 262 160 101 270 183 S390 193 484 158"/>
+          <path d="M0 210 C150 254 160 107 270 186 S390 186 484 158"/>
+          <path d="M0 215 C150 246 160 113 270 189 S390 179 484 158"/>
+          <path d="M0 220 C150 238 160 119 270 192 S390 172 484 158"/>
+          <path d="M0 225 C150 230 160 125 270 195 S390 165 484 158"/>
+          <path d="M0 230 C150 222 160 131 270 198 S390 158 484 158"/>
+          <path d="M0 235 C150 214 160 137 270 201 S390 151 484 158"/>
+        </g>
+        <path class="streak" pathLength="100" d="M0 180C150 302 160 71 270 168S390 228 484 158"/>
+        <g class="plane">
+          <path fill="var(--panel)" d="M429 127L655 38L578 231L514 177L475 208L484 158Z"/>
+          <path fill="currentColor" fill-opacity=".13" d="M429 127L655 38L578 231L514 177L475 208L484 158Z"/>
+          <path fill="currentColor" fill-opacity=".5" d="M484 158L655 38L507 170L475 208Z"/>
+          <path d="M507 170L578 231M514 177L475 208"/>
+          <path stroke-width="1" opacity=".65" d="M463 127L598 71M569 209L621 82M561 201L621 82M550 193L621 82M539 185L621 82M528 177L621 82"/>
+        </g>
+      </svg>
       <div class="status"><i></i> Open to senior and lead AI roles</div>
       <h2>Let’s talk<span>.</span></h2>
       <a class="inline" href="mailto:akellasrisatyavijay2@gmail.com">akellasrisatyavijay2@gmail.com <svg aria-hidden="true"><use href="#up"/></svg></a>
@@ -313,7 +359,21 @@
     </section>
   </main>
   <footer class="wrap"><span>© 2026 Akella Satya Vijay</span><a href="#top">Back to top ↑</a></footer>
-  <dialog aria-labelledby="chatTitle">
+  <button type="button" id="chat-launcher" data-ask aria-label="Ask Satya’s AI" aria-haspopup="dialog" aria-controls="assistant">
+    <span class="bot-label" aria-hidden="true">Ask Satya’s AI</span>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 12V7" stroke-width="2.8"/>
+      <circle cx="24" cy="5" r="3" fill="currentColor" stroke="none"/>
+      <rect x="2" y="21" width="44" height="11" rx="4" fill="currentColor" stroke="none"/>
+      <rect x="6" y="12" width="36" height="29" rx="12" fill="currentColor" stroke="var(--button)" stroke-width="2"/>
+      <g class="eyes" fill="var(--button)" stroke="none">
+        <rect x="15" y="21" width="4.5" height="8" rx="2.25"/>
+        <rect x="28.5" y="21" width="4.5" height="8" rx="2.25"/>
+      </g>
+      <path d="M20 33Q24 36 28 33" stroke="var(--button)" stroke-width="2"/>
+    </svg>
+  </button>
+  <dialog id="assistant" aria-labelledby="chatTitle">
     <div class="chat-head"><svg aria-hidden="true"><use href="#spark"/></svg> <h2 id="chatTitle">Ask Satya’s AI</h2><button id="clear">Clear</button><button id="close" aria-label="Close chat"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
     <div id="log" role="log" aria-live="polite"></div>
     <div id="starters">

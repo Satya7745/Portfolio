@@ -6,11 +6,9 @@
   if (!ctx) return;
   const scene = canvas.parentElement;
   const nodes = [...scene.querySelectorAll('.node')];
-  const toggle = document.querySelector('#motion');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = 2 * Math.PI;
   const {sin, cos} = Math;
-  let paused = reduced.matches, visible = true, frame, prev = 0, t = 0;
+  let paused = document.documentElement.hasAttribute('data-motion'), visible = true, frame, prev = 0, t = 0;
   let x = 0, y = 0, targetX = 0, targetY = 0, active = -1;
   let width, height, light;
   const points = [];
@@ -98,8 +96,7 @@
   function sync() {
     cancelAnimationFrame(frame);
     light=document.documentElement.dataset.theme==='light';
-    toggle.classList.toggle('stopped',paused);
-    toggle.setAttribute('aria-label',paused?'Play animation':'Pause animation');
+    paused=document.documentElement.hasAttribute('data-motion');
     draw(performance.now());
     if (!paused && visible && !document.hidden) frame=requestAnimationFrame(loop);
   }
@@ -122,11 +119,9 @@
     n.onpointerenter=n.onfocus=()=>{active=i;};
     n.onpointerleave=n.onblur=()=>{active=-1;};
   });
-  toggle.onclick=()=>{ paused=!paused;sync(); };
-  reduced.onchange=()=>{ paused=reduced.matches;sync(); };
   resize();
   new ResizeObserver(resize).observe(scene);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(scene);
-  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-motion']});
   document.addEventListener('visibilitychange',sync);
 })();
