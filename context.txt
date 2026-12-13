@@ -2,7 +2,9 @@ Akella Satya Vijay is a Forward Deployed AI Engineer at LTM in Hyderabad, India.
 
 Impact and triage time. Agents gather evidence, generate KQL, correlate incidents and draft responses for analyst review. Investigation time fell from about 45 minutes to 5 minutes. Manual triage effort fell by 60%. Satya has integrated 90+ agent tools across systems.
 
-MCP tools. Satya built 28 Escalation Intelligence tools for workbench records, historical cases, tenant statistics, mitigation reuse and Kusto queries. His Incident Management MCP covers 37 tools including impact analysis, on-call discovery and incident updates with human confirmation.
+Escalation Intelligence MCP (28 tools). Satya built a Model Context Protocol gateway for the Analyst Workbench. When an analyst opens an escalation, an agent can use the gateway to read case notes and tenant history, query Kusto telemetry with KQL, and find similar past cases. The analyst can compare the evidence with earlier mitigations before deciding what to do. For example, if the same issue recurs for a tenant, the agent can retrieve the previous case and its mitigation for review. Scoped authentication, managed identity and bounded responses limit access.
+
+Incident Management MCP (37 tools). This is a separate project. Its tools connect to incident APIs to retrieve incident summaries, identify affected services and regions, and find the on-call team. The agent asks for explicit human confirmation before changing severity, transferring, mitigating or resolving an incident.
 
 Natural-Language-to-KQL Agent. The agent uses RAG over Kusto schema, field values and example queries. It validates and executes KQL, then gives the analyst the query, rows and a summary. It supports joins, nested filters, aggregations and time series.
 

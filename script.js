@@ -70,7 +70,7 @@ addEventListener('hashchange', navigate);
 all('.node').forEach(link => link.onclick = () => expand($(link.hash), true));
 if (location.hash) navigate();
 
-// Only a public endpoint belongs here. Gemini credentials stay on the server.
+// Only a public endpoint belongs here. API credentials stay on the server.
 const endpoint = location.origin === 'https://satya7745.github.io'
   ? 'https://satya7745-portfolio-ai.dazzlingdrake5.chatgpt.site/api/chat'
   : '/api/chat';
@@ -78,15 +78,10 @@ const dialog = $('dialog'), log = $('#log'), form = $('form'), input = $('input'
 const starters = $('#starters');
 let historyTurns = [], pending;
 
-function message(content, label = '', question = false) {
+function message(content, question = false) {
   const p = document.createElement('p');
   if (question) p.className = 'question';
-  if (label) {
-    const small = document.createElement('small');
-    small.textContent = label;
-    p.append(small);
-  }
-  p.append(document.createTextNode(content));
+  p.textContent = content;
   log.append(p);
   log.scrollTop = log.scrollHeight;
   return p;
@@ -119,7 +114,7 @@ all('#starters button').forEach(button => button.onclick = () => {
   form.requestSubmit();
 });
 
-async function gemini(question, signal) {
+async function askAssistant(question, signal) {
   const response = await fetch(endpoint, {
     method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({question,history:historyTurns.slice(-2)}), signal
@@ -138,19 +133,19 @@ form.onsubmit = async e => {
   starters.hidden = true;
   form.querySelector('button').disabled = true;
   input.value = '';
-  message(question, '', true);
-  const busy = message('Gemini is thinking…');
+  message(question, true);
+  const busy = message('Thinking…');
   const timer = setTimeout(() => pending?.abort('timeout'), 25000);
   try {
-    const answer = await gemini(question, signal);
+    const answer = await askAssistant(question, signal);
     if (signal.aborted) return;
     historyTurns = [...historyTurns.slice(-1), {question, answer:answer.slice(0,800)}];
-    message(answer, 'Gemini 3.5 Flash-Lite');
+    message(answer);
   } catch (error) {
     if (!signal.aborted || signal.reason === 'timeout') {
       message(error.message === '429'
         ? 'The chat has reached its usage limit. Please try again later.'
-        : 'Gemini couldn’t respond. Please try again in a moment.');
+        : 'I couldn’t respond. Please try again in a moment.');
       if (!input.value) input.value = question;
     }
   } finally {

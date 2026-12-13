@@ -12,14 +12,14 @@
 
   <link rel="preload" href="assets/space.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=19">
   <script>
     try {
       const theme = new URLSearchParams(location.search).get('scoutTheme') || localStorage.theme;
       if (theme === 'light') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <script defer src="script.js?v=18"></script>
+  <script defer src="script.js?v=19"></script>
   <script defer src="orbit.js?v=16"></script>
 </head>
 <body id="top">
@@ -294,8 +294,8 @@
         <a class="credential-row credential-secondary" href="https://www.credly.com/badges/e1ea7a7f-0ce3-4c29-8de9-c354686c65b6" target="_blank" rel="noopener noreferrer" aria-label="Verify Text Prompt Engineering Techniques skill badge">
           <span>Google Cloud</span><strong>Text Prompt Engineering Techniques</strong><small>Verify &#8599;</small>
         </a>
-        <a class="credential-row credential-secondary" href="https://www.credly.com/badges/cb4afee1-8e6d-4866-9cb1-57a38bb0bdb0" target="_blank" rel="noopener noreferrer" aria-label="Verify Vertex AI Gemini API skill badge">
-          <span>Google Cloud</span><strong>Explore Generative AI with Vertex AI Gemini API</strong><small>Verify &#8599;</small>
+        <a class="credential-row credential-secondary" href="https://www.credly.com/badges/cb4afee1-8e6d-4866-9cb1-57a38bb0bdb0" target="_blank" rel="noopener noreferrer" aria-label="Verify the generative AI skill badge">
+          <span>Google Cloud</span><strong>Generative AI on Vertex AI · Skill badge</strong><small>Verify &#8599;</small>
         </a>
 
         <a class="inline" href="https://www.credly.com/users/satya-vijay-akella">All badges on Credly <svg aria-hidden="true"><use href="#up"/></svg></a>
@@ -325,7 +325,7 @@
       <input aria-label="Ask about Satya" placeholder="Ask about my work…" maxlength="500" required autofocus autocomplete="off">
       <button aria-label="Send question" class="solid"><svg aria-hidden="true"><use href="#send"/></svg></button>
     </form>
-    <small id="privacy">Gemini 3.5 Flash-Lite receives your question and two recent exchanges. Please leave out sensitive information.</small>
+    <small id="privacy">Your question and up to two recent exchanges go to an AI service. Please leave out sensitive details.</small>
   </dialog>
 </body>
 </html>

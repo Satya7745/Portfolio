@@ -108,7 +108,6 @@ dialog::backdrop{background:#030608ad;backdrop-filter:blur(6px)}
 #log{overflow:auto;flex:1;padding:10px 0;overflow-wrap:anywhere}
 #log p{font-size:15px;padding:12px 15px;max-width:91%;background:var(--bg);border-radius:16px;margin:8px 0;color:var(--fg);white-space:pre-wrap}
 #log .question{background:var(--line);margin-left:auto}
-#log small{display:block;color:var(--green);margin-bottom:3px}
 #log a{display:block;color:var(--lime);margin-top:6px}
 #starters{display:flex;align-items:start;flex-direction:column;gap:6px}
 #starters button{text-align:left}
