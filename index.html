@@ -21,9 +21,11 @@
     try { if (localStorage.motion === "off") document.documentElement.dataset.motion = "off"; } catch {}
   </script>
   <link rel="stylesheet" href="motion.css?v=25">
-  <script defer src="script.js?v=25"></script>
+  <link rel="stylesheet" href="match.css?v=26">
+  <script defer src="script.js?v=26"></script>
+  <script defer src="match.js?v=26"></script>
   <script defer src="motion.js?v=22"></script>
-  <script defer src="orbit.js?v=25"></script>
+  <script defer src="orbit.js?v=26"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -79,7 +81,7 @@
     <div class="wrap bar">
       <a class="brand" href="#top"><img width="44" height="32" alt="" src="assets/mark.svg">Satya Vijay</a>
       <nav id="nav">
-        <a href="#top" aria-current="location">Home</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#credentials">Certifications</a>
+        <a href="#top" aria-current="location">Home</a><a href="#match">Role match</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#credentials">Certifications</a>
       </nav>
       <div class="actions">
         <button id="theme" aria-label="Switch theme"><svg aria-hidden="true"><use href="#sun"/></svg></button>
@@ -98,6 +100,7 @@
         <p>I build AI agents that help Microsoft security teams investigate incidents, query telemetry and review evidence.</p>
         <div class="ctas">
           <button class="btn solid" data-ask><svg aria-hidden="true"><use href="#spark"/></svg> Ask my AI</button>
+          <a class="btn" href="#match">Match a role <svg aria-hidden="true"><use href="#case"/></svg></a>
           <a class="btn" href="#work">View work <svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
         <button type="button" id="vijay-facts" title="Shuffle facts about Vijay" aria-describedby="shuffle-description">
@@ -118,11 +121,57 @@
         <button id="motion" aria-label="Pause all animations" title="Pause all animations"><span></span></button>
       </div>
     </section>
-    <div class="metrics" aria-label="Production impact">
+    <div class="metrics" id="impact" aria-label="Production impact">
       <div><svg class="meter-clock" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path class="hand" d="M12 12V5"/><path d="M12 12l4 2"/></svg> <div><strong>45 <b>→</b> 5 <small>min</small></strong><p>Investigation time</p></div></div>
       <div><svg class="meter-bars" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18"/><path d="M8 16V9"/><path d="M13 16V4"/><path d="M18 16V11"/></svg> <div><strong>60<span>%</span></strong><p>Less manual triage</p></div></div>
       <div><svg class="meter-brain" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7v5M5 17v-5h14v5"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="2" y="17" width="6" height="6" rx="1"/><rect x="16" y="17" width="6" height="6" rx="1"/></svg> <div><strong>90<span>+</span></strong><p>Integrated agent tools</p></div></div>
     </div>
+    <section id="match" aria-labelledby="match-title">
+      <div class="match-start">
+        <div class="match-intro">
+          <div class="caption">For recruiters</div>
+          <h2 id="match-title">How do I fit <br>your role<span>?</span></h2>
+          <p>Match your requirements to my projects, flag what needs checking and get three interview questions.</p>
+          <div class="match-samples">
+            <span>Try a sample role</span>
+            <button type="button" data-sample="0">AI engineer <svg aria-hidden="true"><use href="#up"/></svg></button>
+            <button type="button" data-sample="1">Embedded engineer <svg aria-hidden="true"><use href="#up"/></svg></button>
+          </div>
+        </div>
+        <form id="match-form" autocomplete="off">
+          <div class="match-top"><label for="job-text">Job description</label><button type="reset">Clear</button></div>
+          <textarea id="job-text" rows="7" required maxlength="6000" aria-describedby="match-hint job-limit" placeholder="Paste the responsibilities, required skills and experience for your role…"></textarea>
+          <div class="match-meta">
+            <small id="match-hint">Use a public posting. Omit contact details and confidential information.</small>
+            <small id="job-limit">0 / 6,000</small>
+          </div>
+          <div class="match-actions">
+            <button type="submit" class="btn solid"><svg aria-hidden="true"><use href="#spark"/></svg>Compare with my work</button>
+            <button type="button" id="match-cancel" hidden>Cancel</button>
+          </div>
+          <div id="match-status" role="status"></div>
+        </form>
+      </div>
+      <div id="match-report" hidden>
+        <div class="match-top">
+          <div class="caption">Interview brief</div>
+          <button type="button" id="match-edit">Edit role</button>
+        </div>
+        <h2 id="report-role" tabindex="-1"></h2>
+        <p id="report-summary"></p>
+        <div id="match-counts"></div>
+        <div id="match-rows"></div>
+        <div class="match-bottom">
+          <div><h3>Questions for Satya</h3><ol id="match-questions"></ol></div>
+          <div class="match-tools">
+            <a class="btn solid" href="mailto:akellasrisatyavijay2@gmail.com">Contact Satya <svg aria-hidden="true"><use href="#up"/></svg></a>
+            <button class="btn" id="match-save" type="button">Download brief <svg aria-hidden="true"><use href="#down"/></svg></button>
+            <button type="button" id="match-reset">Compare another role</button>
+          </div>
+        </div>
+        <p class="match-note">AI-generated from selected requirements and public portfolio evidence. Confirm details with Satya.</p>
+      </div>
+    </section>
     <section id="work">
       <div class="caption">01 / Engineering</div>
       <h2>Selected work<span>.</span></h2>

@@ -88,7 +88,7 @@ if (location.hash) navigate();
 const endpoint = location.origin === 'https://satya7745.github.io'
   ? 'https://satya7745-portfolio-ai.dazzlingdrake5.chatgpt.site/api/chat'
   : '/api/chat';
-const dialog = $('dialog'), log = $('#log'), form = $('form'), input = $('input');
+const dialog = $('dialog'), log = $('#log'), form = $('#assistant form'), input = $('#assistant input');
 const welcome = $('#welcome'), clearChat = $('#clear');
 let historyTurns = [], pending;
 

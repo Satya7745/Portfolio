@@ -600,7 +600,7 @@
     }
   }
   document.addEventListener('click', e=>{
-    if (!enabled() || e.target.closest('a,button,header,dialog,input') || !e.detail) return;
+    if (!enabled() || e.target.closest('a,button,header,dialog,input,textarea,form') || !e.detail) return;
     burst(e.clientX,e.clientY,19,78);
   });
   for (const link of document.querySelectorAll('.git-star')) {
