@@ -5,29 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <meta name="description" content="Akella Satya Vijay - Forward Deployed AI Engineer building production agentic AI, RAG, governed MCP tooling, and enterprise ML systems." />
   <meta name="author" content="Akella Satya Vijay" />
-  <meta property="og:title" content="Akella Satya Vijay | Forward Deployed AI Engineer" />
-  <meta property="og:description" content="Production AI systems that move from ambiguous enterprise problems to governed, measurable outcomes." />
+  <meta property="og:title" content="Akella Satya Vijay | The Night Shift" />
+  <meta property="og:description" content="While the analysts sleep, the agents work. Meet the creatures behind a Forward Deployed AI Engineer's work." />
   <meta property="og:type" content="website" />
-  <title>Akella Satya Vijay | Forward Deployed AI Engineer</title>
-
-  <link rel="preload" href="assets/space.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#0d0724" />
+  <title>Akella Satya Vijay | The Night Shift</title>
+  <link rel="preload" href="assets/fonts/grenze.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="styles.css?v=25">
-  <script>
-    try {
-      const theme = new URLSearchParams(location.search).get('scoutTheme') || localStorage.theme;
-      if (theme === 'light') document.documentElement.dataset.theme = theme;
-    } catch {}
-    try { if (localStorage.motion === "off") document.documentElement.dataset.motion = "off"; } catch {}
-  </script>
-  <link rel="stylesheet" href="motion.css?v=25">
-  <link rel="stylesheet" href="match.css?v=26">
-  <script defer src="script.js?v=26"></script>
-  <script defer src="match.js?v=26"></script>
-  <script defer src="motion.js?v=22"></script>
-  <script defer src="orbit.js?v=26"></script>
+  <link rel="stylesheet" href="panels.css?v=2">
+  <link rel="stylesheet" href="night.css?v=1">
+  <script defer src="script.js?v=41"></script>
+  <script defer src="match.js?v=40"></script>
+  <script defer src="critters.js?v=1"></script>
+  <script defer src="night.js?v=1"></script>
+  <script defer src="scenes.js?v=1"></script>
+  <script defer src="courier.js?v=1"></script>
 </head>
-<body id="top">
+<body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
     <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3Q10 13 1 13Q10 13 10 22Q10 13 19 13Q10 13 10 3ZM19 1V7M16 4H22"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></symbol>
@@ -76,56 +71,300 @@
     <symbol id="github-mark" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></symbol>
   </defs></svg>
   <a class="skip" href="#main">Skip to content</a>
-  <canvas id="horizon" aria-hidden="true"></canvas>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="#top"><img width="44" height="32" alt="" src="assets/mark.svg">Satya Vijay</a>
-      <nav id="nav">
-        <a href="#top" aria-current="location">Home</a><a href="#match">Role match</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#credentials">Certifications</a>
-      </nav>
-      <div class="actions">
-        <button id="theme" aria-label="Switch theme"><svg aria-hidden="true"><use href="#sun"/></svg></button>
-        <a class="btn" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#up"/></svg></a>
-        <button id="menuButton" aria-label="Toggle menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
-      </div>
+  <div id="sky" aria-hidden="true">
+    <div id="moon"></div>
+    <div id="sun"></div>
+    <div class="fog f1"></div><div class="fog f2"></div>
+  </div>
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <header class="hud">
+    <a class="brand" href="#top">The <b>Night Shift</b></a>
+    <nav aria-label="Main"><a href="#impact">The work</a><a href="#experience">The path</a><a href="#credentials">The proof</a><a href="#contact">Contact</a></nav>
+    <div class="tools">
+      <p class="caught" title="Bugs caught tonight"><span aria-hidden="true">👾</span> <b id="caught">0</b><span class="sr"> bugs caught</span></p>
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <button type="button" data-open-exam>Match my role</button>
+      <button type="button" class="hot" data-ask>Ask my agent</button>
     </div>
-    <div id="progress"></div>
+    <i id="progress" aria-hidden="true"></i>
   </header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-label="Introduction">
-      <div class="intro">
-        <div class="status"><i></i> Open to opportunities</div>
-        <h1>Akella Satya<br>Vijay<span>.</span></h1>
-        <h2>Forward Deployed AI Engineer</h2>
-        <p>I build AI agents that help Microsoft security teams investigate incidents, query telemetry and review evidence.</p>
-        <div class="ctas">
-          <button class="btn solid" data-ask><svg aria-hidden="true"><use href="#spark"/></svg> Ask my AI</button>
-          <a class="btn" href="#match">Match a role <svg aria-hidden="true"><use href="#case"/></svg></a>
-          <a class="btn" href="#work">View work <svg aria-hidden="true"><use href="#down"/></svg></a>
-        </div>
-        <button type="button" id="vijay-facts" title="Shuffle facts about Vijay" aria-describedby="shuffle-description">
-          <svg class="fact-star" aria-hidden="true"><use href="#spark"/></svg>
-          <span>Curious about Vijay? He helped cut a 45-minute investigation to 5 minutes.</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-3.5M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg>
-        </button>
-        <span hidden id="shuffle-description">Show another fact about Vijay</span>
+  <main id="main">
+    <section class="scene hero" id="top" data-say="Hi! Those red bugs are incidents, tap one. Then scroll with me." data-name="Midnight">
+      <p class="kicker">Forward Deployed AI Engineer · Hyderabad</p>
+      <h1 aria-label="Akella Satya Vijay"><span>Akella</span> <span>Satya Vijay</span></h1>
+      <p class="tagline">While the analysts sleep, <strong>my agents work the night shift.</strong></p>
+      <p class="lead">I build AI agents that help Microsoft security teams investigate incidents, query telemetry and review evidence.</p>
+      <div class="row">
+        <button type="button" class="big" id="wake">Wake the agents</button>
+        <button type="button" class="big ghost" data-open-exam>Match me to your role</button>
       </div>
-      <div class="visual" role="group" aria-label="Explore the agent architecture by selecting a component">
-        <canvas aria-hidden="true"></canvas>
-        <a class="node" href="#studio"><svg aria-hidden="true"><use href="#brain"/></svg> Orchestration</a>
-        <a class="node" href="#kql"><svg aria-hidden="true"><use href="#data"/></svg> Retrieval</a>
-        <a class="node" href="#escalation"><svg aria-hidden="true"><use href="#tool"/></svg> MCP Tools</a>
-        <a class="node" href="#dlp"><svg aria-hidden="true"><use href="#check"/></svg> Evaluation</a>
-        <a class="git-star" href="https://github.com/Satya7745" aria-label="Vijay’s GitHub" data-label="GitHub profile ↗"><svg aria-hidden="true"><use href="#github-mark"/></svg></a>
-        <a class="git-star repo-star" href="https://github.com/Satya7745/Portfolio" aria-label="Portfolio source on GitHub" data-label="Portfolio code ↗"><svg aria-hidden="true"><use href="#github-mark"/></svg></a>
-        <button id="motion" aria-label="Pause all animations" title="Pause all animations"><span></span></button>
+      <a class="fresh" href="#credentials"><small>New · Nov 2026</small>Claude Certified Architect – Professional</a>
+      <form class="askbar" id="askbar">
+        <div class="typing"><textarea id="hero-field" data-walker rows="1" maxlength="500" autocomplete="off" aria-label="Ask my agent" placeholder="Ask my agent anything…"></textarea></div>
+        <button aria-label="Send question"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l19 9-19 9 3-9zM6 12h15"/></svg></button>
+      </form>
+      <svg class="skyline" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="hill far" d="M0 240q180-90 380-40t390-30t370 30t300-40v160H0z"/>
+        <g class="tower" transform="translate(-190 -20) scale(1.02 1.08)"><path d="M1096 250V96l22-30 10-54 12 54 24 28-6 156z"/><rect x="1108" y="112" width="12" height="18"/><rect x="1136" y="112" width="12" height="18"/><rect x="1110" y="150" width="12" height="18"/><rect x="1134" y="150" width="12" height="18"/><rect x="1122" y="194" width="14" height="24"/></g>
+        <path class="tree" d="M180 262v-70m0 20l-30-34m30 18l34-40m-34 8l-12-30M1330 260v-56m0 14l26-30m-26 12l-24-28"/>
+        <path class="hill near" d="M0 280q240-70 500-20t470-30t470 10v80H0z"/>
+      </svg>
+    </section>
+
+    <section class="scene room" id="impact" data-say="Press the button. Watch how fast we clean up." data-name="The problem">
+      <div class="copy rise">
+        <p class="kicker">The problem</p>
+        <h2>One investigation took 45 minutes.</h2>
+        <p class="lead">Case notes, tenant history, KQL, similar cases, a draft. One tired human, one thing at a time. So I gave the work to a crew.</p>
+        <div class="controls">
+          <button type="button" class="act yes" id="run">Wake the night shift</button>
+          <button type="button" class="act yes" id="approve" hidden>Approve the draft</button>
+          <p class="bubble" id="run-note" role="status">A made-up case with made-up step timings. The 45 → 5 drop is from the real work.</p>
+        </div>
+        <ul class="stats"><li><b data-count="5">45 → 5</b>minutes per investigation</li><li><b>60%</b>less manual triage</li><li><b>90+</b>integrated agent tools</li></ul>
+      </div>
+      <div class="stage rise"><svg class="art problem-art" viewBox="0 0 640 460" role="img" aria-label="An analyst buried in paper until a crew of agents takes over">
+  <g class="bigclock"><circle class="face" cx="130" cy="130" r="92"/><path class="wedge" id="wedge"/><g class="ticks" transform="translate(30 30)"></g><line id="hand" x1="130" y1="130" x2="130" y2="56"/><circle class="hub" cx="130" cy="130" r="8"/></g>
+  <text class="mins" x="130" y="262"><tspan id="mins">45</tspan> min</text>
+  <g class="analyst"><path class="chair" d="M250 440V330h70v110"/><path class="body" d="M244 392q4-62 42-62t44 62z"/><circle class="head" cx="290" cy="314" r="26"/><path class="shut" d="M276 316q6 5 12 0M296 316q6 5 12 0"/><g class="open"><circle cx="282" cy="315" r="3.5"/><circle cx="302" cy="315" r="3.5"/><path d="M282 327q9 8 18 0"/></g><text class="zzz" x="326" y="290">z z z</text></g>
+  <path class="desk" d="M120 390h400v16H120zM145 406h14v50h-14zM481 406h14v50h-14z"/>
+  <rect class="paper" style="--i:0" x="170" y="338" width="34" height="42" rx="3" transform="rotate(-20 187 359)"/><rect class="paper" style="--i:1" x="217" y="315" width="34" height="42" rx="3" transform="rotate(17 234 336)"/><rect class="paper" style="--i:2" x="264" y="292" width="34" height="42" rx="3" transform="rotate(14 281 313)"/><rect class="paper" style="--i:3" x="311" y="269" width="34" height="42" rx="3" transform="rotate(11 328 290)"/><rect class="paper" style="--i:4" x="358" y="316" width="34" height="42" rx="3" transform="rotate(8 375 337)"/><rect class="paper" style="--i:5" x="175" y="293" width="34" height="42" rx="3" transform="rotate(5 192 314)"/><rect class="paper" style="--i:6" x="222" y="270" width="34" height="42" rx="3" transform="rotate(2 239 291)"/><rect class="paper" style="--i:7" x="269" y="317" width="34" height="42" rx="3" transform="rotate(-1 286 338)"/><rect class="paper" style="--i:8" x="316" y="294" width="34" height="42" rx="3" transform="rotate(-4 333 315)"/><rect class="paper" style="--i:9" x="363" y="271" width="34" height="42" rx="3" transform="rotate(-7 380 292)"/><rect class="paper" style="--i:10" x="180" y="318" width="34" height="42" rx="3" transform="rotate(-10 197 339)"/>
+  <g class="candle"><rect x="462" y="352" width="14" height="38" rx="3"/><path class="flame" d="M469 352q-11-14 0-28q11 14 0 28z"/></g>
+  <g class="crew" style="--i:0"><g class="critter" data-critter="#b794ff" transform="translate(372 92) scale(0.62)" ></g><text x="372" y="144">Case notes</text></g><g class="crew" style="--i:1"><g class="critter" data-critter="#7df2b0" transform="translate(492 78) scale(0.62)" ></g><text x="492" y="130">Tenant history</text></g><g class="crew" style="--i:2"><g class="critter" data-critter="#6fc3ff" transform="translate(566 180) scale(0.62)" ></g><text x="566" y="232">KQL run</text></g><g class="crew" style="--i:3"><g class="critter" data-critter="#ff7fb6" transform="translate(430 194) scale(0.62)" ></g><text x="430" y="246">Similar cases</text></g><g class="crew" style="--i:4"><g class="critter" data-critter="#ffd166" transform="translate(540 290) scale(0.62)" ></g><text x="540" y="342">Draft ready</text></g>
+</svg></div>
+    </section>
+
+    <section class="scene intro" id="about" data-say="That is my human. Pretty good one." data-name="The keeper">
+      <figure class="portal rise"><img src="profile-color.jpg" width="400" height="400" alt="Akella Satya Vijay"><i class="orbit o1" aria-hidden="true"></i><i class="orbit o2" aria-hidden="true"></i><figcaption>Satya, keeper of the night shift</figcaption></figure>
+      <div class="about-copy rise">
+          <h2>AI engineering at LTM, based in Hyderabad.</h2>
+          <p>On a Microsoft security engagement, I work alongside analysts to understand where investigations slow down. I build agents that gather evidence, generate Kusto queries and prepare a draft for human review.</p>
+          <p>I’m pursuing an M.Sc. in Data Science and Artificial Intelligence at BITS Pilani. I also mentor engineers and write about LLM alignment and reliability.</p>
+          <a class="link" href="https://medium.com/@akellasrisatyavijay">Read my writing <svg aria-hidden="true"><use href="#up"/></svg></a>
+        
       </div>
     </section>
-    <div class="metrics" id="impact" aria-label="Production impact">
-      <div><svg class="meter-clock" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path class="hand" d="M12 12V5"/><path d="M12 12l4 2"/></svg> <div><strong>45 <b>→</b> 5 <small>min</small></strong><p>Investigation time</p></div></div>
-      <div><svg class="meter-bars" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18"/><path d="M8 16V9"/><path d="M13 16V4"/><path d="M18 16V11"/></svg> <div><strong>60<span>%</span></strong><p>Less manual triage</p></div></div>
-      <div><svg class="meter-brain" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7v5M5 17v-5h14v5"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="2" y="17" width="6" height="6" rx="1"/><rect x="16" y="17" width="6" height="6" rx="1"/></svg> <div><strong>90<span>+</span></strong><p>Integrated agent tools</p></div></div>
-    </div>
+
+    <div class="chapter rise"><p class="kicker">Meet the crew</p><h2>Seven agents, each with one job</h2><p>Every creature below is a real project. Poke them.</p></div>
+
+    <section class="scene room" id="escalation" data-say="Meet the Librarian. It never drops a case note." data-name="Escalation Intelligence MCP">
+      <div class="copy rise">
+        <p class="kicker">Agent 01 · The Librarian · MCP, 28 tools</p>
+        <h2>Escalation Intelligence MCP</h2>
+        <p class="lead">Turned a security analyst workbench into a governed agent tool surface. Eight arms, twenty-eight tools, one complete picture of the case.</p>
+        <div class="controls"><button type="button" class="act" id="plug">Call in an escalation</button><p class="bubble" id="board-lcd" role="status">28 tools, waiting quietly.</p></div>
+        <button type="button" class="story" data-open-file>Read the full story <svg aria-hidden="true"><use href="#up"/></svg></button>
+      </div>
+      <div class="stage rise"><svg class="art octo" viewBox="0 0 640 460" role="img" aria-label="A purple agent with eight arms reaching for tools, inside a ring of 28 tools"><g class="ring"><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(0.0)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(12.857142857142858)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(25.714285714285715)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(38.57142857142857)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(51.42857142857143)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(64.28571428571429)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(77.14285714285714)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(90.0)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(102.85714285714286)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(115.71428571428571)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(128.57142857142858)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(141.42857142857142)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(154.28571428571428)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(167.14285714285714)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(180.0)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(192.85714285714286)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(205.71428571428572)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(218.57142857142858)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(231.42857142857142)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(244.28571428571428)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(257.14285714285717)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(270.0)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(282.85714285714283)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(295.7142857142857)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(308.57142857142856)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(321.42857142857144)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(334.2857142857143)"/><circle class="tool" cx="0" cy="-190" r="7" transform="translate(320 225) rotate(347.14285714285717)"/></g><g id="tentacles" style="color:#b794ff"></g><g class="critter" data-critter="#b794ff" transform="translate(320 205) scale(1.7)" ></g></svg></div>
+      <div class="project-detail"><div class="project-story">
+              <div><span>What it connects</span><p>Analyst Workbench records, comments, analyst notes, tenant history, activity logs, related incidents, Sonar telemetry, and EOP evidence.</p></div>
+              <div><span>What I developed</span><p>28 MCP tools for complete escalation context, tenant statistics, similar-case retrieval, mitigation reuse, raw KQL, and schema-value discovery.</p></div>
+              <div><span>Production controls</span><p>Scoped bearer authentication for workbench data, managed identity for Kusto and incident systems, bounded responses, and auditable tool contracts.</p></div>
+            </div>
+            <div class="architecture-mini" aria-label="Escalation Intelligence MCP architecture">
+              <span>Analyst workbench</span><i></i><strong>MCP gateway</strong><i></i><span>Tenant + Kusto + history</span>
+            </div>
+            <div class="project-stack"><span>Python</span><span>MCP</span><span>KQL</span><span>Azure</span><span>Managed identity</span></div>
+            </div>
+    </section>
+    <section class="scene room flip" id="kql" data-say="Ask the cauldron something." data-name="Natural-Language-to-KQL Agent">
+      <div class="copy rise">
+        <p class="kicker">Agent 02 · The Spellwriter · LLM + Kusto</p>
+        <h2>Natural-Language-to-KQL Agent</h2>
+        <p class="lead">Plain-English telemetry questions, brewed into queries grounded on the real Kusto schema.</p>
+        <div class="controls"><button type="button" class="act" data-kql="0">failed sign-ins by country?</button><button type="button" class="act" data-kql="1">noisiest senders this week?</button><button type="button" class="act" data-kql="2">alerts per hour?</button>
+          <div class="scroll"><pre id="printout">ask a question and watch the query rise…</pre></div></div>
+        <button type="button" class="story" data-open-file>Read the full story <svg aria-hidden="true"><use href="#up"/></svg></button>
+      </div>
+      <div class="stage rise"><svg class="art brewery" viewBox="0 0 640 460" role="img" aria-label="A wizard agent brewing a Kusto query in a cauldron"><g id="letters"></g><circle class="bub" style="--i:0" cx="250" cy="300" r="5"/><circle class="bub" style="--i:1" cx="279" cy="300" r="8"/><circle class="bub" style="--i:2" cx="308" cy="300" r="11"/><circle class="bub" style="--i:3" cx="337" cy="300" r="5"/><circle class="bub" style="--i:4" cx="366" cy="300" r="8"/><circle class="bub" style="--i:5" cx="255" cy="300" r="11"/><circle class="bub" style="--i:6" cx="284" cy="300" r="5"/><circle class="bub" style="--i:7" cx="313" cy="300" r="8"/><circle class="bub" style="--i:8" cx="342" cy="300" r="11"/><circle class="bub" style="--i:9" cx="371" cy="300" r="5"/>
+  <path class="pot" d="M208 296h224q26 96-48 134q-64 24-128 0q-74-38-48-134z"/><ellipse class="brew" cx="320" cy="296" rx="112" ry="22"/><path class="leg" d="M248 434l-18 22M392 434l18 22"/>
+  <g class="critter" data-critter="#6fc3ff" transform="translate(116 318) scale(1.15)" data-hat="wizard"></g><path class="wand" d="M150 322l76-52"/><circle class="spark" cx="228" cy="268" r="8"/></svg></div>
+      <div class="project-detail"><div class="project-story">
+              <div><span>Grounding</span><p>Database schema, table and column metadata, curated KQL examples, discovered categorical values, and expected result structures.</p></div>
+              <div><span>Execution path</span><p>Classifies the request, builds KQL, validates query shape, executes against Kusto, then returns the query, rows, table, and concise summary.</p></div>
+              <div><span>Coverage</span><p>Handles nested filters, joins, aggregations, top-N analysis, time windows, and time-series while retaining the generated KQL for analyst review.</p></div>
+            </div>
+            <div class="architecture-mini"><span>Plain English</span><i></i><strong>Schema-grounded planner</strong><i></i><span>Query + evidence</span></div>
+            <div class="project-stack"><span>Azure OpenAI</span><span>Kusto</span><span>RAG</span><span>Python</span></div>
+            </div>
+    </section>
+    <section class="scene room" id="studio" data-say="Build me a friend. Do not skip approval." data-name="Security Response Agent Studio">
+      <div class="copy rise">
+        <p class="kicker">Agent 03 · The Workshop · Platform + governance</p>
+        <h2>Security Response Agent Studio</h2>
+        <p class="lead">A governed low-code environment where engineers assemble their own investigation agents. Try building one without the approval step.</p>
+        <div class="controls"><button type="button" class="act chip" aria-pressed="false" data-add="role">Role</button><button type="button" class="act chip" aria-pressed="false" data-add="knowledge">Knowledge</button><button type="button" class="act chip" aria-pressed="false" data-add="tools">Tools</button><button type="button" class="act chip" aria-pressed="false" data-add="handoff">Handoff</button><button type="button" class="act chip" aria-pressed="false" data-add="approval">Approval</button><p class="bubble" id="studio-note" role="status">0 of 5 parts fitted</p></div>
+        <button type="button" class="story" data-open-file>Read the full story <svg aria-hidden="true"><use href="#up"/></svg></button>
+      </div>
+      <div class="stage rise"><svg class="art workshop" viewBox="0 0 640 460" role="img" aria-label="A workbench where an agent is assembled part by part"><path class="rod" d="M320 34v42"/><circle class="knob" cx="320" cy="24" r="10"/><path class="bolt" id="bolt" d="M336 6l-46 92h30l-28 84 74-108h-32l30-68z"/>
+  <path class="bench" d="M150 388h340v18H150zM180 406h16v50h-16zM444 406h16v50h-16z"/>
+  <g class="part" data-part="role"><path class="shell" d="M250 384V268c0-50 28-78 70-78s70 28 70 78v116q-18-18-35 0t-35 0t-35 0t-35 0z"/><rect class="badge" x="288" y="318" width="64" height="30" rx="6"/><text x="320" y="338">ROLE</text></g>
+  <g class="face"><ellipse cx="296" cy="256" rx="15" ry="18"/><ellipse cx="344" cy="256" rx="15" ry="18"/><circle class="pupil" cx="296" cy="258" r="7"/><circle class="pupil" cx="344" cy="258" r="7"/><path d="M302 292q18 16 36 0"/></g>
+  <g class="part" data-part="knowledge"><path d="M118 300q34-14 62 6q28-20 62-6v70q-34-12-62 8q-28-20-62-8zM180 306v72"/><text x="180" y="398">KNOWLEDGE</text></g>
+  <g class="part" data-part="tools"><path class="wrench" d="M396 300l70-44M466 256a22 22 0 1 0 30-28l-12 20-16-8 10-20a22 22 0 0 0-12 36"/><text x="478" y="300">TOOLS</text></g>
+  <g class="part" data-part="handoff"><g class="critter" data-critter="#7df2b0" transform="translate(540 344) scale(0.66)" ></g><text x="540" y="398">HANDOFF</text></g>
+  <g class="part" data-part="approval"><ellipse class="halo" cx="320" cy="164" rx="66" ry="14"/><text x="320" y="138">HUMAN APPROVAL</text></g>
+  <g class="lock"><rect x="296" y="370" width="48" height="38" rx="6"/><path d="M306 370v-12q14-20 28 0v12"/></g></svg></div>
+      <div class="project-detail"><div class="project-story">
+              <div><span>Agent composition</span><p>Security engineers define each agent's role, responsibilities, approved abilities, knowledge sources, peer handoffs, model, and reasoning depth.</p></div>
+              <div><span>Runtime design</span><p>Foundry and custom-agent execution over Kusto, incident management, workbench data, security operations, SharePoint, and engineering guidance.</p></div>
+              <div><span>Governance</span><p>Managed identity, no standing secrets, human approval for consequential actions, complete traces, scoped tools, and context compression.</p></div>
+            </div>
+            <div class="architecture-mini"><span>Role + knowledge</span><i></i><strong>Governed runtime</strong><i></i><span>Approved tools</span></div>
+            <div class="project-stack"><span>Azure AI Foundry</span><span>Entra ID</span><span>Agentic AI</span><span>Governance</span></div>
+            </div>
+    </section>
+    <section class="scene room flip" id="incident" data-say="It will not touch that lever without your yes." data-name="Incident Management MCP">
+      <div class="copy rise">
+        <p class="kicker">Agent 04 · The Bell Keeper · MCP, 37 tools</p>
+        <h2>Incident Management MCP</h2>
+        <p class="lead">Incident context, impact and on-call discovery, plus lifecycle actions that only happen after a human says yes.</p>
+        <div class="controls"><div class="keys"><button type="button" class="act" data-act="Acknowledge">Acknowledge</button><button type="button" class="act" data-act="Mitigate">Mitigate</button><button type="button" class="act" data-act="Resolve">Resolve</button></div>
+          <div class="keys confirm" hidden><button type="button" class="act yes" data-confirm="yes">Yes, do it</button><button type="button" class="act" data-confirm="no">No, cancel</button></div>
+          <p class="bubble" id="pager-text" role="status">SEV 2: mail flow degraded in 2 regions.</p></div>
+        <button type="button" class="story" data-open-file>Read the full story <svg aria-hidden="true"><use href="#up"/></svg></button>
+      </div>
+      <div class="stage rise"><svg class="art belltower" viewBox="0 0 640 460" role="img" aria-label="An alarm bell, and an agent that asks before it pulls the lever"><path class="frame" d="M150 450V120q0-70 90-90q90 20 90 90"/>
+  <g class="bell"><path d="M240 66v18M180 198q10-8 12-50q4-62 48-62t48 62q2 42 12 50z"/><circle cx="240" cy="214" r="14"/></g>
+  <g class="waves"><path d="M156 120q-26 34 0 68M126 104q-44 50 0 100M324 120q26 34 0 68M354 104q44 50 0 100"/></g>
+  <g class="lever"><path d="M478 372l46-112"/><circle cx="524" cy="260" r="18"/></g><rect class="base" x="444" y="368" width="72" height="30" rx="8"/>
+  <g class="critter" data-critter="#ff9a4d" transform="translate(398 340) scale(1.2)" ></g>
+  <g class="ask"><path d="M398 188h196a18 18 0 0 1 18 18v36a18 18 0 0 1-18 18H446l-30 26 6-26h-24a18 18 0 0 1-18-18v-36a18 18 0 0 1 18-18z"/><text x="496" y="232">may I?</text></g></svg></div>
+      <div class="project-detail"><div class="project-story">
+              <div><span>Read capabilities</span><p>37 tools covering incident context, AI summaries, similar incidents, mitigation hints, discussion history, teams, contacts, and live on-call schedules.</p></div>
+              <div><span>Impact analysis</span><p>Correlates affected subscriptions, priority customers, services, regions, clouds, support requests, and high-priority events.</p></div>
+              <div><span>Controlled actions</span><p>Acknowledge, mitigate, resolve, transfer, change severity, reactivate, or request assistance only after explicit MCP elicitation confirmation.</p></div>
+            </div>
+            <div class="architecture-mini"><span>Incident APIs</span><i></i><strong>MCP + elicitation</strong><i></i><span>Agent with approval</span></div>
+            <div class="project-stack"><span>MCP</span><span>REST APIs</span><span>Human in the loop</span><span>Managed identity</span></div>
+            </div>
+    </section>
+    <section class="scene room" id="devops" data-say="A very polite ghost. Read-only." data-name="DevOps Investigation Agent">
+      <div class="copy rise">
+        <p class="kicker">Agent 05 · The Ghost · Read only</p>
+        <h2>DevOps Investigation Agent</h2>
+        <p class="lead">Haunts repositories, wikis and pipeline runs to find what changed before an incident. It can see everything and change nothing.</p>
+        <div class="controls"><button type="button" class="act" id="force">Ask it to delete something</button><p class="bubble" id="force-note" role="status">It reads wikis, repos, builds and logs.</p></div>
+        <button type="button" class="story" data-open-file>Read the full story <svg aria-hidden="true"><use href="#up"/></svg></button>
+      </div>
+      <div class="stage rise"><svg class="art crypt" viewBox="0 0 640 460" role="img" aria-label="A see-through agent reading old commits, unable to delete anything"><g class="stone" transform="translate(36 330)"><path d="M0 100V34a50 50 0 0 1 100 0v66z"/><text x="50" y="50">a41f9e</text><text class="msg" x="50" y="74">logging</text></g><g class="stone" transform="translate(156 330)"><path d="M0 100V34a50 50 0 0 1 100 0v66z"/><text x="50" y="50">7c02bd</text><text class="msg" x="50" y="74">build task</text></g><g class="stone hot" transform="translate(276 330)"><path d="M0 100V34a50 50 0 0 1 100 0v66z"/><text x="50" y="50">e9d113</text><text class="msg" x="50" y="74">retry limit</text></g><g class="stone" transform="translate(396 330)"><path d="M0 100V34a50 50 0 0 1 100 0v66z"/><text x="50" y="50">b55a07</text><text class="msg" x="50" y="74">docs</text></g><text class="when" x="326" y="452">incident started just after</text>
+  <g class="delete" transform="translate(548 150)"><rect x="-58" y="-34" width="116" height="68" rx="14"/><text y="8">DELETE</text></g>
+  <g class="drifter"><g class="critter" data-critter="#d9f4ff" transform="translate(210 170) scale(1.45)" data-ghost="1"></g><circle class="glass" cx="300" cy="200" r="30"/><path class="handle" d="M321 222l30 30"/></g>
+  <text class="denied" x="490" y="248">READ ONLY</text></svg></div>
+      <div class="project-detail"><div class="project-story">
+              <div><span>Investigation surface</span><p>Searches team wikis and runbooks, checks related work items, reads repositories and Git history, and inspects pipeline runs, logs, and artifacts.</p></div>
+              <div><span>Correlation</span><p>Connects incident onset with recent commits, known bugs, deployment builds, and engineering guidance that may not be cloned locally.</p></div>
+              <div><span>Safety boundary</span><p>Every work-item, wiki, pull-request, and repository mutation is disabled; access uses a least-privilege managed-identity federation chain.</p></div>
+            </div>
+            <div class="architecture-mini"><span>Wikis + repos + builds</span><i></i><strong>Read-only agent</strong><i></i><span>Incident evidence</span></div>
+            <div class="project-stack"><span>Azure DevOps</span><span>Federated identity</span><span>Git</span><span>Least privilege</span></div>
+            </div>
+    </section>
+    <section class="scene room flip" id="dlp" data-say="Spot the difference. That is the whole job." data-name="DLP AI-vs-Human Validation">
+      <div class="copy rise">
+        <p class="kicker">Agent 06 · The Twins · Evaluation</p>
+        <h2>DLP AI-vs-Human Validation</h2>
+        <p class="lead">Benchmarks sensitive-information detection against human ground truth, and shows every miss, extra and mismatch.</p>
+        <div class="controls"><label class="slide">Drag to compare the AI sheet with the human one<input type="range" id="slide" min="0" max="100" value="0"></label><p class="bubble" id="dlp-note" role="status">sample data</p></div>
+        <button type="button" class="story" data-open-file>Read the full story <svg aria-hidden="true"><use href="#up"/></svg></button>
+      </div>
+      <div class="stage rise"><svg class="art mirrorworld" viewBox="0 0 640 460" role="img" aria-label="Twin creatures comparing the human labels with the AI labels"><path class="mirror" d="M320 30v400"/><rect class="beam2" x="56" y="88" width="528" height="5" rx="3"/><g class="sheet s0"><rect class="page" x="60" y="50" width="214" height="248" rx="14"/><text class="head" x="167" y="80">HUMAN</text><g class="row match"><rect x="72" y="96" width="190" height="30" rx="6"/><text x="167" y="116">ID ····4821</text></g><g class="row miss"><rect x="72" y="134" width="190" height="30" rx="6"/><text x="167" y="154">api_key ••••</text></g><g class="row diff"><rect x="72" y="172" width="190" height="30" rx="6"/><text x="167" y="192">12 Lake Road</text></g><g class="row match"><rect x="72" y="210" width="190" height="30" rx="6"/><text x="167" y="230">dx: asthma</text></g><g class="row extra"><rect x="72" y="248" width="190" height="30" rx="6"/><text x="167" y="268">—</text></g></g><g class="sheet s1"><rect class="page" x="366" y="50" width="214" height="248" rx="14"/><text class="head" x="473" y="80">AI</text><g class="row match"><rect x="378" y="96" width="190" height="30" rx="6"/><text x="473" y="116">ID ····4821</text></g><g class="row miss"><rect x="378" y="134" width="190" height="30" rx="6"/><text x="473" y="154">—</text></g><g class="row diff"><rect x="378" y="172" width="190" height="30" rx="6"/><text x="473" y="192">12 Lake Rd.</text></g><g class="row match"><rect x="378" y="210" width="190" height="30" rx="6"/><text x="473" y="230">dx: asthma</text></g><g class="row extra"><rect x="378" y="248" width="190" height="30" rx="6"/><text x="473" y="268">ref 99-1</text></g></g>
+  <g class="twin"><g class="critter" data-critter="#ffd166" transform="translate(167 374) scale(1.05)" ></g></g><g class="twin right"><g class="critter" data-critter="#7df2b0" transform="translate(473 374) scale(1.05)" ></g></g></svg></div>
+      <div class="project-detail"><div class="project-story">
+              <div><span>Evaluation scope</span><p>Benchmarks agent-detected Sensitive Information Types against human ground truth across identifiers, credentials, medical entities, and addresses.</p></div>
+              <div><span>Comparison engine</span><p>Normalizes malformed JSON, missing fields, empty values, partial extractions, spreadsheets, and logs before presence, value, and confidence comparison.</p></div>
+              <div><span>Quality output</span><p>Produces structured false-positive, false-negative, agreement, model-gap, and annotation-inconsistency reports for governance review.</p></div>
+            </div>
+            <div class="architecture-mini"><span>AI + human labels</span><i></i><strong>Evaluation engine</strong><i></i><span>Quality report</span></div>
+            <div class="project-stack"><span>Python</span><span>Evaluation</span><span>DLP</span><span>Model governance</span></div>
+            </div>
+    </section>
+    <section class="scene room" id="insider" data-say="It watches quietly. You make the call." data-name="Insider Risk Intelligence">
+      <div class="copy rise">
+        <p class="kicker">Agent 07 · The Watcher · Risk + ML</p>
+        <h2>Insider Risk Intelligence</h2>
+        <p class="lead">AI-assisted signal analysis that assembles explainable context and leaves the decision with the analyst.</p>
+        <div class="controls"><button type="button" class="act yes" data-call="Escalated">Escalate</button><button type="button" class="act" data-call="Dismissed">Dismiss</button><p class="bubble" id="call-note" role="status">The agent ranks. You decide. Sample signals.</p></div>
+        <button type="button" class="story" data-open-file>Read the full story <svg aria-hidden="true"><use href="#up"/></svg></button>
+      </div>
+      <div class="stage rise"><svg class="art watch" viewBox="0 0 640 460" role="img" aria-label="A watchful agent ranking three risk signals in the dark"><g class="peek" style="--i:0" transform="translate(60 70)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:1" transform="translate(150 140)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:2" transform="translate(90 260)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:3" transform="translate(200 50)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:4" transform="translate(560 80)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:5" transform="translate(470 40)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:6" transform="translate(590 220)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:7" transform="translate(52 372)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:8" transform="translate(540 392)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:9" transform="translate(400 110)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:10" transform="translate(250 150)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><g class="peek" style="--i:11" transform="translate(600 330)"><ellipse cx="-9" rx="5" ry="7"/><ellipse cx="9" rx="5" ry="7"/></g><path class="beam" d="M236 318L40 450h240z"/><g class="critter" data-critter="#ff7fb6" transform="translate(250 312) scale(1.3)" ></g><g class="lamp"><path d="M196 300v20"/><rect x="180" y="320" width="32" height="40" rx="8"/></g>
+  <g class="signal" style="--i:0"><rect x="340" y="190" width="270" height="52" rx="12"/><text x="356" y="222">Bulk download after notice</text><text class="rank" x="596" y="222">1</text></g>
+  <g class="signal" style="--i:1"><rect x="340" y="254" width="270" height="52" rx="12"/><text x="356" y="286">File shared to personal mail</text><text class="rank" x="596" y="286">2</text></g>
+  <g class="signal" style="--i:2"><rect x="340" y="318" width="270" height="52" rx="12"/><text x="356" y="350">Sign-in from a new device</text><text class="rank" x="596" y="350">3</text></g></svg></div>
+      <div class="project-detail"><div class="project-story">
+              <div><span>Signal context</span><p>Brings together Microsoft 365 activity signals, policy context, case evidence, and historical patterns relevant to potential insider-risk events.</p></div>
+              <div><span>AI assistance</span><p>Correlates evidence, prioritizes risk, and creates concise investigation context without turning probabilistic output into an automatic decision.</p></div>
+              <div><span>Analyst control</span><p>Human investigators retain review and disposition authority; AI is used for triage, context assembly, and explainable prioritization.</p></div>
+            </div>
+            <div class="architecture-mini"><span>Enterprise signals</span><i></i><strong>Risk intelligence</strong><i></i><span>Analyst review</span></div>
+            <div class="project-stack"><span>Machine learning</span><span>Risk analytics</span><span>Azure</span><span>Human in the loop</span></div>
+            </div>
+    </section>
+
+    <section class="scene wide" id="expertise" data-say="Pick an ingredient. I will tell you who drinks it." data-name="Potion shelf">
+      <header class="rise"><p class="kicker">The potion shelf</p><h2>What goes into them</h2></header>
+      <div class="potions"><div class="sticky"><small>AI systems</small><h3>Agentic AI &amp; orchestration</h3><p>Multi-agent design, AutoGen, LangChain, MCP, tool calling, routing, memory, and human approval.</p></div><div class="sticky"><small>LLM intelligence</small><h3>RAG, fine-tuning &amp; evaluation</h3><p>Context engineering, vector retrieval, SFT, DPO, prompt contracts, grounding, and evaluation harnesses.</p></div><div class="sticky"><small>Data &amp; ML</small><h3>Python, PyTorch &amp; telemetry</h3><p>Hugging Face, NLP, classification, KQL/ADX, FAISS, Qdrant, Chroma, and semantic search.</p></div><div class="sticky"><small>Production</small><h3>Cloud, MLOps &amp; governance</h3><p>Azure AI Foundry, Vertex AI, Docker, Kubernetes, CI/CD, managed identity, observability, and drift.</p></div></div>
+      <div class="labels rise" role="group" aria-label="Trace a skill to the agents that use it"></div>
+    </section>
+
+    <section class="scene wide" id="sidecases" data-say="Jars of side experiments. Open one." data-name="Firefly jars">
+      <header class="rise"><p class="kicker">After hours</p><h2>Experiments in jars</h2><p>Personal and proof-of-concept projects. Open a jar to let the idea out.</p></header>
+      <ul class="jars"><li><button type="button" class="card" aria-expanded="false"><small>Case 01</small><strong>Flight search by voice</strong><span class="more">Ask for a flight out loud. Whisper transcribes, an LLM turns it into a Duffel API request.</span><em>Python · Flask · Whisper</em></button></li><li><button type="button" class="card" aria-expanded="false"><small>Case 02</small><strong>Personal assistant agent</strong><span class="more">RAG assistant with a Gradio demo on Hugging Face Spaces and a WhatsApp channel through Twilio.</span><em>LangChain · Docker · GitHub Actions</em></button></li><li><button type="button" class="card" aria-expanded="false"><small>Case 03</small><strong>IntelliWrite</strong><span class="more">Routes a writing request to specialist agents, then fact-checks and edits the draft.</span><em>OpenAI AgentKit · RAG · FastAPI</em></button></li><li><button type="button" class="card" aria-expanded="false"><small>Case 04</small><strong>Resume matcher</strong><span class="more">Ranks resumes against a job description by meaning instead of keywords.</span><em>Embeddings · FAISS · Streamlit</em></button></li><li><button type="button" class="card" aria-expanded="false"><small>Case 05</small><strong>Bank payment fraud</strong><span class="more">Classifies fraudulent payments, using SMOTE for the class imbalance.</span><em>scikit-learn · SMOTE</em></button></li><li><button type="button" class="card" aria-expanded="false"><small>Case 06</small><strong>Stock news sentiment</strong><span class="more">Scrapes market news and charts how the mood moves over time.</span><em>Transformers · BeautifulSoup</em></button></li><li><button type="button" class="card" aria-expanded="false"><small>Case 07</small><strong>Travel itinerary crew</strong><span class="more">An orchestrator hands each country to its own agent, then merges one plan.</span><em>Google Opal · multi-agent</em></button></li></ul>
+    </section>
+
+    <section class="scene wide" id="experience" data-say="The path so far. Each lantern is a chapter." data-name="Lantern path">
+      <header class="rise"><p class="kicker">The path</p><h2>Lanterns along the way</h2></header>
+      <ol class="path"><li class="ticket"><time>2021 - 2023</time><span>Foundations</span><h3>Cloud, Python, RPA &amp; Salesforce</h3><p>Four internships spanning AWS, APIs, automation, ETL, and CRM engineering, alongside mentoring more than 300 students.</p><div><span>AWS</span><span>Flask</span><span>ETL</span><span>Automation</span></div></li><li class="ticket"><time>Sep 2023 - Feb 2025</time><span>LTIMindtree</span><h3>Machine Learning Engineer</h3><p>Built cloud-native ML and security-response automation with Azure OpenAI, AutoGen, Kusto, Logic Apps, and Functions.</p><div><span>Python</span><span>AutoGen</span><span>KQL</span><span>Azure</span></div></li><li class="ticket"><time>Feb 2025 - Dec 2025</time><span>LTM</span><h3>AI/ML Engineer</h3><p>Productionized GenAI systems and delivered multiple client use cases spanning ingestion, retrieval, multi-agent orchestration, evaluation, and cloud deployment.</p><div><span>RAG</span><span>LLM workflows</span><span>Azure AI Foundry</span><span>GCP</span></div></li><li class="ticket"><time>Dec 2025 - Present</time><span>LTM / AI 1000</span><h3>Forward Deployed AI Engineer</h3><p>Embedded on a Microsoft client engagement, contributing development across multiple production AI systems and owning delivery, governance, and adoption for enterprise security and data-protection use cases.</p><div><span>Agent platforms</span><span>Model validation</span><span>Technical leadership</span></div></li></ol>
+    </section>
+
+    <section class="scene wide" id="credentials" data-say="Nine stars. The brightest one is from November 2026." data-name="Constellation">
+      <header class="rise"><p class="kicker">The proof</p><h2>A sky of credentials</h2><p>4 professional certifications · 1 course certificate · 4 skill badges. Every star links to its verification.</p></header>
+      <div class="constellation"><svg id="lines" aria-hidden="true"><path pathLength="1"/></svg><div class="seals"><a class="seal certification latest" href="https://www.credly.com/badges/51577151-42fa-4258-9f5f-bf35a643c8b8/linked_in_profile" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#anthropic"/></svg><span>Anthropic</span><b class="new">Newest</b><strong>Claude Certified Architect - Professional</strong><em>Completed November 2026 · verify ↗</em></a><a class="seal certification" href="https://www.credly.com/badges/159292df-4ca3-442c-a2c0-f4f94a6d36b9/linked_in_profile" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><span>Google Cloud</span><strong>Professional Machine Learning Engineer</strong><em>Certification · verify ↗</em></a><a class="seal certification" href="https://www.credly.com/badges/8f5d9271-60bc-4dff-bf17-e67039792086" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#anthropic"/></svg><span>Anthropic</span><strong>Claude Certified Architect - Foundations</strong><em>Certification · verify ↗</em></a><a class="seal certification" href="https://www.credly.com/badges/ba83b8bb-3f5a-49e4-af16-69ab5cee05e1" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><span>Google Cloud</span><strong>Generative AI Leader</strong><em>Certification · verify ↗</em></a><a class="seal course" href="https://www.coursera.org/account/accomplishments/verify/NIE8IVCJIW8M" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#academy"/></svg><span>Stanford / DeepLearning.AI</span><strong>Advanced Learning Algorithms</strong><em>Course certificate · verify ↗</em></a><a class="seal skill" href="https://www.credly.com/badges/f5a587f2-f363-429c-9b2b-06f6d2b32225" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><span>Google Cloud</span><strong>Deploy Google Agentspace</strong><em>Skill badge · verify ↗</em></a><a class="seal skill" href="https://www.credly.com/badges/05bf3dc2-597b-4212-bf01-84ae3dda5748" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><span>Google Cloud</span><strong>Integrate Vertex AI Search &amp; Conversation</strong><em>Skill badge · verify ↗</em></a><a class="seal skill" href="https://www.credly.com/badges/e1ea7a7f-0ce3-4c29-8de9-c354686c65b6" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><span>Google Cloud</span><strong>Text Prompt Engineering Techniques</strong><em>Skill badge · verify ↗</em></a><a class="seal skill" href="https://www.credly.com/badges/cb4afee1-8e6d-4866-9cb1-57a38bb0bdb0" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><span>Google Cloud</span><strong>Generative AI on Vertex AI</strong><em>Skill badge · verify ↗</em></a></div></div>
+      <a class="all-badges" href="https://www.credly.com/users/satya-vijay-akella">All badges on Credly <svg aria-hidden="true"><use href="#up"/></svg></a>
+    </section>
+
+    <section class="scene wide" id="commendations" data-say="Charms for good behaviour. Give one a flick." data-name="Charms">
+      <header class="rise"><p class="kicker">Commendations</p><h2>Charms on the wall</h2></header>
+      <ul class="medals"><li><button type="button" class="medal gold"><i aria-hidden="true">★</i><strong>Super Crew Award</strong><span>LTIMindtree</span><time>Feb 2025</time></button></li>
+<li><button type="button" class="medal gold"><i aria-hidden="true">★</i><strong>4-Star appraisal</strong><span>LTIMindtree, for exceeding KPIs</span><time>2025</time></button></li>
+<li><button type="button" class="medal red"><i aria-hidden="true">★</i><strong>Hackathon winners</strong><span>Led the winning team of 12, AI Innovation Sprint</span><time>Nov 2024</time></button></li>
+<li><button type="button" class="medal blue"><i aria-hidden="true">★</i><strong>Top 1% on HackerRank</strong><span>Python and SQL, 5 stars</span><time>2023</time></button></li>
+<li><button type="button" class="medal green"><i aria-hidden="true">★</i><strong>Student tech mentor</strong><span>Aditya University, coding and interviews</span><time>2022</time></button></li>
+<li><button type="button" class="medal blue"><i aria-hidden="true">★</i><strong>1,000+ problems</strong><span>Solved on HackerRank, LeetCode and CodeChef</span><time>Ongoing habit</time></button></li></ul>
+    </section>
+
+    <section class="scene dawn" id="contact" data-say="Sunrise. Your turn to decide." data-name="Dawn">
+      <p class="kicker rise">The night shift is over</p>
+      <h2 class="rise">Good morning.<br>Shall we work together?</h2>
+      <p class="lead rise">Akella Satya Vijay is open to senior and lead AI roles. The agents did the night. A human should make the call.</p>
+      <div class="lineup" aria-hidden="true"><svg viewBox="0 0 800 150"><g class="critter" data-critter="#b794ff" transform="translate(80 80) scale(0.75)" style="--i:0"></g><g class="critter" data-critter="#6fc3ff" transform="translate(186 80) scale(0.75)" style="--i:1"></g><g class="critter" data-critter="#7df2b0" transform="translate(292 80) scale(0.75)" style="--i:2"></g><g class="critter" data-critter="#ff9a4d" transform="translate(398 80) scale(0.75)" style="--i:3"></g><g class="critter" data-critter="#d9f4ff" transform="translate(504 80) scale(0.75)" style="--i:4"></g><g class="critter" data-critter="#ffd166" transform="translate(610 80) scale(0.75)" style="--i:5"></g><g class="critter" data-critter="#ff7fb6" transform="translate(716 80) scale(0.75)" style="--i:6"></g></svg></div>
+      <button type="button" class="big" id="stamp">Hire the human</button>
+      <div class="reach">
+        <a class="mail" href="mailto:akellasrisatyavijay2@gmail.com?subject=Your%20night%20shift">akellasrisatyavijay2@gmail.com</a>
+        <div class="row">
+          <a class="pill" href="https://www.linkedin.com/in/satyavijay/">LinkedIn</a>
+          <a class="pill" href="https://github.com/Satya7745">GitHub</a>
+          <a class="pill" href="https://medium.com/@akellasrisatyavijay">Medium</a>
+          <a class="pill" href="tel:+919391520600">+91 93915 20600</a>
+        </div>
+        <button type="button" class="story" data-open-exam>Still unsure? Match me to your job description</button>
+      </div>
+    </section>
+  </main>
+  <aside id="feed" aria-hidden="true"><p class="live">night shift · live</p><ol></ol></aside>
+  <aside id="mascot">
+    <p id="say" role="status"></p>
+    <button type="button" data-ask aria-label="Ask my agent"><svg viewBox="-60 -80 120 140" aria-hidden="true"><g class="critter" data-critter="#7df2b0" transform="translate(0 0) scale(1)" ></g></svg></button>
+  </aside>
+  <dialog id="dossier" aria-labelledby="dossier-title">
+    <button type="button" class="close" data-close aria-label="Close story">✕</button>
+    <span class="tag" id="dossier-tag"></span>
+    <h2 id="dossier-title"></h2>
+    <div id="dossier-body"></div>
+    <button type="button" class="btn solid" data-ask data-project="">Ask my agent about this</button>
+  </dialog>
+  <dialog id="exam">
+    <button type="button" class="close" data-close aria-label="Close role match">✕</button>
     <section id="match" aria-labelledby="match-title">
       <div class="match-start">
         <div class="match-intro">
@@ -172,357 +411,19 @@
         <p class="match-note">AI-generated from selected requirements and public portfolio evidence. Confirm details with Satya.</p>
       </div>
     </section>
-    <section id="work">
-      <div class="caption">01 / Engineering</div>
-      <h2>Selected work<span>.</span></h2>
-      <div class="project-list" id="projectList">
-        <article class="project-item" id="escalation">
-          <button class="project-trigger" aria-controls="escalation-details" type="button" aria-expanded="true">
-            <span class="project-number">01</span>
-            <span class="project-name"><strong>Escalation Intelligence MCP</strong><small>Turned a security analyst workbench into a governed agent tool surface.</small></span>
-            <svg class="trace" aria-hidden="true" viewBox="0 0 112 48">
-              <path d="M5 24H24Q29 24 33 19L42 10H67L83 24H106M24 24L42 38H67L83 24"/><path pathLength="100" d="M5 24H24Q29 24 33 19L42 10H67L83 24H106M24 24L42 38H67L83 24"/>
-              <circle cx="5" cy="24" r="3.5"/><circle cx="106" cy="24" r="3.5"/>
-            </svg>
-            <span class="project-meta">MCP / 28 tools</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </button>
-          <div class="project-detail" id="escalation-details">
-            <div class="project-story">
-              <div><span>What it connects</span><p>Analyst Workbench records, comments, analyst notes, tenant history, activity logs, related incidents, Sonar telemetry, and EOP evidence.</p></div>
-              <div><span>What I developed</span><p>28 MCP tools for complete escalation context, tenant statistics, similar-case retrieval, mitigation reuse, raw KQL, and schema-value discovery.</p></div>
-              <div><span>Production controls</span><p>Scoped bearer authentication for workbench data, managed identity for Kusto and incident systems, bounded responses, and auditable tool contracts.</p></div>
-            </div>
-            <div class="architecture-mini" aria-label="Escalation Intelligence MCP architecture">
-              <span>Analyst workbench</span><i></i><strong>MCP gateway</strong><i></i><span>Tenant + Kusto + history</span>
-            </div>
-            <div class="project-stack"><span>Python</span><span>MCP</span><span>KQL</span><span>Azure</span><span>Managed identity</span></div>
-            <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
-          </div>
-        </article>
-
-        <article class="project-item" id="kql">
-          <button class="project-trigger" aria-controls="kql-details" type="button" aria-expanded="true">
-            <span class="project-number">02</span>
-            <span class="project-name"><strong>Natural-Language-to-KQL Agent</strong><small>Plain-English telemetry analysis grounded on the real Kusto schema.</small></span>
-            <svg class="trace" aria-hidden="true" viewBox="0 0 112 48">
-              <path d="M5 24H26L39 11H66L80 24H106M26 24L39 37H66L80 24M26 24H80"/><path pathLength="100" d="M5 24H26L39 11H66L80 24H106M26 24L39 37H66L80 24M26 24H80"/>
-              <circle cx="5" cy="24" r="3.5"/><circle cx="106" cy="24" r="3.5"/>
-            </svg>
-            <span class="project-meta">LLM / Kusto</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </button>
-          <div class="project-detail" id="kql-details">
-            <div class="project-story">
-              <div><span>Grounding</span><p>Database schema, table and column metadata, curated KQL examples, discovered categorical values, and expected result structures.</p></div>
-              <div><span>Execution path</span><p>Classifies the request, builds KQL, validates query shape, executes against Kusto, then returns the query, rows, table, and concise summary.</p></div>
-              <div><span>Coverage</span><p>Handles nested filters, joins, aggregations, top-N analysis, time windows, and time-series while retaining the generated KQL for analyst review.</p></div>
-            </div>
-            <div class="architecture-mini"><span>Plain English</span><i></i><strong>Schema-grounded planner</strong><i></i><span>Query + evidence</span></div>
-            <div class="project-stack"><span>Azure OpenAI</span><span>Kusto</span><span>RAG</span><span>Python</span></div>
-            <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
-          </div>
-        </article>
-
-        <article class="project-item" id="studio">
-          <button class="project-trigger" aria-controls="studio-details" type="button" aria-expanded="true">
-            <span class="project-number">03</span>
-            <span class="project-name"><strong>Security Response Agent Studio</strong><small>A governed low-code environment for specialized investigation agents.</small></span>
-            <svg class="trace" aria-hidden="true" viewBox="0 0 112 48">
-              <path d="M5 24H28L43 9H65L80 24H106M43 9V39H65V9M65 39L80 24M28 24L43 39"/><path pathLength="100" d="M5 24H28L43 9H65L80 24H106M43 9V39H65V9M65 39L80 24M28 24L43 39"/>
-              <circle cx="5" cy="24" r="3.5"/><circle cx="106" cy="24" r="3.5"/>
-            </svg>
-            <span class="project-meta">Platform / Governance</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </button>
-          <div class="project-detail" id="studio-details">
-            <div class="project-story">
-              <div><span>Agent composition</span><p>Security engineers define each agent's role, responsibilities, approved abilities, knowledge sources, peer handoffs, model, and reasoning depth.</p></div>
-              <div><span>Runtime design</span><p>Foundry and custom-agent execution over Kusto, incident management, workbench data, security operations, SharePoint, and engineering guidance.</p></div>
-              <div><span>Governance</span><p>Managed identity, no standing secrets, human approval for consequential actions, complete traces, scoped tools, and context compression.</p></div>
-            </div>
-            <div class="architecture-mini"><span>Role + knowledge</span><i></i><strong>Governed runtime</strong><i></i><span>Approved tools</span></div>
-            <div class="project-stack"><span>Azure AI Foundry</span><span>Entra ID</span><span>Agentic AI</span><span>Governance</span></div>
-            <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
-          </div>
-        </article>
-
-        <article class="project-item" id="incident">
-          <button class="project-trigger" aria-controls="incident-details" type="button" aria-expanded="true">
-            <span class="project-number">04</span>
-            <span class="project-name"><strong>Incident Management MCP</strong><small>Incident context, impact, on-call discovery, and gated lifecycle actions.</small></span>
-            <svg class="trace" aria-hidden="true" viewBox="0 0 112 48">
-              <path d="M5 24H22L30 14L40 35L53 7L67 40L78 16L87 24H106"/><path pathLength="100" d="M5 24H22L30 14L40 35L53 7L67 40L78 16L87 24H106"/>
-              <circle cx="5" cy="24" r="3.5"/><circle cx="106" cy="24" r="3.5"/>
-            </svg>
-            <span class="project-meta">MCP / 37 tools</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </button>
-          <div class="project-detail" id="incident-details">
-            <div class="project-story">
-              <div><span>Read capabilities</span><p>37 tools covering incident context, AI summaries, similar incidents, mitigation hints, discussion history, teams, contacts, and live on-call schedules.</p></div>
-              <div><span>Impact analysis</span><p>Correlates affected subscriptions, priority customers, services, regions, clouds, support requests, and high-priority events.</p></div>
-              <div><span>Controlled actions</span><p>Acknowledge, mitigate, resolve, transfer, change severity, reactivate, or request assistance only after explicit MCP elicitation confirmation.</p></div>
-            </div>
-            <div class="architecture-mini"><span>Incident APIs</span><i></i><strong>MCP + elicitation</strong><i></i><span>Agent with approval</span></div>
-            <div class="project-stack"><span>MCP</span><span>REST APIs</span><span>Human in the loop</span><span>Managed identity</span></div>
-            <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
-          </div>
-        </article>
-
-        <article class="project-item" id="devops">
-          <button class="project-trigger" aria-controls="devops-details" type="button" aria-expanded="true">
-            <span class="project-number">05</span>
-            <span class="project-name"><strong>DevOps Investigation Agent</strong><small>Read-only engineering evidence for faster incident correlation.</small></span>
-            <svg class="trace" aria-hidden="true" viewBox="0 0 112 48">
-              <path d="M5 24H47Q54 24 54 17V10H86M53 24H106M28 24Q35 24 35 31V38H72"/><path pathLength="100" d="M5 24H47Q54 24 54 17V10H86M53 24H106M28 24Q35 24 35 31V38H72"/>
-              <circle cx="5" cy="24" r="3.5"/><circle cx="106" cy="24" r="3.5"/>
-            </svg>
-            <span class="project-meta">Azure DevOps / Read only</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </button>
-          <div class="project-detail" id="devops-details">
-            <div class="project-story">
-              <div><span>Investigation surface</span><p>Searches team wikis and runbooks, checks related work items, reads repositories and Git history, and inspects pipeline runs, logs, and artifacts.</p></div>
-              <div><span>Correlation</span><p>Connects incident onset with recent commits, known bugs, deployment builds, and engineering guidance that may not be cloned locally.</p></div>
-              <div><span>Safety boundary</span><p>Every work-item, wiki, pull-request, and repository mutation is disabled; access uses a least-privilege managed-identity federation chain.</p></div>
-            </div>
-            <div class="architecture-mini"><span>Wikis + repos + builds</span><i></i><strong>Read-only agent</strong><i></i><span>Incident evidence</span></div>
-            <div class="project-stack"><span>Azure DevOps</span><span>Federated identity</span><span>Git</span><span>Least privilege</span></div>
-            <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
-          </div>
-        </article>
-
-        <article class="project-item" id="dlp">
-          <button class="project-trigger" aria-controls="dlp-details" type="button" aria-expanded="true">
-            <span class="project-number">06</span>
-            <span class="project-name"><strong>DLP AI-vs-Human Validation</strong><small>Ground-truth benchmarking for sensitive-information detection.</small></span>
-            <svg class="trace" aria-hidden="true" viewBox="0 0 112 48">
-              <path d="M5 24L23 10H47L65 24H106M5 24L23 38H47L65 24M65 24L79 10H98"/><path pathLength="100" d="M5 24L23 10H47L65 24H106M5 24L23 38H47L65 24M65 24L79 10H98"/>
-              <circle cx="5" cy="24" r="3.5"/><circle cx="106" cy="24" r="3.5"/>
-            </svg>
-            <span class="project-meta">Evaluation / Governance</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </button>
-          <div class="project-detail" id="dlp-details">
-            <div class="project-story">
-              <div><span>Evaluation scope</span><p>Benchmarks agent-detected Sensitive Information Types against human ground truth across identifiers, credentials, medical entities, and addresses.</p></div>
-              <div><span>Comparison engine</span><p>Normalizes malformed JSON, missing fields, empty values, partial extractions, spreadsheets, and logs before presence, value, and confidence comparison.</p></div>
-              <div><span>Quality output</span><p>Produces structured false-positive, false-negative, agreement, model-gap, and annotation-inconsistency reports for governance review.</p></div>
-            </div>
-            <div class="architecture-mini"><span>AI + human labels</span><i></i><strong>Evaluation engine</strong><i></i><span>Quality report</span></div>
-            <div class="project-stack"><span>Python</span><span>Evaluation</span><span>DLP</span><span>Model governance</span></div>
-            <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
-          </div>
-        </article>
-
-        <article class="project-item" id="insider">
-          <button class="project-trigger" aria-controls="insider-details" type="button" aria-expanded="true">
-            <span class="project-number">07</span>
-            <span class="project-name"><strong>Insider Risk Intelligence</strong><small>AI-assisted signal analysis with analyst-controlled decisions.</small></span>
-            <svg class="trace" aria-hidden="true" viewBox="0 0 112 48">
-              <path d="M5 24H22L36 10H76L90 24H106M22 24L36 38H76L90 24M36 10L76 38M36 38L76 10"/><path pathLength="100" d="M5 24H22L36 10H76L90 24H106M22 24L36 38H76L90 24M36 10L76 38M36 38L76 10"/>
-              <circle cx="5" cy="24" r="3.5"/><circle cx="106" cy="24" r="3.5"/>
-            </svg>
-            <span class="project-meta">Risk / Machine learning</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </button>
-          <div class="project-detail" id="insider-details">
-            <div class="project-story">
-              <div><span>Signal context</span><p>Brings together Microsoft 365 activity signals, policy context, case evidence, and historical patterns relevant to potential insider-risk events.</p></div>
-              <div><span>AI assistance</span><p>Correlates evidence, prioritizes risk, and creates concise investigation context without turning probabilistic output into an automatic decision.</p></div>
-              <div><span>Analyst control</span><p>Human investigators retain review and disposition authority; AI is used for triage, context assembly, and explainable prioritization.</p></div>
-            </div>
-            <div class="architecture-mini"><span>Enterprise signals</span><i></i><strong>Risk intelligence</strong><i></i><span>Analyst review</span></div>
-            <div class="project-stack"><span>Machine learning</span><span>Risk analytics</span><span>Azure</span><span>Human in the loop</span></div>
-            <button class="inline" data-ask>Ask about this project <svg aria-hidden="true"><use href="#spark"/></svg></button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-
-    <section id="experience">
-      <div class="caption">02 / Career</div>
-      <h2>Experience<span>.</span></h2>
-      <div class="timeline">
-        <div class="rail" aria-hidden="true"><i></i></div>
-        <article>
-          <div class="timeline-date">Dec 2025 - Present</div>
-          <div class="timeline-role"><span>LTM / AI 1000</span><h3>Forward Deployed AI Engineer</h3></div>
-          <div class="timeline-copy"><p>Embedded on a Microsoft client engagement, contributing development across multiple production AI systems and owning delivery, governance, and adoption for enterprise security and data-protection use cases.</p><div><span>Agent platforms</span><span>Model validation</span><span>Technical leadership</span></div></div>
-        </article>
-        <article>
-          <div class="timeline-date">Feb 2025 - Dec 2025</div>
-          <div class="timeline-role"><span>LTM</span><h3>AI/ML Engineer</h3></div>
-          <div class="timeline-copy"><p>Productionized GenAI systems and delivered multiple client use cases spanning ingestion, retrieval, multi-agent orchestration, evaluation, and cloud deployment.</p><div><span>RAG</span><span>LLM workflows</span><span>Azure AI Foundry</span><span>GCP</span></div></div>
-        </article>
-        <article>
-          <div class="timeline-date">Sep 2023 - Feb 2025</div>
-          <div class="timeline-role"><span>LTIMindtree</span><h3>Machine Learning Engineer</h3></div>
-          <div class="timeline-copy"><p>Built cloud-native ML and security-response automation with Azure OpenAI, AutoGen, Kusto, Logic Apps, and Functions.</p><div><span>Python</span><span>AutoGen</span><span>KQL</span><span>Azure</span></div></div>
-        </article>
-        <article>
-          <div class="timeline-date">2021 - 2023</div>
-          <div class="timeline-role"><span>Foundations</span><h3>Cloud, Python, RPA &amp; Salesforce</h3></div>
-          <div class="timeline-copy"><p>Four internships spanning AWS, APIs, automation, ETL, and CRM engineering, alongside mentoring more than 300 students.</p><div><span>AWS</span><span>Flask</span><span>ETL</span><span>Automation</span></div></div>
-        </article>
-      </div>
-    </section>
-
-
-    <section id="about">
-      <div class="caption">03 / Background</div>
-      <h2>About me<span>.</span></h2>
-      <div class="bio">
-        <div class="portrait"><img src="profile-color.jpg" width="400" height="400" alt="Akella Satya Vijay" loading="lazy"></div>
-        <div>
-          <h3>AI engineering at LTM, based in Hyderabad.</h3>
-          <p>On a Microsoft security engagement, I work alongside analysts to understand where investigations slow down. I build agents that gather evidence, generate Kusto queries and prepare a draft for human review.</p>
-          <p>I’m pursuing an M.Sc. in Data Science and Artificial Intelligence at BITS Pilani. I also mentor engineers and write about LLM alignment and reliability.</p>
-          <a class="inline" href="https://medium.com/@akellasrisatyavijay">Read my writing <svg aria-hidden="true"><use href="#up"/></svg></a>
-        </div>
-      </div>
-      <div id="expertise" class="expertise">
-        <div><svg class="skill-art" viewBox="0 0 80 64" aria-hidden="true"><path d="M11 31H27Q34 31 34 24V14H66M34 31H66M34 31V48H66"/><circle cx="11" cy="31" r="5"/><circle cx="70" cy="14" r="4"/><circle cx="70" cy="31" r="4"/><circle cx="70" cy="48" r="4"/></svg><span>AI systems</span><h3>Agentic AI &amp; orchestration</h3><p>Multi-agent design, AutoGen, LangChain, MCP, tool calling, routing, memory, and human approval.</p></div>
-        <div><svg class="skill-art" viewBox="0 0 80 64" aria-hidden="true"><path d="M5 18L36 6L67 18L36 30ZM5 29L36 41L48 36M5 40L36 52L47 48"/><circle cx="58" cy="39" r="10"/><path d="M66 47L76 57"/></svg><span>LLM intelligence</span><h3>RAG, fine-tuning &amp; evaluation</h3><p>Context engineering, vector retrieval, SFT, DPO, prompt contracts, grounding, and evaluation harnesses.</p></div>
-        <div><svg class="skill-art" viewBox="0 0 80 64" aria-hidden="true"><path d="M4 32H12L18 18L25 47L34 7L44 55L53 21L59 40L65 32H77"/><path d="M7 54H14M7 10H14M65 54H72M65 10H72"/></svg><span>Data &amp; ML</span><h3>Python, PyTorch &amp; telemetry</h3><p>Hugging Face, NLP, classification, KQL/ADX, FAISS, Qdrant, Chroma, and semantic search.</p></div>
-        <div><svg class="skill-art" viewBox="0 0 80 64" aria-hidden="true"><path d="M22 45H17A13 13 0 0 1 15 19A19 19 0 0 1 51 16A15 15 0 0 1 70 39"/><path d="M46 23L63 29V39Q63 51 46 58Q29 51 29 39V29ZM39 39L45 45L54 34"/></svg><span>Production</span><h3>Cloud, MLOps &amp; governance</h3><p>Azure AI Foundry, Vertex AI, Docker, Kubernetes, CI/CD, managed identity, observability, and drift.</p></div>
-
-      </div>
-    </section>
-    <section id="credentials" aria-labelledby="credentialsTitle">
-      <div class="caption">04 / Credentials</div>
-      <h2 id="credentialsTitle">Certifications<span>.</span></h2>
-      <p class="credential-count">4 professional certifications · 1 course certificate · 4 skill badges</p>
-      <div class="credential-grid">
-        <a class="credential-row" href="https://www.credly.com/badges/159292df-4ca3-442c-a2c0-f4f94a6d36b9/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verify Professional Machine Learning Engineer certification">
-          <span class="issuer"><svg aria-hidden="true"><use href="#brand-google"/></svg>Google Cloud</span>
-          <strong>Professional Machine Learning Engineer</strong>
-          <span class="award"><svg aria-hidden="true"><use href="#verified"/></svg>Certification<small>Verify &#8599;</small></span>
-        </a>
-        <a class="credential-row" href="https://www.credly.com/badges/8f5d9271-60bc-4dff-bf17-e67039792086" target="_blank" rel="noopener noreferrer" aria-label="Verify Claude Certified Architect - Foundations certification">
-          <span class="issuer"><svg aria-hidden="true"><use href="#anthropic"/></svg>Anthropic</span>
-          <strong>Claude Certified Architect - Foundations</strong>
-          <span class="award"><svg aria-hidden="true"><use href="#verified"/></svg>Certification<small>Verify &#8599;</small></span>
-        </a>
-        <a class="credential-row" href="https://www.credly.com/badges/51577151-42fa-4258-9f5f-bf35a643c8b8/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verify Claude Certified Architect - Professional certification">
-          <span class="issuer"><svg aria-hidden="true"><use href="#anthropic"/></svg>Anthropic</span>
-          <strong>Claude Certified Architect - Professional</strong>
-          <span class="award"><svg aria-hidden="true"><use href="#verified"/></svg>Certification<small>Verify &#8599;</small></span>
-        </a>
-        <a class="credential-row" href="https://www.credly.com/badges/ba83b8bb-3f5a-49e4-af16-69ab5cee05e1" target="_blank" rel="noopener noreferrer" aria-label="Verify Generative AI Leader certification">
-          <span class="issuer"><svg aria-hidden="true"><use href="#brand-google"/></svg>Google Cloud</span>
-          <strong>Generative AI Leader</strong>
-          <span class="award"><svg aria-hidden="true"><use href="#verified"/></svg>Certification<small>Verify &#8599;</small></span>
-        </a>
-        <a class="credential-row" href="https://www.coursera.org/account/accomplishments/verify/NIE8IVCJIW8M" target="_blank" rel="noopener noreferrer" aria-label="Verify Advanced Learning Algorithms certificate">
-          <span class="issuer"><svg aria-hidden="true"><use href="#academy"/></svg>Stanford / DeepLearning.AI</span>
-          <strong>Advanced Learning Algorithms</strong>
-          <span class="award"><svg aria-hidden="true"><use href="#verified"/></svg>Course certificate<small>Verify &#8599;</small></span>
-        </a>
-        <a class="credential-row credential-secondary" href="https://www.credly.com/badges/f5a587f2-f363-429c-9b2b-06f6d2b32225" target="_blank" rel="noopener noreferrer" aria-label="Verify Deploy Google Agentspace skill badge">
-          <span class="issuer"><svg aria-hidden="true"><use href="#brand-google"/></svg>Google Cloud</span>
-          <strong>Deploy Google Agentspace</strong>
-          <span class="award"><svg aria-hidden="true"><use href="#verified"/></svg>Skill badge<small>Verify &#8599;</small></span>
-        </a>
-        <a class="credential-row credential-secondary" href="https://www.credly.com/badges/05bf3dc2-597b-4212-bf01-84ae3dda5748" target="_blank" rel="noopener noreferrer" aria-label="Verify Vertex AI Search and Conversation skill badge">
-          <span class="issuer"><svg aria-hidden="true"><use href="#brand-google"/></svg>Google Cloud</span>
-          <strong>Integrate Vertex AI Search &amp; Conversation</strong>
-          <span class="award"><svg aria-hidden="true"><use href="#verified"/></svg>Skill badge<small>Verify &#8599;</small></span>
-        </a>
-        <a class="credential-row credential-secondary" href="https://www.credly.com/badges/e1ea7a7f-0ce3-4c29-8de9-c354686c65b6" target="_blank" rel="noopener noreferrer" aria-label="Verify Text Prompt Engineering Techniques skill badge">
-          <span class="issuer"><svg aria-hidden="true"><use href="#brand-google"/></svg>Google Cloud</span>
-          <strong>Text Prompt Engineering Techniques</strong>
-          <span class="award"><svg aria-hidden="true"><use href="#verified"/></svg>Skill badge<small>Verify &#8599;</small></span>
-        </a>
-        <a class="credential-row credential-secondary" href="https://www.credly.com/badges/cb4afee1-8e6d-4866-9cb1-57a38bb0bdb0" target="_blank" rel="noopener noreferrer" aria-label="Verify the generative AI skill badge">
-          <span class="issuer"><svg aria-hidden="true"><use href="#brand-google"/></svg>Google Cloud</span>
-          <strong>Generative AI on Vertex AI</strong>
-          <span class="award"><svg aria-hidden="true"><use href="#verified"/></svg>Skill badge<small>Verify &#8599;</small></span>
-        </a>
-
-      </div>
-      <a class="inline" href="https://www.credly.com/users/satya-vijay-akella">All badges on Credly <svg aria-hidden="true"><use href="#up"/></svg></a>
-    </section>
-    <section id="contact">
-      <svg class="flight" viewBox="0 0 700 355" aria-hidden="true">
-        <defs>
-          <linearGradient id="air" x1="0" x2="1"><stop stop-color="var(--lime)" stop-opacity="0"/><stop offset=".48" stop-color="var(--lime)" stop-opacity=".42"/><stop offset="1" stop-color="var(--lime)"/></linearGradient>
-          <pattern id="sky" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".25"/></pattern>
-        </defs>
-        <rect width="700" height="355" fill="url(#sky)" stroke="none"/>
-        <g class="trails" stroke="url(#air)" stroke-width="1">
-          <path d="M0 150 C150 350 160 35 270 150 S390 270 484 158"/>
-          <path d="M0 155 C150 342 160 41 270 153 S390 263 484 158"/>
-          <path d="M0 160 C150 334 160 47 270 156 S390 256 484 158"/>
-          <path d="M0 165 C150 326 160 53 270 159 S390 249 484 158"/>
-          <path d="M0 170 C150 318 160 59 270 162 S390 242 484 158"/>
-          <path d="M0 175 C150 310 160 65 270 165 S390 235 484 158"/>
-          <path d="M0 180 C150 302 160 71 270 168 S390 228 484 158"/>
-          <path d="M0 185 C150 294 160 77 270 171 S390 221 484 158"/>
-          <path d="M0 190 C150 286 160 83 270 174 S390 214 484 158"/>
-          <path d="M0 195 C150 278 160 89 270 177 S390 207 484 158"/>
-          <path d="M0 200 C150 270 160 95 270 180 S390 200 484 158"/>
-          <path d="M0 205 C150 262 160 101 270 183 S390 193 484 158"/>
-          <path d="M0 210 C150 254 160 107 270 186 S390 186 484 158"/>
-          <path d="M0 215 C150 246 160 113 270 189 S390 179 484 158"/>
-          <path d="M0 220 C150 238 160 119 270 192 S390 172 484 158"/>
-          <path d="M0 225 C150 230 160 125 270 195 S390 165 484 158"/>
-          <path d="M0 230 C150 222 160 131 270 198 S390 158 484 158"/>
-          <path d="M0 235 C150 214 160 137 270 201 S390 151 484 158"/>
-        </g>
-        <path class="streak" pathLength="100" d="M0 180C150 302 160 71 270 168S390 228 484 158"/>
-        <g class="plane">
-          <path fill="var(--panel)" d="M429 127L655 38L578 231L514 177L475 208L484 158Z"/>
-          <path fill="currentColor" fill-opacity=".13" d="M429 127L655 38L578 231L514 177L475 208L484 158Z"/>
-          <path fill="currentColor" fill-opacity=".5" d="M484 158L655 38L507 170L475 208Z"/>
-          <path d="M507 170L578 231M514 177L475 208"/>
-          <path stroke-width="1" opacity=".65" d="M463 127L598 71M569 209L621 82M561 201L621 82M550 193L621 82M539 185L621 82M528 177L621 82"/>
-        </g>
-      </svg>
-      <div class="status"><i></i> Open to senior and lead AI roles</div>
-      <h2>Let’s talk<span>.</span></h2>
-      <a class="inline" href="mailto:akellasrisatyavijay2@gmail.com">akellasrisatyavijay2@gmail.com <svg aria-hidden="true"><use href="#up"/></svg></a>
-      <div class="links">
-        <a href="https://www.linkedin.com/in/satyavijay/">LinkedIn <svg aria-hidden="true"><use href="#up"/></svg></a>
-        <a href="https://github.com/Satya7745">GitHub <svg aria-hidden="true"><use href="#up"/></svg></a>
-        <a href="tel:+919391520600">+91 93915 20600 <svg aria-hidden="true"><use href="#up"/></svg></a>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap"><span>© 2026 Akella Satya Vijay</span><a href="#top">Back to top ↑</a></footer>
-  <div id="sky-tools" role="group" aria-label="Interactive background" hidden>
-    <button id="more-facts" aria-expanded="false" aria-controls="sky-fact" title="Shuffle facts about Vijay">
-      <svg aria-hidden="true"><use href="#spark"/></svg> Vijay facts
-    </button>
-    <div id="sky-fact" hidden>
-      <span aria-live="polite"></span>
-      <button aria-label="Dismiss fact"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
-    </div>
-  </div>
-  <button type="button" id="chat-launcher" data-ask aria-label="Ask Satya’s AI" aria-haspopup="dialog" aria-controls="assistant">
-    <span class="bot-label" aria-hidden="true">Ask Satya’s AI</span>
-    <svg aria-hidden="true"><use href="#guide"/></svg>
-  </button>
+  </dialog>
   <dialog id="assistant" aria-labelledby="chatTitle">
     <div class="chat-head">
       <svg aria-hidden="true"><use href="#spark"/></svg>
-      <h2 id="chatTitle">Satya’s AI</h2>
+      <h2 id="chatTitle">Ask my agent</h2>
       <button id="clear" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>New chat</button>
       <button id="close" autofocus aria-label="Close chat"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
     </div>
     <div id="welcome">
       <div class="chat-intro">
-        <h3>Hi there!</h3>
-        <p>What would you like to know about Satya?</p>
-        <svg class="guide-art" aria-hidden="true" viewBox="0 0 180 146">
-          <ellipse cx="93" cy="76" rx="85" ry="37" stroke="#cedfff" opacity=".5" stroke-dasharray="2 6" transform="rotate(-28 93 76)"/>
-          <circle cx="156" cy="33" r="4" fill="#95fff7" stroke="none"/>
-          <use href="#spark" x="20" y="14" width="21" height="21"/>
-          <use href="#spark" x="145" y="105" width="15" height="15"/>
-          <use class="guide-face" href="#guide" x="36" y="16" width="112" height="104"/>
-        </svg>
+        <h3>Hello, night owl.</h3>
+        <p>My AI answers for me. What do you want to know?</p>
+        
       </div>
       <div class="topic-panel">
         <h3>Explore by topic</h3>
@@ -539,7 +440,7 @@
     </div>
     <div id="log" role="log" aria-label="Conversation" aria-live="polite" hidden></div>
     <form>
-      <input aria-label="Ask about Satya" placeholder="Ask me anything about Satya…" maxlength="500" required autocomplete="off">
+      <div class="typing"><textarea id="ask-field" data-walker rows="1" maxlength="500" required autocomplete="off" aria-label="Ask about Satya" placeholder="Ask me anything about Satya…"></textarea></div>
       <button aria-label="Send question"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l19 9-19 9 3-9zM6 12h15"/></svg></button>
     </form>
   </dialog>
