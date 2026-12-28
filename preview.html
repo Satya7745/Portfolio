@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#05070f" />
   <title>Akella Satya Vijay | Forward Deployed AI Engineer</title>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="panels.css">
   <link rel="stylesheet" href="pro.css">
   <script defer src="pro.js"></script>
-  <script defer src="script.js"></script>
   <script defer src="courier.js"></script>
 </head>
 <body>
@@ -60,67 +59,37 @@
     <symbol id="study" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></symbol>
     <symbol id="github-mark" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></symbol>
   </defs></svg>
+  <div class="backdrop" aria-hidden="true"><i></i><i></i></div>
   <header class="top">
-    <a class="name" href="#">Akella Satya Vijay</a>
+    <a class="name" href="#"><img src="profile-color.jpg" width="34" height="34" alt="">Akella Satya Vijay</a>
     <nav><a href="#">Projects</a><a href="#">Experience</a><a href="#">Certifications</a><a href="#">About</a></nav>
     <div><a class="btn ghost" href="https://www.linkedin.com/in/satyavijay/">LinkedIn</a><a class="btn" href="mailto:akellasrisatyavijay2@gmail.com">Contact me</a></div>
   </header>
   <main>
     <section class="hero">
-      <div>
+      <div class="intro">
         <p class="status">Open to senior and lead AI roles</p>
-        <h1>I build production AI agents for enterprise security teams.</h1>
+        <h1>I build production <em>AI agents</em> for enterprise security teams.</h1>
         <p class="sub">Forward Deployed AI Engineer at LTM, Hyderabad. Agentic AI, RAG and governed MCP tooling on a Microsoft security engagement.</p>
         <form class="askbar" id="askbar">
-          <div class="typing"><textarea id="hero-field" data-walker rows="1" maxlength="500" autocomplete="off" aria-label="Ask about my work" placeholder="Ask anything about my work…"></textarea></div>
-          <button>Ask AI</button>
+          <div class="typing"><textarea id="hero-field" data-walker rows="1" maxlength="500" autocomplete="off" aria-label="Ask my agent" placeholder="Ask my agent anything…"></textarea></div>
+          <button>Run ↵</button>
         </form>
         <div class="chips"><button type="button" data-fill>How did triage drop from 45 to 5 minutes?</button><button type="button" data-fill>What have you built with MCP?</button><button type="button" data-fill>Which certifications do you hold?</button></div>
-        <div class="actions"><a class="btn" href="#">View projects</a><button type="button" class="btn ghost">Match your job description</button></div>
       </div>
-      <aside class="profile">
-        <div class="who"><img src="profile-color.jpg" width="72" height="72" alt="Akella Satya Vijay"><p><b>Akella Satya Vijay</b><span>Forward Deployed AI Engineer</span><span>LTM · Hyderabad, India</span></p></div>
-        <h2>Verified credentials</h2>
-        <ul><li><svg aria-hidden="true"><use href="#anthropic"/></svg><p><b>Claude Certified Architect – Professional</b><span>Anthropic · Nov 2026</span></p><a href="https://www.credly.com/badges/51577151-42fa-4258-9f5f-bf35a643c8b8/linked_in_profile" target="_blank" rel="noopener noreferrer">Verify</a></li><li><svg aria-hidden="true"><use href="#anthropic"/></svg><p><b>Claude Certified Architect – Foundations</b><span>Anthropic</span></p><a href="https://www.credly.com/badges/8f5d9271-60bc-4dff-bf17-e67039792086" target="_blank" rel="noopener noreferrer">Verify</a></li><li><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Professional Machine Learning Engineer</b><span>Google Cloud</span></p><a href="https://www.credly.com/badges/159292df-4ca3-442c-a2c0-f4f94a6d36b9/linked_in_profile" target="_blank" rel="noopener noreferrer">Verify</a></li><li><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Generative AI Leader</b><span>Google Cloud</span></p><a href="https://www.credly.com/badges/ba83b8bb-3f5a-49e4-af16-69ab5cee05e1" target="_blank" rel="noopener noreferrer">Verify</a></li></ul>
-      </aside>
+      <div class="workspace" aria-label="Agent workspace">
+        <header><i></i><b>agent-workspace</b><span id="mode">demo run · illustrative</span><strong id="run-clock">45:00</strong><button type="button" id="pause">Pause</button></header>
+        <svg class="graph" viewBox="0 0 640 250" role="img" aria-label="An alert goes to an orchestrator, which calls three agent tools, then asks an analyst for approval"><g data-edge="0" class="edge"><path id="e0" d="M92 125H154"/><circle r="4.5"><animateMotion dur="0.9s" repeatCount="indefinite"><mpath href="#e0"/></animateMotion></circle></g><g data-edge="1" class="edge"><path id="e1" d="M226 125C268 125 268 43 310 43"/><circle r="4.5"><animateMotion dur="0.9s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle></g><g data-edge="2" class="edge"><path id="e2" d="M226 125H310"/><circle r="4.5"><animateMotion dur="0.9s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle></g><g data-edge="3" class="edge"><path id="e3" d="M226 125C268 125 268 207 310 207"/><circle r="4.5"><animateMotion dur="0.9s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle></g><g data-edge="4" class="edge"><path id="e4" d="M470 43C503 43 503 125 536 125"/><circle r="4.5"><animateMotion dur="0.9s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle></g><g data-edge="5" class="edge"><path id="e5" d="M470 125H536"/><circle r="4.5"><animateMotion dur="0.9s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle></g><g data-edge="6" class="edge"><path id="e6" d="M470 207C503 207 503 125 536 125"/><circle r="4.5"><animateMotion dur="0.9s" repeatCount="indefinite"><mpath href="#e6"/></animateMotion></circle></g><g data-node="alert" class="node"><rect x="8" y="102" width="84" height="46" rx="12"/><text x="50.0" y="123">Alert</text><text class="sub" x="50.0" y="138">incident</text></g><g data-node="core" class="node core" data-hunt><circle class="ring" cx="190" cy="125" r="36"/><circle class="ring two" cx="190" cy="125" r="36"/><circle cx="190" cy="125" r="36"/><path class="spark" d="M190 107q3 15 18 18q-15 3-18 18q-3-15-18-18q15-3 18-18z"/></g><g data-node="incident" class="node"><rect x="310" y="20" width="160" height="46" rx="12"/><text x="390.0" y="41">Incident MCP</text><text class="sub" x="390.0" y="56">37 tools</text></g><g data-node="kql" class="node"><rect x="310" y="102" width="160" height="46" rx="12"/><text x="390.0" y="123">KQL agent</text><text class="sub" x="390.0" y="138">Kusto queries</text></g><g data-node="escalation" class="node"><rect x="310" y="184" width="160" height="46" rx="12"/><text x="390.0" y="205">Escalation MCP</text><text class="sub" x="390.0" y="220">28 tools</text></g><g data-node="analyst" class="node"><rect x="536" y="102" width="96" height="46" rx="12"/><text x="584.0" y="123">Analyst</text><text class="sub" x="584.0" y="138">approves</text></g></svg>
+        <div class="trace" id="trace" data-home role="log" aria-live="off"></div>
+        <div class="decide" id="decide"></div>
+      </div>
     </section>
-    <ul class="metrics"><li><b>45 → 5 min</b>investigation time</li><li><b>60%</b>less manual triage</li><li><b data-count="90" data-after="+">90+</b>integrated agent tools</li><li><b data-count="9">9</b>verified credentials</li></ul>
+    <div class="certs" aria-label="Certifications"><ul><li><a href="https://www.credly.com/badges/51577151-42fa-4258-9f5f-bf35a643c8b8/linked_in_profile" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#anthropic"/></svg><p><b>Claude Certified Architect - Professional</b><span>Anthropic · Nov 2026 · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/159292df-4ca3-442c-a2c0-f4f94a6d36b9/linked_in_profile" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Professional Machine Learning Engineer</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/8f5d9271-60bc-4dff-bf17-e67039792086" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#anthropic"/></svg><p><b>Claude Certified Architect - Foundations</b><span>Anthropic · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/ba83b8bb-3f5a-49e4-af16-69ab5cee05e1" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Generative AI Leader</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/NIE8IVCJIW8M" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#academy"/></svg><p><b>Advanced Learning Algorithms</b><span>Stanford / DeepLearning.AI · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/f5a587f2-f363-429c-9b2b-06f6d2b32225" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Deploy Google Agentspace</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/05bf3dc2-597b-4212-bf01-84ae3dda5748" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Integrate Vertex AI Search &amp; Conversation</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/e1ea7a7f-0ce3-4c29-8de9-c354686c65b6" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Text Prompt Engineering Techniques</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/cb4afee1-8e6d-4866-9cb1-57a38bb0bdb0" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Generative AI on Vertex AI</b><span>Google Cloud · Verify ↗</span></p></a></li></ul><ul aria-hidden="true"><li><a href="https://www.credly.com/badges/51577151-42fa-4258-9f5f-bf35a643c8b8/linked_in_profile" target="_blank" rel="noopener noreferrer" tabindex="-1"><svg aria-hidden="true"><use href="#anthropic"/></svg><p><b>Claude Certified Architect - Professional</b><span>Anthropic · Nov 2026 · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/159292df-4ca3-442c-a2c0-f4f94a6d36b9/linked_in_profile" target="_blank" rel="noopener noreferrer" tabindex="-1"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Professional Machine Learning Engineer</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/8f5d9271-60bc-4dff-bf17-e67039792086" target="_blank" rel="noopener noreferrer" tabindex="-1"><svg aria-hidden="true"><use href="#anthropic"/></svg><p><b>Claude Certified Architect - Foundations</b><span>Anthropic · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/ba83b8bb-3f5a-49e4-af16-69ab5cee05e1" target="_blank" rel="noopener noreferrer" tabindex="-1"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Generative AI Leader</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/NIE8IVCJIW8M" target="_blank" rel="noopener noreferrer" tabindex="-1"><svg aria-hidden="true"><use href="#academy"/></svg><p><b>Advanced Learning Algorithms</b><span>Stanford / DeepLearning.AI · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/f5a587f2-f363-429c-9b2b-06f6d2b32225" target="_blank" rel="noopener noreferrer" tabindex="-1"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Deploy Google Agentspace</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/05bf3dc2-597b-4212-bf01-84ae3dda5748" target="_blank" rel="noopener noreferrer" tabindex="-1"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Integrate Vertex AI Search &amp; Conversation</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/e1ea7a7f-0ce3-4c29-8de9-c354686c65b6" target="_blank" rel="noopener noreferrer" tabindex="-1"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Text Prompt Engineering Techniques</b><span>Google Cloud · Verify ↗</span></p></a></li><li><a href="https://www.credly.com/badges/cb4afee1-8e6d-4866-9cb1-57a38bb0bdb0" target="_blank" rel="noopener noreferrer" tabindex="-1"><svg aria-hidden="true"><use href="#brand-google"/></svg><p><b>Generative AI on Vertex AI</b><span>Google Cloud · Verify ↗</span></p></a></li></ul></div>
+    <ul class="metrics"><li><b>45 → 5 min</b>investigation time</li><li><b data-count="60" data-after="%">60%</b>less manual triage</li><li><b data-count="90" data-after="+">90+</b>integrated agent tools</li><li><b data-count="9">9</b>verified credentials</li></ul>
     <section class="work">
       <div class="work-head"><h2>Featured projects</h2><div class="filters"><button type="button" aria-pressed="true" data-kind="all">All</button><button type="button" aria-pressed="false" data-kind="agents">Agents</button><button type="button" aria-pressed="false" data-kind="mcp">MCP servers</button></div></div>
-      <div class="grid"><article class="card" data-kind="mcp"><small>MCP server · 28 tools</small><h3>Escalation Intelligence MCP</h3><p>Turned a security analyst workbench into a governed agent tool surface.</p><ul><li>Python</li><li>MCP</li><li>KQL</li></ul><a href="#">View details →</a></article><article class="card" data-kind="agents"><small>LLM · Kusto</small><h3>Natural-Language-to-KQL Agent</h3><p>Plain-English telemetry analysis grounded on the real Kusto schema.</p><ul><li>Azure OpenAI</li><li>Kusto</li><li>RAG</li></ul><a href="#">View details →</a></article><article class="card" data-kind="agents"><small>Platform · Governance</small><h3>Security Response Agent Studio</h3><p>A governed low-code environment for specialized investigation agents.</p><ul><li>AI Foundry</li><li>Entra ID</li></ul><a href="#">View details →</a></article><article class="card" data-kind="mcp"><small>MCP server · 37 tools</small><h3>Incident Management MCP</h3><p>Incident context and lifecycle actions, gated by human approval.</p><ul><li>MCP</li><li>REST APIs</li></ul><a href="#">View details →</a></article></div>
+      <div class="grid"><article class="card" data-kind="mcp"><small>MCP server · 28 tools</small><h3>Escalation Intelligence MCP</h3><p>Turned a security analyst workbench into a governed agent tool surface.</p><ul><li>Python</li><li>MCP</li><li>KQL</li></ul></article><article class="card" data-kind="agents"><small>LLM · Kusto</small><h3>Natural-Language-to-KQL Agent</h3><p>Plain-English telemetry analysis grounded on the real Kusto schema.</p><ul><li>Azure OpenAI</li><li>Kusto</li><li>RAG</li></ul></article><article class="card" data-kind="agents"><small>Platform · Governance</small><h3>Security Response Agent Studio</h3><p>A governed low-code environment for specialized investigation agents.</p><ul><li>AI Foundry</li><li>Entra ID</li></ul></article><article class="card" data-kind="mcp"><small>MCP server · 37 tools</small><h3>Incident Management MCP</h3><p>Incident context and lifecycle actions, gated by human approval.</p><ul><li>MCP</li><li>REST APIs</li></ul></article></div>
     </section>
   </main>
-  <dialog id="assistant" aria-labelledby="chatTitle">
-    <div class="chat-head">
-      <svg aria-hidden="true"><use href="#spark"/></svg>
-      <h2 id="chatTitle">Ask my agent</h2>
-      <button id="clear" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>New chat</button>
-      <button id="close" autofocus aria-label="Close chat"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
-    </div>
-    <div id="welcome">
-      <div class="chat-intro">
-        <h3>How can I help?</h3>
-        <p>Ask about my projects, experience or certifications.</p>
-        
-      </div>
-      <div class="topic-panel">
-        <h3>Explore by topic</h3>
-        <div id="starters">
-          <button data-question="Which AI projects best show Satya’s work?"><svg aria-hidden="true"><use href="#brain"/></svg>Projects</button>
-          <button data-question="What roles has Satya held and what did he work on?"><svg aria-hidden="true"><use href="#case"/></svg>Experience</button>
-          <button data-question="Which tools and technologies does Satya use?"><svg aria-hidden="true"><use href="#tool"/></svg>Tech stack</button>
-          <button data-question="Which certifications and badges does Satya have?"><svg aria-hidden="true"><use href="#verified"/></svg>Credentials</button>
-          <button data-question="What is Satya’s educational background?"><svg aria-hidden="true"><use href="#study"/></svg>Education</button>
-          <button data-question="How can I contact Satya?"><svg aria-hidden="true"><use href="#mail"/></svg>Contact</button>
-          <button class="featured"><svg aria-hidden="true"><use href="#spark"/></svg>How did triage go from 45 to 5 minutes?<svg aria-hidden="true"><use href="#up"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <div id="log" role="log" aria-label="Conversation" aria-live="polite" hidden></div>
-    <form>
-      <div class="typing"><textarea id="ask-field" data-walker rows="1" maxlength="500" required autocomplete="off" aria-label="Ask about Satya" placeholder="Ask me anything about Satya…"></textarea></div>
-      <button aria-label="Send question"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l19 9-19 9 3-9zM6 12h15"/></svg></button>
-    </form>
-  </dialog>
 </body>
 </html>

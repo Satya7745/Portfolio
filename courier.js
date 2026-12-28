@@ -130,10 +130,10 @@
       if (!live) return;
       courier.classList.add('loaded');
       // 2. Off into the night: to the moon if it is up, otherwise deep into the sky.
-      const moon = document.querySelector('#moon'), box = moon?.getBoundingClientRect();
+      const moon = document.querySelector('[data-hunt]') || document.querySelector('#moon'), box = moon?.getBoundingClientRect();
       const up = moon && +getComputedStyle(moon).opacity > .3 && box.bottom > 40 && box.left < innerWidth - 40;
       const spot = up ? [box.left + box.width / 2, box.top + box.height / 2] : [innerWidth * .24, innerHeight * .24];
-      const far = [Math.max(105, Math.min(innerWidth - 105, spot[0])), Math.max(105, spot[1])];
+      const far = [Math.max(105, Math.min(innerWidth - 105, spot[0])), Math.max(105, Math.min(innerHeight - 130, spot[1]))];
       trail = setInterval(() => {
         const r = courier.getBoundingClientRect();
         const dot = add(make('i', 'trail'));
@@ -166,7 +166,7 @@
         if (!live) return;
         things.filter(el => el.className === 'hunt').forEach(el => el.remove());
         // 4. Fly home with the answer.
-        const log = host.querySelector('#log')?.getBoundingClientRect() || base;
+        const log = (host.querySelector('[data-home]') || host.querySelector('#log'))?.getBoundingClientRect() || base;
         const home = [log.left + 46, log.bottom - 34];
         courier.classList.toggle('loaded', found);
         courier.classList.toggle('empty', !found);
@@ -203,7 +203,7 @@
 
   window.courier = {depart, reveal};
   document.querySelectorAll('textarea[data-walker]').forEach(attach);
-  document.querySelector('#assistant').addEventListener('close', () => flight?.cancel());
+  document.querySelector('#assistant')?.addEventListener('close', () => flight?.cancel());
 
   // The search bar on the first screen hands its question to the chat.
   const bar = document.querySelector('#askbar'), heroField = document.querySelector('#hero-field');
@@ -211,6 +211,7 @@
     event.preventDefault();
     const question = heroField.value.trim();
     if (!question) return heroField.focus();
+    if (window.agentAsk) return window.agentAsk(question, heroField);
     heroField.value = '';
     walkers.get(heroField).update();
     const dialog = document.querySelector('#assistant'), field = document.querySelector('#ask-field');
