@@ -120,3 +120,7 @@
   .match-samples{margin-top:10px}
   #job-text{height:118px}
 }
+
+.ctas{flex-wrap:wrap}
+.ctas .btn{white-space:nowrap}
+@media(max-width:600px){.ctas #resume{flex:1 1 100%}}
